@@ -13,7 +13,7 @@
   --bg:#0f1012;--s1:#151619;--s2:#1b1c20;
   --line:rgba(237,237,240,.08);--line2:rgba(237,237,240,.14);
   --t1:#ededf0;--t2:#a4a6ad;--t3:#6e7178;
-  --acc:#e3a23b;--up:#6fbf8e;
+  --acc:#e3a23b;
   --ease:cubic-bezier(.2,.7,.2,1);
   --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -22,147 +22,150 @@
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--t1);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.mono{font-family:var(--mono)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 /* signature: double underline, like a total in a ledger */
 .total{text-decoration:underline double;text-decoration-color:var(--t3);text-underline-offset:6px;text-decoration-thickness:1px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.key{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.ki{white-space:nowrap;display:inline-block;margin-right:12px}
 
 /* nav */
-header{position:absolute;inset:0 0 auto;z-index:5}
-nav{display:flex;align-items:center;gap:32px;height:72px}
+header{position:absolute;inset:0 0 auto;z-index:10}
+nav{display:flex;align-items:center;gap:32px;height:72px;max-width:1440px;margin:0 auto;padding:0 32px 0 64px}
 .logo{font-weight:500}
 .logo span{color:var(--t3);font-family:var(--mono);font-size:14px;margin-left:8px}
 .links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--t2)}
 .links a{transition:color .15s var(--ease)}
 .links a:hover{color:var(--t1)}
-
-.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;transition:background-color .15s var(--ease),transform .1s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--t1);color:#121315}
 .btn-primary:hover{background:#fff}
-.btn-ghost{border:1px solid var(--line2);color:var(--t1)}
+.btn-ghost{border:1px solid var(--line2);color:var(--t1);background:rgba(15,16,18,.6)}
 .btn-ghost:hover{background:var(--s2)}
-.btn svg{width:16px;height:16px}
+
+/* story: content on the left, one 3D scene stays on the right and changes with the section */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1440px;margin:0 auto}
+.content{grid-column:1;grid-row:1;padding:0 48px 0 64px;min-width:0}
+.viz{grid-column:2;grid-row:1;position:sticky;top:0;height:100vh;height:100svh;align-self:start;overflow:hidden}
+.viz canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.viz canvas:active{cursor:grabbing}
+.hud{position:absolute;font-family:var(--mono);font-size:12px;color:var(--t3);line-height:1.6;pointer-events:none}
+.hud b{font-weight:400;color:var(--t2)}
+.hud-tl{top:96px;left:24px}
+.hud-bl{bottom:24px;left:24px;right:140px}
+.hud-br{bottom:20px;right:24px;pointer-events:auto}
+.fade{transition:opacity .25s var(--ease)}
+.replay{font:inherit;color:var(--t2);background:var(--s1);border:1px solid var(--line2);border-radius:8px;height:32px;padding:0 12px;cursor:pointer;transition:color .15s var(--ease),background-color .15s var(--ease),opacity .2s var(--ease)}
+.replay:hover{color:var(--t1);background:var(--s2)}
+.tag{position:absolute;left:0;top:0;font-family:var(--mono);font-size:12px;color:var(--t3);white-space:nowrap;pointer-events:none;opacity:0;will-change:transform,opacity}
+.tag.big{font-size:13px;color:var(--t2)}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-size:13px;opacity:0;transition:opacity .12s var(--ease);white-space:nowrap;z-index:2}
+.tip .num{display:block;font-size:16px;color:var(--t1)}
+.tip span{color:var(--t2)}
 
 /* hero */
-.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;max-width:1440px;margin:0 auto;padding-left:max(32px,calc((100vw - 1200px)/2 + 32px))}
-.hero-text{padding:120px 0 64px;animation:rise .6s var(--ease) both}
+.hero-text{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 64px;animation:rise .6s var(--ease) both}
 .hero-meta{font-family:var(--mono);font-size:14px;color:var(--t3);margin-bottom:24px}
 h1{font-size:44px;line-height:1.15;font-weight:500;letter-spacing:-.01em;max-width:14em}
 .hero-text p{color:var(--t2);font-size:18px;max-width:30em;margin-top:24px}
 .actions{display:flex;gap:12px;margin-top:40px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 
-.stage{position:relative;height:min(78svh,720px);min-height:480px;overflow:hidden}
-.stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
-.stage canvas:active{cursor:grabbing}
-.hud{position:absolute;font-family:var(--mono);font-size:12px;color:var(--t3);line-height:1.5;pointer-events:none}
-.hud-tl{top:24px;left:24px}
-.hud-bl{bottom:24px;left:24px}
-.hud-br{bottom:20px;right:32px;pointer-events:auto}
-.hud b{font-weight:400;color:var(--t2)}
-.key{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
-.replay{font:inherit;color:var(--t2);background:var(--s1);border:1px solid var(--line2);border-radius:8px;height:32px;padding:0 12px;cursor:pointer;transition:color .15s var(--ease),background-color .15s var(--ease)}
-.replay:hover{color:var(--t1);background:var(--s2)}
-.tag{position:absolute;left:0;top:0;font-family:var(--mono);font-size:12px;color:var(--t3);white-space:nowrap;pointer-events:none;transition:opacity .4s var(--ease);transform:translate(-50%,-50%)}
-.tag.big{font-size:13px;color:var(--t2)}
-.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-size:13px;opacity:0;transition:opacity .12s var(--ease);white-space:nowrap}
-.tip .num{display:block;font-size:16px;color:var(--t1)}
-.tip span{color:var(--t2)}
-
 /* sections */
-section{padding:128px 0 0}
-.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-bottom:48px}
+section{min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0}
 h2{font-size:28px;line-height:1.25;font-weight:500}
-.head p{color:var(--t2);max-width:36em}
 .idx{font-family:var(--mono);font-size:14px;color:var(--t3);display:block;margin-bottom:8px}
+.lead{color:var(--t2);margin-top:16px;max-width:34em}
+.cap{font-family:var(--mono);font-size:12px;color:var(--t3);margin-top:12px}
 
 /* about */
-.about{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;align-items:start}
-.photo{aspect-ratio:4/5;border-radius:16px;background:var(--s1);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.about-top{display:grid;grid-template-columns:168px minmax(0,1fr);gap:32px;align-items:end}
+.photo{aspect-ratio:3/4;border-radius:16px;background:var(--s1);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo .ini{font-family:var(--mono);font-size:40px;color:var(--t3)}
-.about-body p{color:var(--t2);font-size:18px;max-width:34em}
+.photo .ini{font-family:var(--mono);font-size:32px;color:var(--t3)}
+.about-body{margin-top:32px}
+.about-body p{color:var(--t2);font-size:17px;max-width:34em}
 .about-body p+p{margin-top:16px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
 .facts dt{font-size:13px;color:var(--t3)}
-.facts dd{margin-top:4px}
+.facts dd{margin-top:4px;font-size:15px}
 
-/* ledger table */
-.ledger{width:100%;border-collapse:collapse;font-size:15px}
-.ledger th{text-align:left;font-weight:400;font-size:13px;color:var(--t3);padding:0 16px 12px 0;border-bottom:1px solid var(--line2)}
-.ledger td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.ledger tr{transition:background-color .15s var(--ease)}
-.ledger tbody tr:hover{background:var(--s1)}
-.ledger .c{font-family:var(--mono);color:var(--t3);width:64px}
-.ledger .n{font-weight:500;width:220px}
-.ledger .d{color:var(--t2)}
-.ledger .tools{font-family:var(--mono);font-size:13px;color:var(--t3);width:300px}
+/* ledger list */
+.ledger{list-style:none;margin-top:40px;border-top:1px solid var(--line2)}
+.ledger li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);transition:background-color .15s var(--ease)}
+.ledger li:hover{background:var(--s1)}
+.ledger .c{font-family:var(--mono);color:var(--t3);font-size:14px;padding-top:2px}
+.ledger .n{font-weight:500}
+.ledger .n span{font-family:var(--mono);font-weight:400;font-size:13px;color:var(--t3);margin-left:8px}
+.ledger .d{color:var(--t2);font-size:15px;margin-top:2px}
+.ledger .tools{font-family:var(--mono);font-size:12px;color:var(--t3);margin-top:6px}
 
 /* projects */
-.feature{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:32px;background:var(--s1);border:1px solid var(--line);border-radius:16px}
+.feature{margin-top:40px;padding:24px;background:var(--s1);border:1px solid var(--line);border-radius:16px}
 .feature h3{font-size:20px;font-weight:500;line-height:1.3}
-.feature p{color:var(--t2);margin-top:12px;font-size:15px}
-.feature .tools{font-family:var(--mono);font-size:13px;color:var(--t3);margin-top:20px}
-.kpis{display:flex;gap:32px;margin-top:32px}
+.feature p{color:var(--t2);margin-top:8px;font-size:15px}
+.feature .tools{font-family:var(--mono);font-size:12px;color:var(--t3);margin-top:16px}
+.kpis{display:flex;gap:32px;margin-top:24px}
 .kpis dt{font-size:13px;color:var(--t3)}
 .kpis dd{font-family:var(--mono);font-size:28px;font-variant-numeric:tabular-nums;margin-top:4px}
-.chart svg{width:100%;height:auto;display:block;overflow:visible}
-.legend{display:flex;gap:20px;font-family:var(--mono);font-size:12px;color:var(--t2);margin-bottom:12px}
-.plist{margin-top:16px}
-.prow{display:grid;grid-template-columns:64px minmax(0,1fr) 240px 200px;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.prow h3{font-size:17px;font-weight:500}
-.prow p{color:var(--t2);font-size:15px;margin-top:4px}
-.prow .yr{font-family:var(--mono);font-size:13px;color:var(--t3)}
-.prow .tools{font-family:var(--mono);font-size:13px;color:var(--t3)}
+.plist{margin-top:8px}
+.prow{display:grid;grid-template-columns:48px minmax(0,1fr) 136px;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prow h3{font-size:16px;font-weight:500}
+.prow p{color:var(--t2);font-size:14px;margin-top:2px}
+.prow .yr,.prow .tools{font-family:var(--mono);font-size:12px;color:var(--t3)}
+.prow .tools{margin-top:6px}
 .prow .fig{text-align:right}
-.prow .fig .num{font-size:20px}
-.prow .fig small{display:block;font-size:13px;color:var(--t3);margin-top:4px}
+.prow .fig .num{font-size:18px}
+.prow .fig small{display:block;font-size:12px;color:var(--t3);margin-top:4px}
 
 /* cv */
-.cv{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px}
-.job{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.jobs{margin-top:40px}
+.job{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
 .job:first-child{border-top:1px solid var(--line2)}
-.job .when{font-family:var(--mono);font-size:13px;color:var(--t3);padding-top:2px}
-.job h3{font-size:17px;font-weight:500}
+.job .when{font-family:var(--mono);font-size:12px;color:var(--t3);padding-top:3px}
+.job h3{font-size:16px;font-weight:500}
 .job h3 span{color:var(--t3);font-weight:400}
-.job ul{margin-top:8px;padding-left:18px;color:var(--t2);font-size:15px}
-.job li+li{margin-top:4px}
-.side h3{font-size:13px;font-weight:400;color:var(--t3);margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
-.side ul{list-style:none;margin-bottom:40px}
-.side li{padding:8px 0;font-size:15px}
+.job ul{margin-top:6px;padding-left:18px;color:var(--t2);font-size:14px}
+.job li+li{margin-top:2px}
+.side{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.side h3{font-size:13px;font-weight:400;color:var(--t3);margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.side ul{list-style:none}
+.side li{padding:6px 0;font-size:15px}
 .side li small{display:block;color:var(--t3);font-family:var(--mono);font-size:12px}
+.cvbtn{margin-top:32px}
 
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding-bottom:96px}
-.contact p{color:var(--t2);margin-top:12px}
-.clinks a{display:grid;grid-template-columns:120px minmax(0,1fr) 16px;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);transition:color .15s var(--ease)}
+.clinks{margin-top:32px}
+.clinks a{display:grid;grid-template-columns:96px minmax(0,1fr) 16px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);transition:color .15s var(--ease)}
 .clinks a:first-child{border-top:1px solid var(--line2)}
 .clinks a span:first-child{color:var(--t3);font-size:14px}
 .clinks a:hover{color:var(--acc)}
 .clinks svg{width:16px;height:16px;color:var(--t3)}
 footer{border-top:1px solid var(--line);padding:24px 0;font-family:var(--mono);font-size:12px;color:var(--t3)}
-footer .wrap{display:flex;justify-content:space-between}
+footer div{display:flex;justify-content:space-between;max-width:1440px;margin:0 auto;padding:0 32px 0 64px}
 
 @media (max-width:960px){
+  nav{padding:0 24px}
   .links{display:none}
   nav .btn{margin-left:auto}
-  .hero{grid-template-columns:1fr;padding:0 24px}
-  .hero-text{padding:112px 0 16px}
+  .story{display:block}
+  .viz{position:sticky;top:0;height:46vh;height:46svh;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .hud-tl{top:72px;left:16px;font-size:11px}
+  .hud-bl{left:16px;bottom:12px;right:112px;font-size:11px}
+  .hud-br{right:16px;bottom:10px}
+  .content{padding:0 24px}
+  .hero-text{min-height:0;padding:40px 0 64px}
   h1{font-size:32px}
-  .stage{height:440px;min-height:0;margin:0 -24px}
-  .wrap{padding:0 24px}
-  .head,.about,.feature,.cv,.contact{grid-template-columns:1fr}
-  .about{gap:32px}.photo{max-width:240px}
-  .feature{padding:24px;gap:32px}
-  .ledger .tools,.ledger th:last-child{display:none}
-  .ledger .n{width:auto}
-  .prow{grid-template-columns:1fr;gap:8px}
+  section{min-height:80vh;min-height:80svh;padding:64px 0;scroll-margin-top:46svh}
+  .about-top{grid-template-columns:112px minmax(0,1fr);gap:20px}
+  .facts{grid-template-columns:1fr 1fr}
+  .prow{grid-template-columns:1fr;gap:4px}
   .prow .fig{text-align:left}
   .job{grid-template-columns:1fr;gap:4px}
-  .facts{grid-template-columns:1fr 1fr}
+  .side{grid-template-columns:1fr}
+  .tag.sm{display:none}
+  footer div{padding:0 24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -170,7 +173,7 @@ footer .wrap{display:flex;justify-content:space-between}
 <body>
 
 <header>
-  <nav class="wrap">
+  <nav>
     <a class="logo" href="#">Thezar Abdullah<span>/ data</span></a>
     <div class="links">
       <a href="#tentang">Tentang</a><a href="#bidang">Bidang</a><a href="#proyek">Proyek</a><a href="#cv">Pengalaman</a><a href="#kontak">Kontak</a>
@@ -179,9 +182,17 @@ footer .wrap{display:flex;justify-content:space-between}
   </nav>
 </header>
 
-<main>
-  <div class="hero">
-    <div class="hero-text">
+<main class="story">
+  <div class="viz" id="viz" aria-label="Visualisasi 3D. 375 kubus data yang sama berubah bentuk mengikuti setiap bagian halaman: grafik penjualan, jurnal debit dan kredit, jam kerja per bidang, grafik portofolio saham, riwayat kerja, dan satu tabel rapi.">
+    <canvas id="canvas3d"></canvas>
+    <div class="hud hud-tl fade" id="hud"></div>
+    <div class="hud hud-bl fade" id="legend"></div>
+    <div class="hud hud-br"><button class="replay" id="replay" type="button">Putar ulang</button></div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="content">
+    <div class="hero-text" data-scene>
       <div class="hero-meta">Data engineer & analyst · Keuangan · Supply chain</div>
       <h1>Saya merapikan data keuangan dan operasional sampai siap dipakai untuk mengambil keputusan</h1>
       <p>Pipeline data, laporan akuntansi, analisis pasar modal, dan ERP. Di sekitarnya saya juga membangun aplikasi web kecil dan otomasi dengan AI.</p>
@@ -191,26 +202,14 @@ footer .wrap{display:flex;justify-content:space-between}
       </div>
     </div>
 
-    <div class="stage" id="stage" aria-label="Visualisasi 3D: 375 baris data penjualan mentah melewati tahap transform lalu tersusun menjadi grafik batang penjualan bulanan per kanal tahun 2026">
-      <canvas id="canvas3d"></canvas>
-      <div class="hud hud-tl">penjualan_2026.csv<br><b id="rows">0</b> / 375 baris diproses</div>
-      <div class="hud hud-bl">
-        <div><span class="key" style="background:#e3a23b"></span><b>Online</b> &nbsp;<span class="key" style="background:#9a9ca3"></span>Ritel &nbsp;<span class="key" style="background:#6c6f76"></span>Distributor &nbsp;<span class="key" style="background:#4a4c52"></span>Ekspor</div>
-        <div>1 kubus = Rp 100 jt · data contoh · geser untuk memutar</div>
+    <section id="tentang" data-scene>
+      <div class="about-top">
+        <!-- Foto: ganti foto.jpg dengan foto asli (rasio 3:4). Sekarang masih ilustrasi. -->
+        <div class="photo"><img src="foto.jpg" alt="Ilustrasi Thezar Abdullah" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'TA'}))"></div>
+        <div><span class="idx">01 Tentang</span><h2>Latar akuntansi, kerja sehari-hari di data</h2></div>
       </div>
-      <div class="hud hud-br"><button class="replay" id="replay" type="button">Putar ulang</button></div>
-      <div class="tip" id="tip"></div>
-    </div>
-  </div>
-
-  <section id="tentang">
-    <div class="wrap about">
-      <!-- Foto: simpan sebagai foto.jpg di folder yang sama. Kalau belum ada, inisial yang tampil. -->
-      <div class="photo"><img src="foto.jpg" alt="Foto Thezar Abdullah" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'TA'}))"></div>
       <div class="about-body">
-        <span class="idx">01 Tentang</span>
-        <h2>Latar akuntansi, kerja sehari-hari di data</h2>
-        <p style="margin-top:20px">Saya mulai dari akuntansi: menutup buku, merekonsiliasi rekening, dan menyusun laporan keuangan. Dari situ saya sadar sebagian besar waktu habis untuk menyalin dan membersihkan data, jadi saya belajar SQL dan Python untuk mengotomatiskannya.</p>
+        <p>Saya mulai dari akuntansi: menutup buku, merekonsiliasi rekening, dan menyusun laporan keuangan. Dari situ saya sadar sebagian besar waktu habis untuk menyalin dan membersihkan data, jadi saya belajar SQL dan Python untuk mengotomatiskannya.</p>
         <p>Sekarang saya membangun pipeline yang mengambil data dari ERP, bank, dan bursa, lalu mengubahnya menjadi laporan yang dibaca tim keuangan dan operasional setiap pagi.</p>
         <dl class="facts">
           <div><dt>Domisili</dt><dd>Jakarta, Indonesia</dd></div>
@@ -218,491 +217,554 @@ footer .wrap{display:flex;justify-content:space-between}
           <div><dt>Status</dt><dd>Terbuka untuk kerja penuh waktu</dd></div>
         </dl>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="bidang">
-    <div class="wrap">
-      <div class="head">
-        <div><span class="idx">02 Bidang</span><h2>Yang saya kerjakan</h2></div>
-        <p>Enam bidang yang saling terhubung. Data mengalir dari transaksi dan gudang ke laporan, lalu dipakai untuk keputusan investasi dan operasional.</p>
-      </div>
-      <table class="ledger">
-        <thead><tr><th>Kode</th><th>Bidang</th><th>Pekerjaan</th><th>Alat</th></tr></thead>
-        <tbody>
-          <tr><td class="c">01</td><td class="n">Data engineering</td><td class="d">Pipeline ELT harian, pemodelan data, dan pengecekan kualitas data</td><td class="tools">Python, SQL, Airflow, dbt, BigQuery</td></tr>
-          <tr><td class="c">02</td><td class="n">Data analytics</td><td class="d">Dashboard KPI, analisis kohort, dan laporan bulanan untuk manajemen</td><td class="tools">Power BI, Looker Studio, Excel</td></tr>
-          <tr><td class="c">03</td><td class="n">Akuntansi</td><td class="d">Rekonsiliasi bank, tutup buku bulanan, dan laporan keuangan sesuai PSAK</td><td class="tools">Accurate, Excel, SQL</td></tr>
-          <tr><td class="c">04</td><td class="n">Pasar modal</td><td class="d">Analisis fundamental emiten BEI, valuasi DCF, dan pelacakan portofolio</td><td class="tools">Python, pandas, Excel</td></tr>
-          <tr><td class="c">05</td><td class="n">ERP & supply chain</td><td class="d">Master data, perencanaan stok, dan alur procure-to-pay</td><td class="tools">Odoo, SAP Business One, SQL</td></tr>
-          <tr><td class="c">06</td><td class="n">Web & otomasi AI</td><td class="d">Aplikasi internal kecil dan alur kerja otomatis yang memakai LLM</td><td class="tools">JavaScript, n8n, OpenAI API</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <section id="bidang" data-scene>
+      <span class="idx">02 Bidang</span>
+      <h2>Yang saya kerjakan</h2>
+      <p class="lead">Enam bidang yang saling terhubung. Data mengalir dari transaksi dan gudang ke laporan, lalu dipakai untuk keputusan investasi dan operasional.</p>
+      <ol class="ledger">
+        <li><span class="c">01</span><div><div class="n">Data engineering<span>900 jam</span></div><div class="d">Pipeline ELT harian, pemodelan data, dan pengecekan kualitas data</div><div class="tools">Python · SQL · Airflow · dbt · BigQuery</div></div></li>
+        <li><span class="c">02</span><div><div class="n">Data analytics<span>720 jam</span></div><div class="d">Dashboard KPI, analisis kohort, dan laporan bulanan untuk manajemen</div><div class="tools">Power BI · Looker Studio · Excel</div></div></li>
+        <li><span class="c">03</span><div><div class="n">Akuntansi<span>630 jam</span></div><div class="d">Rekonsiliasi bank, tutup buku bulanan, dan laporan keuangan sesuai PSAK</div><div class="tools">Accurate · Excel · SQL</div></div></li>
+        <li><span class="c">04</span><div><div class="n">Pasar modal<span>360 jam</span></div><div class="d">Analisis fundamental emiten BEI, valuasi DCF, dan pelacakan portofolio</div><div class="tools">Python · pandas · Excel</div></div></li>
+        <li><span class="c">05</span><div><div class="n">ERP & supply chain<span>450 jam</span></div><div class="d">Master data, perencanaan stok, dan alur procure-to-pay</div><div class="tools">Odoo · SAP Business One · SQL</div></div></li>
+        <li><span class="c">06</span><div><div class="n">Web & otomasi AI<span>270 jam</span></div><div class="d">Aplikasi internal kecil dan alur kerja otomatis yang memakai LLM</div><div class="tools">JavaScript · n8n · OpenAI API</div></div></li>
+      </ol>
+    </section>
 
-  <section id="proyek">
-    <div class="wrap">
-      <div class="head">
-        <div><span class="idx">03 Proyek</span><h2>Proyek pilihan</h2></div>
-        <p>Setiap proyek dimulai dari masalah nyata di keuangan atau operasional. Angka di bawah adalah hasil yang terukur setelah proyek berjalan.</p>
-      </div>
-
+    <section id="proyek" data-scene>
+      <span class="idx">03 Proyek</span>
+      <h2>Proyek pilihan</h2>
+      <p class="lead">Setiap proyek dimulai dari masalah nyata di keuangan atau operasional. Angka di kanan adalah hasil yang terukur setelah proyek berjalan.</p>
       <article class="feature">
-        <div>
-          <span class="idx">2026 · Pasar modal</span>
-          <h3>Pelacak portofolio saham BEI</h3>
-          <p>Mengambil harga penutupan dan laporan keuangan emiten setiap hari, menghitung return, rasio valuasi, dan bobot portofolio, lalu membandingkannya dengan IHSG.</p>
-          <div class="tools">Python · yfinance · PostgreSQL · Streamlit</div>
-          <dl class="kpis">
-            <div><dt>Return 52 minggu</dt><dd class="total" id="kpiP">–</dd></div>
-            <div><dt>IHSG</dt><dd id="kpiI" style="color:var(--t2)">–</dd></div>
-          </dl>
-        </div>
-        <div class="chart">
-          <div class="legend"><span><span class="key" style="background:#e3a23b"></span>Portofolio</span><span><span class="key" style="background:#6e7178"></span>IHSG</span><span style="margin-left:auto;color:var(--t3)">indeks, awal = 100</span></div>
-          <svg id="chart" viewBox="0 0 720 280" role="img" aria-label="Grafik garis nilai portofolio dibanding IHSG selama 52 minggu"></svg>
-        </div>
+        <span class="idx">2026 · Pasar modal</span>
+        <h3>Pelacak portofolio saham BEI</h3>
+        <p>Mengambil harga penutupan dan laporan keuangan emiten setiap hari, menghitung return, rasio valuasi, dan bobot portofolio, lalu membandingkannya dengan IHSG. Grafiknya ada di panel 3D.</p>
+        <div class="tools">Python · yfinance · PostgreSQL · Streamlit</div>
+        <dl class="kpis">
+          <div><dt>Return 52 minggu</dt><dd class="total" id="kpiP">–</dd></div>
+          <div><dt>IHSG</dt><dd id="kpiI" style="color:var(--t2)">–</dd></div>
+        </dl>
       </article>
-
       <div class="plist">
-        <div class="prow"><span class="yr">2026</span><div><h3>Pipeline penjualan harian</h3><p>Data penjualan dari 40 cabang dikumpulkan ke BigQuery dan dimodelkan dengan dbt, menggantikan rekap Excel manual.</p></div><span class="tools">Airflow · dbt · BigQuery</span><div class="fig"><span class="num total">22 mnt</span><small>dari 3 jam 10 mnt</small></div></div>
-        <div class="prow"><span class="yr">2025</span><div><h3>Rekonsiliasi bank otomatis</h3><p>Mencocokkan mutasi rekening dengan buku besar memakai aturan dan pencocokan nominal-tanggal.</p></div><span class="tools">Python · SQL · Excel</span><div class="fig"><span class="num total">94%</span><small>transaksi cocok otomatis</small></div></div>
-        <div class="prow"><span class="yr">2025</span><div><h3>Perkiraan stok gudang</h3><p>Model perkiraan permintaan per SKU yang dihubungkan ke titik pemesanan ulang di Odoo.</p></div><span class="tools">Odoo · Prophet · SQL</span><div class="fig"><span class="num total">3,1%</span><small>stockout, dari 7,8%</small></div></div>
-        <div class="prow"><span class="yr">2024</span><div><h3>Ekstraksi faktur pemasok</h3><p>Faktur PDF dari email dibaca LLM, dicek terhadap PO, lalu masuk ke sheet hutang usaha.</p></div><span class="tools">n8n · OpenAI API · Google Sheets</span><div class="fig"><span class="num total">1.240</span><small>faktur per bulan tanpa input manual</small></div></div>
+        <div class="prow"><span class="yr">2026</span><div><h3>Pipeline penjualan harian</h3><p>Data penjualan dari 40 cabang dikumpulkan ke BigQuery dan dimodelkan dengan dbt, menggantikan rekap Excel manual.</p><div class="tools">Airflow · dbt · BigQuery</div></div><div class="fig"><span class="num total">22 mnt</span><small>dari 3 jam 10 mnt</small></div></div>
+        <div class="prow"><span class="yr">2025</span><div><h3>Rekonsiliasi bank otomatis</h3><p>Mencocokkan mutasi rekening dengan buku besar memakai aturan dan pencocokan nominal-tanggal.</p><div class="tools">Python · SQL · Excel</div></div><div class="fig"><span class="num total">94%</span><small>cocok otomatis</small></div></div>
+        <div class="prow"><span class="yr">2025</span><div><h3>Perkiraan stok gudang</h3><p>Model perkiraan permintaan per SKU yang dihubungkan ke titik pemesanan ulang di Odoo.</p><div class="tools">Odoo · Prophet · SQL</div></div><div class="fig"><span class="num total">3,1%</span><small>stockout, dari 7,8%</small></div></div>
+        <div class="prow"><span class="yr">2024</span><div><h3>Ekstraksi faktur pemasok</h3><p>Faktur PDF dari email dibaca LLM, dicek terhadap PO, lalu masuk ke sheet hutang usaha.</p><div class="tools">n8n · OpenAI API · Google Sheets</div></div><div class="fig"><span class="num total">1.240</span><small>faktur per bulan</small></div></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="cv">
-    <div class="wrap">
-      <div class="head">
-        <div><span class="idx">04 Pengalaman</span><h2>Riwayat kerja</h2></div>
-        <p>Versi lengkap ada di CV.</p>
+    <section id="cv" data-scene>
+      <span class="idx">04 Pengalaman</span>
+      <h2>Riwayat kerja</h2>
+      <div class="jobs">
+        <div class="job"><span class="when">Jul 2025 – sekarang</span><div><h3>Data Engineer <span>· PT Sinar Logistik Nusantara</span></h3><ul><li>Membangun dan merawat 30+ pipeline harian dari ERP, WMS, dan bank</li><li>Menyusun model data penjualan dan persediaan yang dipakai 4 divisi</li></ul></div></div>
+        <div class="job"><span class="when">Jul 2023 – Jun 2025</span><div><h3>Data Analyst <span>· PT Arta Distribusi Mandiri</span></h3><ul><li>Membuat dashboard KPI penjualan dan piutang di Power BI</li><li>Mengotomatiskan laporan tutup buku bulanan dari 5 hari menjadi 2 hari</li></ul></div></div>
+        <div class="job"><span class="when">Jan 2022 – Jun 2023</span><div><h3>Staf Akuntansi <span>· KAP Hadi Wijaya & Rekan</span></h3><ul><li>Audit umum untuk klien manufaktur dan distribusi</li><li>Rekonsiliasi, pengujian substantif, dan penyusunan kertas kerja</li></ul></div></div>
       </div>
-      <div class="cv">
-        <div>
-          <div class="job"><span class="when">2025 – sekarang</span><div><h3>Data Engineer <span>· PT Sinar Logistik Nusantara</span></h3><ul><li>Membangun dan merawat 30+ pipeline harian dari ERP, WMS, dan bank</li><li>Menyusun model data penjualan dan persediaan yang dipakai 4 divisi</li></ul></div></div>
-          <div class="job"><span class="when">2023 – 2025</span><div><h3>Data Analyst <span>· PT Arta Distribusi Mandiri</span></h3><ul><li>Membuat dashboard KPI penjualan dan piutang di Power BI</li><li>Mengotomatiskan laporan tutup buku bulanan dari 5 hari menjadi 2 hari</li></ul></div></div>
-          <div class="job"><span class="when">2022 – 2023</span><div><h3>Staf Akuntansi <span>· KAP Hadi Wijaya & Rekan</span></h3><ul><li>Audit umum untuk klien manufaktur dan distribusi</li><li>Rekonsiliasi, pengujian substantif, dan penyusunan kertas kerja</li></ul></div></div>
-        </div>
-        <aside class="side">
-          <h3>Pendidikan</h3>
-          <ul><li>S1 Akuntansi<small>2018 – 2022 · IPK 3,62</small></li></ul>
-          <h3>Sertifikasi</h3>
-          <ul>
-            <li>Google Data Analytics<small>2023</small></li>
-            <li>Wakil Perantara Pedagang Efek (WPPE)<small>2024</small></li>
-            <li>dbt Fundamentals<small>2025</small></li>
-          </ul>
-          <a class="btn btn-ghost" href="cv.pdf" download>Unduh CV (PDF)</a>
-        </aside>
+      <div class="side">
+        <div><h3>Pendidikan</h3><ul><li>S1 Akuntansi<small>2018 – 2022 · IPK 3,62</small></li></ul></div>
+        <div><h3>Sertifikasi</h3><ul><li>Google Data Analytics<small>2023</small></li><li>Wakil Perantara Pedagang Efek (WPPE)<small>2024</small></li><li>dbt Fundamentals<small>2025</small></li></ul></div>
       </div>
-    </div>
-  </section>
+      <div class="cvbtn"><a class="btn btn-ghost" href="cv.pdf" download>Unduh CV (PDF)</a></div>
+    </section>
 
-  <section id="kontak">
-    <div class="wrap contact">
-      <div><span class="idx">05 Kontak</span><h2>Mari bicara soal data Anda</h2><p>Paling cepat lewat email. Biasanya saya balas dalam 1–2 hari kerja.</p></div>
+    <section id="kontak" data-scene>
+      <span class="idx">05 Kontak</span>
+      <h2>Mari bicara soal data Anda</h2>
+      <p class="lead">Paling cepat lewat email. Biasanya saya balas dalam 1–2 hari kerja.</p>
       <div class="clinks">
         <a href="mailto:thezarabdullah06@gmail.com"><span>Email</span><span>thezarabdullah06@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span><span>linkedin.com/in/thezarabdullah</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <a href="https://github.com/thezarabdullah06" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/thezarabdullah06</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Thezar Abdullah</span><span>3D Canvas · Tanpa dependensi eksternal</span></div></footer>
+<footer><div><span>© 2026 Thezar Abdullah</span><span>thezar.tech</span></div></footer>
 
 <script>
 (() => {
-  // ---------- data (contoh) ----------
   const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-  const SERIES = [ // v = jumlah kubus per bulan, 1 kubus = Rp 100 jt
-    { name:'Ekspor',      rgb:[74,76,82],    z: 0.66, v:[2,2,3,3,2,4,3,4,4,5,5,6] },
-    { name:'Online',      rgb:[227,162,59],  z: 0.22, v:[3,4,4,5,6,6,7,8,9,10,12,14] },
-    { name:'Ritel',       rgb:[154,156,163], z:-0.22, v:[8,7,8,8,9,8,9,9,8,9,10,11] },
-    { name:'Distributor', rgb:[108,111,118], z:-0.66, v:[11,10,11,12,11,12,12,11,12,12,13,13] },
-  ];
-  const S = 0.2, H = S / 2, STEP_X = 0.28, STEP_Y = 0.22, X0 = -0.6, GATE_X = -1.6;
+  const N = 375;
+  const ACC = [227,162,59], N1 = [154,156,163], N2 = [108,111,118], N3 = [74,76,82], LIGHT = [205,207,212];
   const RAW = [85,87,93], HOVER = [243,210,154];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let seed = 7;
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const smooth = t => t * t * (3 - 2 * t);
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const rp = n => 'Rp ' + (n / 10).toFixed(1).replace('.', ',') + ' M';
+  const key = (rgb, label) => `<span class="ki"><span class="key" style="background:rgb(${rgb})"></span>${label}</span>`;
 
+  // ---------- one scene = where each of the 375 cubes sits, its size, color and tooltip group ----------
+  function newScene(o) {
+    return Object.assign({ pos: new Float32Array(N * 3), half: new Float32Array(N * 3), col: new Float32Array(N * 3), grp: new Int16Array(N).fill(-1), labels: [], lines: [], groups: [] }, o);
+  }
+  function put(sc, k, x, y, z, hx, hy, hz, rgb, g) {
+    const j = k * 3;
+    sc.pos[j] = x; sc.pos[j + 1] = y; sc.pos[j + 2] = z;
+    sc.half[j] = hx; sc.half[j + 1] = hy; sc.half[j + 2] = hz;
+    sc.col[j] = rgb[0]; sc.col[j + 1] = rgb[1]; sc.col[j + 2] = rgb[2];
+    sc.grp[k] = g;
+  }
+  // cubes a scene does not need shrink into a visible cube, so nothing pops in or out
+  function finish(sc, used) {
+    console.assert(used <= N, 'scene uses too many cubes', used);
+    for (let k = used; k < N; k++) {
+      const s = ((k - used) * 7) % used, j = s * 3;
+      put(sc, k, sc.pos[j], sc.pos[j + 1], sc.pos[j + 2], 0, 0, 0, [sc.col[j], sc.col[j + 1], sc.col[j + 2]], -1);
+    }
+    let mn = 1e9, mx = -1e9;
+    for (let k = 0; k < N; k++) { const x = sc.pos[k * 3]; if (x < mn) mn = x; if (x > mx) mx = x; }
+    sc.minX = mn; sc.rangeX = (mx - mn) || 1;
+    return sc;
+  }
+  const seg = (a, b) => [a, b];
+
+  // ---------- 0. hero: monthly sales per channel (with the raw -> transform intro) ----------
+  const SERIES = [ // v = cubes per month, 1 cube = Rp 100 jt
+    { name: 'Ekspor',      rgb: N3,  z: 0.66,  v: [2,2,3,3,2,4,3,4,4,5,5,6] },
+    { name: 'Online',      rgb: ACC, z: 0.22,  v: [3,4,4,5,6,6,7,8,9,10,12,14] },
+    { name: 'Ritel',       rgb: N1,  z: -0.22, v: [8,7,8,8,9,8,9,9,8,9,10,11] },
+    { name: 'Distributor', rgb: N2,  z: -0.66, v: [11,10,11,12,11,12,12,11,12,12,13,13] },
+  ];
+  const H = 0.1, STEP_X = 0.28, STEP_Y = 0.22, X0 = -0.6, GATE_X = -1.6;
+  const S0 = newScene({
+    cam: { t: [X0 + 5.5 * STEP_X, 1.1, 0], yaw: 0.3, pitch: 0.36, w: 5.0, h: 3.4 },
+    hud: 'penjualan_2026.csv<br><b class="rows">0</b> / 375 baris diproses',
+    legend: `<div>${SERIES.slice().reverse().map(s => key(s.rgb, s.name)).join('')}</div><div>1 kubus = Rp 100 jt · data contoh · geser untuk memutar</div>`,
+  });
   const items = [];
   SERIES.forEach((s, si) => s.v.forEach((n, m) => {
-    for (let k = 0; k < n; k++) {
+    S0.groups[si * 12 + m] = [`${MONTHS[m]} 2026 · ${s.name}`, rp(n)];
+    for (let l = 0; l < n; l++) {
+      put(S0, items.length, X0 + m * STEP_X, H + l * STEP_Y, s.z, H, H, H, s.rgb, si * 12 + m);
       items.push({
-        si, m, bar: si * 12 + m,
-        sx: -4.4 + (rand() - .5) * 2.2, sy: 0.3 + rand() * 2.3, sz: (rand() - .5) * 2.6,
+        si, sx: -4.4 + (rand() - .5) * 2.2, sy: 0.3 + rand() * 2.3, sz: (rand() - .5) * 2.6,
         rx: (rand() - .5) * 3.6, ry: (rand() - .5) * 3.6, rz: (rand() - .5) * 3.6,
-        tx: X0 + m * STEP_X, ty: H + k * STEP_Y, tz: s.z,
-        start: 1 + k * 0.09 + m * 0.04 + rand() * 0.5, // 1s hold so the raw pile reads first
-        x: 0, y: 0, z: 0, ax: 0, ay: 0, az: 0, sc: 1, col: RAW, d2: 0
+        start: 1 + l * 0.09 + m * 0.04 + rand() * 0.5, // 1s hold so the raw pile reads first
       });
     }
   }));
-  console.assert(items.length === 375, 'jumlah kubus harus sama dengan total data', items.length);
+  console.assert(items.length === N, 'hero must use every cube', items.length);
+  finish(S0, N);
+  const bx0 = X0 - 0.22, bx1 = X0 + 11 * STEP_X + 0.22;
+  S0.lines = [
+    seg([GATE_X,0,-1.3],[GATE_X,0,1.3]), seg([GATE_X,0,1.3],[GATE_X,2.9,1.3]), seg([GATE_X,2.9,1.3],[GATE_X,2.9,-1.3]), seg([GATE_X,2.9,-1.3],[GATE_X,0,-1.3]),
+    seg([bx0,0,-0.9],[bx1,0,-0.9]), seg([bx1,0,-0.9],[bx1,0,0.9]), seg([bx1,0,0.9],[bx0,0,0.9]), seg([bx0,0,0.9],[bx0,0,-0.9]),
+  ];
+  S0.labels = [
+    { t: 'data mentah', p: [-4.4, 3.0, 0], c: 'big sm', intro: true },
+    { t: 'transform', p: [GATE_X, 3.2, 0], c: 'big sm' },
+    { t: 'laporan bulanan', p: [X0 + 5.5 * STEP_X, 3.5, -0.66], c: 'big sm' },
+    ...[0, 3, 6, 9].map(i => ({ t: MONTHS[i], p: [X0 + i * STEP_X, 0, 1.2] })),
+  ];
   const DUR = 1.8, END = Math.max(...items.map(i => i.start)) + DUR;
 
-  // ---------- self-contained 3D engine (no CDN / no WebGL lockouts) ----------
-  const stage = document.getElementById('stage');
-  const canvas = document.getElementById('canvas3d');
-  const ctx = canvas.getContext('2d');
-  const rowsEl = document.getElementById('rows');
-  const tip = document.getElementById('tip');
-
-  // unit cube geometry: 8 vertices, 6 outward faces with normals
-  const VERTS = [
-    [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
-    [-1,-1, 1],[1,-1, 1],[1,1, 1],[-1,1, 1]
-  ];
-  const FACES = [
-    { i:[4,5,6,7], n:[ 0, 0, 1] }, { i:[1,0,3,2], n:[ 0, 0,-1] },
-    { i:[3,7,6,2], n:[ 0, 1, 0] }, { i:[0,1,5,4], n:[ 0,-1, 0] },
-    { i:[5,1,2,6], n:[ 1, 0, 0] }, { i:[0,4,7,3], n:[-1, 0, 0] },
-  ];
-  // directional sun matching (-3, 8, 6)
-  const SLEN = Math.hypot(-3, 8, 6), LX = -3 / SLEN, LY = 8 / SLEN, LZ = 6 / SLEN;
-  const SH_X = LX / LY, SH_Z = LZ / LY;
-
-  // camera orbit state (yaw, pitch, target follows data from T0 to T1)
-  const T0 = [-2.0, 1.1, 0], T1 = [X0 + 5.5 * STEP_X, 1.0, 0];
-  let yaw = Math.atan2(2.2, 8), pitch = Math.asin(3.0 / Math.hypot(2.2, 3.0, 8));
-  let tyaw = yaw, tpitch = pitch;
-  const YAW0 = yaw;
-  let camX = 0, camY = 0, camZ = 0, tgtX = T0[0], tgtY = T0[1], tgtZ = T0[2];
-  let rx0, rx1, rx2, uy0, uy1, uy2, fz0, fz1, fz2, fl = 800, cw = 1, ch = 1, dpr = 1;
-
-  function buildCamera(q) {
-    yaw += (tyaw - yaw) * 0.14;
-    pitch += (tpitch - pitch) * 0.14;
-    tgtX = lerp(T0[0], T1[0], q);
-    tgtY = lerp(T0[1], T1[1], q);
-    tgtZ = lerp(T0[2], T1[2], q);
-    const aspect = cw / Math.max(1, ch);
-    const dist = (14 - 3 * q) * Math.max(1, 1.25 / aspect);
-    const cp = Math.cos(pitch);
-    camX = tgtX + dist * cp * Math.sin(yaw);
-    camY = tgtY + dist * Math.sin(pitch);
-    camZ = tgtZ + dist * cp * Math.cos(yaw);
-    // forward (camera -> target)
-    let fx = tgtX - camX, fy = tgtY - camY, fz = tgtZ - camZ;
-    let l = Math.hypot(fx, fy, fz); fx /= l; fy /= l; fz /= l;
-    // right = normalize(forward x worldUp(0,1,0)) = (-fz, 0, fx)
-    let rlen = Math.hypot(-fz, fx) || 1;
-    rx0 = -fz / rlen; rx1 = 0; rx2 = fx / rlen;
-    // up = right x forward
-    uy0 = rx1 * fz - rx2 * fy;
-    uy1 = rx2 * fx - rx0 * fz;
-    uy2 = rx0 * fy - rx1 * fx;
-    fz0 = fx; fz1 = fy; fz2 = fz;
-    fl = (ch * 0.5) / Math.tan(16 * Math.PI / 180); // 32 deg vertical FOV
+  // ---------- 1. tentang: a T-account, debit equals credit ----------
+  const S1 = newScene({
+    cam: { t: [0, 0.8, 0], yaw: 0.45, pitch: 0.4, w: 4.6, h: 2.6 },
+    hud: 'jurnal_umum_des.csv<br>360 baris · debit = kredit',
+    legend: `<div>${key(N1, 'Debit')}${key(N2, 'Kredit')}</div><div>1 kubus = Rp 100 jt · selisih Rp 0</div>`,
+    groups: [['Debit · 180 baris jurnal', 'Rp 18,0 M'], ['Kredit · 180 baris jurnal', 'Rp 18,0 M']],
+  });
+  for (let k = 0; k < 360; k++) {
+    const side = k < 180 ? 0 : 1, j = k % 180, xi = j % 6, zi = Math.floor(j / 6) % 5, yi = Math.floor(j / 30);
+    put(S1, k, (side ? 0.55 : -1.75) + xi * 0.24, H + yi * 0.22, -0.48 + zi * 0.24, H, H, H, side ? N2 : N1, side);
   }
+  finish(S1, 360);
+  S1.lines = [seg([-2.1,1.75,-0.85],[2.1,1.75,-0.85]), seg([0,1.75,-0.85],[0,0,-0.85]), seg([0,0,-0.85],[0,0,0.85])];
+  S1.labels = [
+    { t: 'Debit · Rp 18,0 M', p: [-1.15, 2.0, -0.85], c: 'big' },
+    { t: 'Kredit · Rp 18,0 M', p: [1.15, 2.0, -0.85], c: 'big' },
+  ];
 
+  // ---------- 2. bidang: hours per field, six towers along one data path ----------
+  const FIELDS = [
+    ['Data engineering', 10], ['Data analytics', 8], ['Akuntansi', 7],
+    ['Pasar modal', 4], ['ERP & supply chain', 5], ['Web & otomasi AI', 3],
+  ];
+  const ZIG = [0.35, -0.25, 0.3, -0.3, 0.3, -0.2];
+  const S2 = newScene({
+    cam: { t: [0, 0.9, 0], yaw: 0.32, pitch: 0.4, w: 6.6, h: 2.8 },
+    hud: 'timesheet_2025.csv<br>3.330 jam di enam bidang',
+    legend: '<div>01 Data engineering · 02 Analitik · 03 Akuntansi</div><div>04 Pasar modal · 05 ERP · 06 Web & AI · 1 kubus = 10 jam</div>',
+    groups: FIELDS.map(([n, h]) => [n, (h * 90).toLocaleString('id-ID') + ' jam']),
+  });
+  let used = 0;
+  FIELDS.forEach(([, h], f) => {
+    const cx = -2.5 + f * 1.0, cz = ZIG[f];
+    for (let l = 0; l < h; l++) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++)
+      put(S2, used++, cx + (a - 1) * 0.24, H + l * 0.22, cz + (b - 1) * 0.24, H, H, H, f === 0 ? ACC : f % 2 ? N1 : N2, f);
+    S2.labels.push({ t: '0' + (f + 1), p: [cx, H + h * 0.22 + 0.25, cz], c: 'big' });
+  });
+  finish(S2, used);
+  for (let f = 0; f < 5; f++) S2.lines.push(seg([-2.5 + f, 0, ZIG[f]], [-1.5 + f, 0, ZIG[f + 1]]));
+
+  // ---------- 3. proyek: portfolio vs IHSG over 52 weeks ----------
+  seed = 42;
+  const NW = 52, P = [100], I = [100];
+  for (let i = 1; i < NW; i++) {
+    const mkt = (rand() - .5) * 0.035 + 0.0012;
+    I.push(I[i - 1] * (1 + mkt));
+    P.push(P[i - 1] * (1 + mkt * 1.1 + (rand() - .5) * 0.02 + 0.0022));
+  }
+  const pct = v => (v >= 100 ? '+' : '') + (v - 100).toFixed(1).replace('.', ',') + '%';
+  document.getElementById('kpiP').textContent = pct(P[NW - 1]);
+  document.getElementById('kpiI').textContent = pct(I[NW - 1]);
+  const lo = Math.min(...P, ...I) - 1.5;
+  let levels = 13, cols;
+  do { // shrink the vertical scale until columns + benchmark line fit in 375 cubes
+    levels--;
+    const unit = (Math.max(...P) - lo) / levels;
+    cols = P.map(v => Math.max(1, Math.round((v - lo) / unit)));
+    cols.unit = unit;
+  } while (cols.reduce((a, b) => a + b, 0) + NW > N);
+  const WX = w => -3.3 + w * 0.13, HQ = 0.05, SY = 0.135;
+  const S3 = newScene({
+    cam: { t: [0, 0.8, 0], yaw: 0.42, pitch: 0.34, w: 6.7, h: 2.3 },
+    hud: 'portofolio_bei.csv<br>52 minggu · indeks awal = 100',
+    legend: `<div>${key(ACC, 'Portofolio ' + pct(P[NW - 1]))}${key(LIGHT, 'IHSG ' + pct(I[NW - 1]))}</div><div>tinggi = nilai indeks · data contoh</div>`,
+    groups: P.map((v, w) => [`Minggu ${w + 1}`, `Portofolio ${v.toFixed(0)} · IHSG ${I[w].toFixed(0)}`]),
+  });
+  used = 0;
+  cols.forEach((c, w) => { for (let l = 0; l < c; l++) put(S3, used++, WX(w), HQ + l * SY, -0.06, HQ, HQ, HQ, ACC, w); });
+  I.forEach((v, w) => put(S3, used++, WX(w), HQ + (v - lo) / cols.unit * SY, 0.32, 0.06, 0.024, 0.06, LIGHT, w));
+  finish(S3, used);
+  S3.lines = [seg([WX(0) - 0.1, 0, 0.45], [WX(NW - 1) + 0.1, 0, 0.45])];
+  S3.labels = [
+    { t: 'Portofolio ' + pct(P[NW - 1]), p: [WX(NW - 1) - 0.55, HQ + cols[NW - 1] * SY + 0.32, -0.06], c: 'big' },
+    { t: 'IHSG ' + pct(I[NW - 1]), p: [WX(NW - 1) - 0.1, 0, 0.85] },
+    ...[['Jan', 0], ['Apr', 13], ['Jul', 26], ['Okt', 39]].map(([t, w]) => ({ t, p: [WX(w), 0, 0.78] })),
+  ];
+
+  // ---------- 4. cv: career as a 3D timeline, one column per month ----------
+  const JOBS = [
+    ['Staf Akuntansi', 'KAP Hadi Wijaya & Rekan', 0, 17, 'Jan 2022 – Jun 2023'],
+    ['Data Analyst', 'PT Arta Distribusi Mandiri', 18, 41, 'Jul 2023 – Jun 2025'],
+    ['Data Engineer', 'PT Sinar Logistik Nusantara', 42, 59, 'Jul 2025 – sekarang'],
+  ];
+  const MX = mo => -3.0 + mo * 0.1;
+  const S4 = newScene({
+    cam: { t: [0, 0.7, 0], yaw: 0.4, pitch: 0.42, w: 6.0, h: 2.2 },
+    hud: 'riwayat_kerja.csv<br>Jan 2022 – sekarang · 1 kolom = 1 bulan',
+    legend: `<div>${key(N2, 'Staf Akuntansi')}${key(N1, 'Data Analyst')}${key(ACC, 'Data Engineer')}</div><div>tiap pindah kerja naik satu tingkat</div>`,
+    groups: JOBS.map(([t, c, , , w]) => [`${t} · ${c}`, w]),
+  });
+  used = 0;
+  JOBS.forEach(([t, , a, b], j) => {
+    const z = 0.45 - j * 0.45, yb = j * 0.38;
+    for (let mo = a; mo <= b; mo++) for (let yi = 0; yi < 2; yi++) for (let zi = 0; zi < 2; zi++)
+      put(S4, used++, MX(mo), yb + 0.05 + yi * 0.1, z + (zi - .5) * 0.1, 0.045, 0.045, 0.045, j === 2 ? ACC : j ? N1 : N2, j);
+    S4.labels.push({ t, p: [MX(a) + 0.45, yb + 0.44, z], c: 'big' });
+  });
+  finish(S4, used);
+  S4.lines = [seg([MX(0) - 0.1, 0, 0.75], [MX(59) + 0.1, 0, 0.75])];
+  [2022, 2023, 2024, 2025, 2026].forEach((y, i) => {
+    S4.lines.push(seg([MX(i * 12), 0, 0.72], [MX(i * 12), 0, 0.82]));
+    S4.labels.push({ t: String(y), p: [MX(i * 12), 0, 1.0], c: i % 2 ? 'sm' : '' });
+  });
+
+  // ---------- 5. kontak: the same 375 cubes as one tidy table ----------
+  const S5 = newScene({
+    cam: { t: [0, 0.65, 0], yaw: 0.6, pitch: 0.45, w: 4.2, h: 2.2 },
+    hud: 'laporan_final.csv<br>375 baris · 0 duplikat',
+    legend: `<div>${key(ACC, 'Header')}${key(N1, 'Baris data')}</div><div>kubus yang sama dari awal halaman, sekarang rapi</div>`,
+    groups: [['laporan_final.csv', '375 baris, siap dipakai']],
+  });
+  for (let k = 0; k < N; k++) {
+    const xi = k % 15, zi = Math.floor(k / 15) % 5, yi = Math.floor(k / 75);
+    put(S5, k, -1.54 + xi * 0.22, H + yi * 0.22, -0.44 + zi * 0.22, H, H, H, yi === 4 ? ACC : yi % 2 ? N2 : N1, 0);
+  }
+  finish(S5, N);
+  S5.labels = [{ t: '375 baris · siap dipakai', p: [0, 1.85, 0], c: 'big' }];
+
+  const SC = [S0, S1, S2, S3, S4, S5], LAST = SC.length - 1;
+
+  // ---------- DOM ----------
+  const viz = document.getElementById('viz'), canvas = document.getElementById('canvas3d'), ctx = canvas.getContext('2d');
+  const hudEl = document.getElementById('hud'), legendEl = document.getElementById('legend'), tip = document.getElementById('tip');
+  const replayBtn = document.getElementById('replay');
+  const anchors = [...document.querySelectorAll('[data-scene]')].slice(1); // boundaries between scenes
+  console.assert(anchors.length === LAST, 'one section per scene');
+
+  const tags = [];
+  SC.forEach((sc, si) => sc.labels.forEach(l => {
+    const el = Object.assign(document.createElement('div'), { className: 'tag ' + (l.c || ''), textContent: l.t });
+    viz.appendChild(el);
+    tags.push({ el, si, p: l.p, intro: l.intro });
+  }));
+
+  // ---------- per-cube animation constants ----------
+  const jit = new Float32Array(N), spin = new Float32Array(N);
+  seed = 99;
+  for (let k = 0; k < N; k++) { jit[k] = rand(); spin[k] = (rand() - .5) * 2.4; }
+  const STG = 0.45, LIFT = 0.45;
+  const cur = { pos: new Float32Array(N * 3), half: new Float32Array(N * 3), col: new Float32Array(N * 3), rot: new Float32Array(N * 3) };
+
+  // ---------- scroll -> continuous scene index s ----------
+  let bounds = [], sTarget = 0, s = 0, band = 0;
+  const mobile = matchMedia('(max-width: 960px)');
+  function measure() {
+    bounds = anchors.map(a => a.getBoundingClientRect().top + scrollY);
+    band = mobile.matches ? viz.offsetHeight : 0;
+    readScroll();
+  }
+  function readScroll() {
+    const vis = innerHeight - band, c = scrollY + band + vis * 0.5, B = vis * 0.32;
+    let v = 0;
+    for (const b of bounds) v += smooth(clamp((c - b + B) / (2 * B), 0, 1));
+    sTarget = v;
+  }
+  addEventListener('scroll', readScroll, { passive: true });
+  addEventListener('resize', measure);
+  new ResizeObserver(measure).observe(document.body);
+
+  // ---------- camera ----------
+  const T0 = [-2.0, 1.1, 0];
+  let uyaw = 0, upitch = 0, tuyaw = 0, tupitch = 0;
+  let camX, camY, camZ, rx0, rx2, uy0, uy1, uy2, fz0, fz1, fz2, fl, cw = 1, ch = 1, dpr = 1;
+  const TANV = Math.tan(16 * Math.PI / 180);
+  function camOf(sc, introQ) {
+    const c = sc.cam;
+    if (sc !== S0 || introQ >= 1) return c;
+    return { t: [lerp(T0[0], c.t[0], introQ), c.t[1], 0], yaw: c.yaw, pitch: c.pitch, w: lerp(8.5, c.w, introQ), h: c.h };
+  }
+  function setCamera(A, B, e) {
+    const tx = lerp(A.t[0], B.t[0], e), ty = lerp(A.t[1], B.t[1], e), tz = lerp(A.t[2], B.t[2], e);
+    const yaw = lerp(A.yaw, B.yaw, e) + uyaw, pitch = clamp(lerp(A.pitch, B.pitch, e) + upitch, 0.12, 1.0);
+    const w = lerp(A.w, B.w, e), h = lerp(A.h, B.h, e), aspect = cw / Math.max(1, ch);
+    const dist = Math.max((w / 2) / (TANV * aspect), (h / 2) / TANV) * 1.18 + 2;
+    const cp = Math.cos(pitch);
+    camX = tx + dist * cp * Math.sin(yaw); camY = ty + dist * Math.sin(pitch); camZ = tz + dist * cp * Math.cos(yaw);
+    let fx = tx - camX, fy = ty - camY, fz = tz - camZ;
+    const l = Math.hypot(fx, fy, fz); fx /= l; fy /= l; fz /= l;
+    const rl = Math.hypot(fz, fx) || 1;
+    rx0 = -fz / rl; rx2 = fx / rl;
+    uy0 = -rx2 * fy; uy1 = rx2 * fx - rx0 * fz; uy2 = rx0 * fy;
+    fz0 = fx; fz1 = fy; fz2 = fz;
+    fl = (ch * 0.5) / TANV;
+  }
   function project(x, y, z) {
     const dx = x - camX, dy = y - camY, dz = z - camZ;
     const pz = dx * fz0 + dy * fz1 + dz * fz2;
     if (pz <= 0.1) return null;
-    const s = fl / pz;
-    return [
-      cw * 0.5 + (dx * rx0 + dy * rx1 + dz * rx2) * s,
-      ch * 0.5 - (dx * uy0 + dy * uy1 + dz * uy2) * s,
-      pz
-    ];
+    const k = fl / pz;
+    return [cw * 0.5 + (dx * rx0 + dz * rx2) * k, ch * 0.5 - (dx * uy0 + dy * uy1 + dz * uy2) * k];
   }
 
-  // ---------- labels projected from 3D ----------
-  const tags = [];
-  const addTag = (text, pos, cls = '') => {
-    const el = Object.assign(document.createElement('div'), { className: 'tag ' + cls, textContent: text });
-    stage.appendChild(el);
-    tags.push({ el, pos });
-  };
-  addTag('data mentah', [-4.4, 3.0, 0], 'big');
-  addTag('transform', [GATE_X, 3.25, 0], 'big');
-  addTag('laporan bulanan', [X0 + 5.5 * STEP_X, 3.6, -0.66], 'big');
-  MONTHS.forEach((m, i) => i % 3 || addTag(m, [X0 + i * STEP_X, 0, 1.2]));
-  const rawTag = tags[0].el;
-
-  function placeTags() {
-    for (const t of tags) {
-      const p = project(t.pos[0], t.pos[1], t.pos[2]);
-      if (!p) continue;
-      t.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) translate(-50%,-50%)`;
+  // ---------- compute every cube for the current s ----------
+  let t0 = reduce ? -1e9 : performance.now(), landed = N, introQ = 1, introLive = false;
+  function compute() {
+    const i = Math.min(Math.floor(s), LAST - 1), m = s - i, A = SC[i], B = SC[i + 1];
+    const t = (performance.now() - t0) / 1000;
+    introLive = i === 0 && m < 1 && t < END;
+    introQ = ease(clamp((t - 1) / (END - 1), 0, 1));
+    landed = 0;
+    for (let k = 0; k < N; k++) {
+      const j = k * 3;
+      let ax = A.pos[j], ay = A.pos[j + 1], az = A.pos[j + 2], hx = A.half[j], hy = A.half[j + 1], hz = A.half[j + 2];
+      let cr = A.col[j], cg = A.col[j + 1], cb = A.col[j + 2], rx = 0, ry = 0, rz = 0;
+      if (i === 0) { // hero intro: raw record -> transform gate -> its bar
+        const it = items[k], p = clamp((t - it.start) / DUR, 0, 1);
+        if (p === 1) landed++;
+        else {
+          const gy = ay * 0.5 + 0.9, gz = az;
+          if (p < 0.5) {
+            const e = ease(p * 2), r = 1 - e;
+            ax = lerp(it.sx, GATE_X, e); ay = lerp(it.sy, gy, e); az = lerp(it.sz, gz, e);
+            rx = it.rx * r; ry = it.ry * r; rz = it.rz * r;
+            hx = hy = hz = H * (0.75 + 0.25 * e);
+            cr = RAW[0]; cg = RAW[1]; cb = RAW[2];
+          } else {
+            const e = ease((p - .5) * 2);
+            ax = lerp(GATE_X, ax, e); ay = lerp(gy, ay, e); az = lerp(gz, az, e);
+          }
+        }
+      }
+      // morph A -> B as a wave from left to right, cubes lift a little while they travel
+      const d = ((B.pos[j] - B.minX) / B.rangeX) * 0.7 + jit[k] * 0.3;
+      const e = m <= 0 ? 0 : m >= 1 ? 1 : ease(clamp((m - d * STG) / (1 - STG), 0, 1));
+      const lift = Math.sin(Math.PI * e);
+      cur.pos[j] = lerp(ax, B.pos[j], e);
+      cur.pos[j + 1] = lerp(ay, B.pos[j + 1], e) + lift * LIFT;
+      cur.pos[j + 2] = lerp(az, B.pos[j + 2], e);
+      cur.half[j] = lerp(hx, B.half[j], e); cur.half[j + 1] = lerp(hy, B.half[j + 1], e); cur.half[j + 2] = lerp(hz, B.half[j + 2], e);
+      cur.col[j] = lerp(cr, B.col[j], e); cur.col[j + 1] = lerp(cg, B.col[j + 1], e); cur.col[j + 2] = lerp(cb, B.col[j + 2], e);
+      cur.rot[j] = rx * (1 - e) + lift * spin[k] * 0.5; cur.rot[j + 1] = ry * (1 - e) + lift * spin[k]; cur.rot[j + 2] = rz * (1 - e);
     }
+    setCamera(camOf(A, introQ), camOf(B, 1), ease(m));
   }
 
-  // ---------- wireframes (transform gate + chart base) ----------
-  const bx0 = X0 - 0.22, bx1 = X0 + 11 * STEP_X + 0.22;
-  const GATE_SEGS = [
-    [[GATE_X,0,-1.3],[GATE_X,0,1.3]], [[GATE_X,0,1.3],[GATE_X,2.9,1.3]],
-    [[GATE_X,2.9,1.3],[GATE_X,2.9,-1.3]], [[GATE_X,2.9,-1.3],[GATE_X,0,-1.3]],
+  // ---------- draw ----------
+  const VERTS = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
+  const FACES = [
+    { i: [4,5,6,7], n: [0,0,1] }, { i: [1,0,3,2], n: [0,0,-1] }, { i: [3,7,6,2], n: [0,1,0] },
+    { i: [0,1,5,4], n: [0,-1,0] }, { i: [5,1,2,6], n: [1,0,0] }, { i: [0,4,7,3], n: [-1,0,0] },
   ];
-  const BASE_SEGS = [
-    [[bx0,0.001,-0.9],[bx1,0.001,-0.9]], [[bx1,0.001,-0.9],[bx1,0.001,0.9]],
-    [[bx1,0.001,0.9],[bx0,0.001,0.9]], [[bx0,0.001,0.9],[bx0,0.001,-0.9]],
-  ];
-  function drawSegs(segs, color) {
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (const [a, b] of segs) {
-      const pa = project(a[0], a[1], a[2]), pb = project(b[0], b[1], b[2]);
-      if (pa && pb) { ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); }
-    }
-    ctx.stroke();
-  }
-
-  // ---------- animation + hit test state ----------
-  let t0 = reduce ? -1e9 : performance.now(), done = false, hovered = -1, flowQ = 0;
-  let px = -1, py = -1, pointerInside = false, dragging = false, dragX = 0, dragY = 0;
-  const order = items.map((_, i) => i);
-  const hitPolys = []; // filled while drawing so hover matches exact visible cube faces
+  const SL = Math.hypot(-3, 8, 6), LX = -3 / SL, LY = 8 / SL, LZ = 6 / SL, SHX = LX / LY, SHZ = LZ / LY;
+  const order = Array.from({ length: N }, (_, k) => k), d2 = new Float32Array(N), pts = new Array(8);
+  const hitPolys = [];
+  let hovered = -1, hoverScene = -1;
+  const weight = si => clamp(1 - Math.abs(s - si) * 3, 0, 1);
 
   function rotMat(ax, ay, az) {
-    const cx = Math.cos(ax), sx = Math.sin(ax);
-    const cy = Math.cos(ay), sy = Math.sin(ay);
-    const cz = Math.cos(az), sz = Math.sin(az);
-    return [
-      cy * cz, sx * sy * cz - cx * sz, cx * sy * cz + sx * sz,
-      cy * sz, sx * sy * sz + cx * cz, cx * sy * sz - sx * cz,
-      -sy,     sx * cy,                cx * cy
-    ];
+    const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay), cz = Math.cos(az), sz = Math.sin(az);
+    return [cy*cz, sx*sy*cz - cx*sz, cx*sy*cz + sx*sz, cy*sz, sx*sy*sz + cx*cz, cx*sy*sz - sx*cz, -sy, sx*cy, cx*cy];
   }
-
-  function pointInQuad(x, y, q) {
-    let inside = false;
-    for (let i = 0, j = 3; i < 4; j = i++) {
-      const xi = q[i][0], yi = q[i][1], xj = q[j][0], yj = q[j][1];
-      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
-    }
-    return inside;
-  }
-
-  function stepState(t) {
-    let landed = 0;
-    for (let i = 0; i < items.length; i++) {
-      const it = items[i];
-      const p = clamp((t - it.start) / DUR, 0, 1);
-      const gy = it.ty * 0.5 + 0.9, gz = it.tz;
-      if (p < 0.5) {
-        const e = ease(p * 2);
-        it.x = lerp(it.sx, GATE_X, e);
-        it.y = lerp(it.sy, gy, e);
-        it.z = lerp(it.sz, gz, e);
-        const r = 1 - e;
-        it.ax = it.rx * r; it.ay = it.ry * r; it.az = it.rz * r;
-        it.sc = 0.75 + 0.25 * e;
-        it.col = RAW;
-      } else {
-        const e = ease((p - .5) * 2);
-        it.x = lerp(GATE_X, it.tx, e);
-        it.y = lerp(gy, it.ty, e);
-        it.z = lerp(gz, it.tz, e);
-        it.ax = it.ay = it.az = 0;
-        it.sc = 1;
-        it.col = SERIES[it.si].rgb;
-      }
-      if (p === 1) landed++;
-    }
-    rowsEl.textContent = landed;
-    rawTag.style.opacity = landed > 300 ? 0 : 1;
-    flowQ = ease(clamp((t - 1) / (END - 1), 0, 1));
-    if (t >= END) done = true;
-  }
+  function quad(q) { ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]); ctx.lineTo(q[2][0], q[2][1]); ctx.lineTo(q[3][0], q[3][1]); ctx.closePath(); }
 
   function render() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, cw, ch);
 
-    buildCamera(flowQ);
-
-    // 1. base frame + projected ground shadows
-    drawSegs(BASE_SEGS, '#3a3c42');
+    // floor shadows
     ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    for (let i = 0; i < items.length; i++) {
-      const it = items[i], hs = H * it.sc;
-      const sx = it.x - it.y * SH_X, sz = it.z - it.y * SH_Z;
-      const p0 = project(sx - hs, 0, sz - hs), p1 = project(sx + hs, 0, sz - hs);
-      const p2 = project(sx + hs, 0, sz + hs), p3 = project(sx - hs, 0, sz + hs);
-      if (p0 && p1 && p2 && p3) {
-        ctx.beginPath();
-        ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
-        ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]);
-        ctx.closePath(); ctx.fill();
-      }
+    for (let k = 0; k < N; k++) {
+      const j = k * 3, hx = cur.half[j], hz = cur.half[j + 2];
+      if (hx < 0.004) continue;
+      const y = cur.pos[j + 1], sx = cur.pos[j] - y * SHX, sz = cur.pos[j + 2] - y * SHZ;
+      const a = project(sx - hx, 0, sz - hz), b = project(sx + hx, 0, sz - hz), c = project(sx + hx, 0, sz + hz), d = project(sx - hx, 0, sz + hz);
+      if (a && b && c && d) { quad([a, b, c, d]); ctx.fill(); }
     }
-    drawSegs(GATE_SEGS, '#3a3c42');
+    // hairlines of each scene, faded by how close we are to it
+    ctx.strokeStyle = '#3a3c42'; ctx.lineWidth = 1;
+    SC.forEach((sc, si) => {
+      const w = weight(si);
+      if (w <= 0.01) return;
+      ctx.globalAlpha = w; ctx.beginPath();
+      for (const [a, b] of sc.lines) { const pa = project(...a), pb = project(...b); if (pa && pb) { ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); } }
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
 
-    // 2. sort cubes back-to-front by squared distance from camera
-    for (let i = 0; i < items.length; i++) {
-      const it = items[i];
-      const dx = it.x - camX, dy = it.y - camY, dz = it.z - camZ;
-      it.d2 = dx * dx + dy * dy + dz * dz;
-    }
-    order.sort((a, b) => items[b].d2 - items[a].d2);
+    // painter's sort, far to near
+    for (let k = 0; k < N; k++) { const j = k * 3, dx = cur.pos[j] - camX, dy = cur.pos[j + 1] - camY, dz = cur.pos[j + 2] - camZ; d2[k] = dx * dx + dy * dy + dz * dz; }
+    order.sort((a, b) => d2[b] - d2[a]);
 
-    // 3. draw cubes (back-face culled + directional & hemisphere shading)
+    const hs = Math.round(s), settled = Math.abs(s - hs) < 0.04 && !introLive, grp = SC[hs].grp;
     hitPolys.length = 0;
-    const pts = new Array(8);
-    for (let oi = 0; oi < order.length; oi++) {
-      const it = items[order[oi]];
-      const hs = H * it.sc;
-      const rotated = it.ax !== 0 || it.ay !== 0 || it.az !== 0;
-      const R = rotated ? rotMat(it.ax, it.ay, it.az) : null;
+    ctx.lineWidth = 0.6; ctx.strokeStyle = 'rgba(15,16,18,0.25)';
+    for (let oi = 0; oi < N; oi++) {
+      const k = order[oi], j = k * 3, hx = cur.half[j], hy = cur.half[j + 1], hz = cur.half[j + 2];
+      if (hx < 0.004) continue;
+      const x = cur.pos[j], y = cur.pos[j + 1], z = cur.pos[j + 2];
+      const R = (cur.rot[j] || cur.rot[j + 1] || cur.rot[j + 2]) ? rotMat(cur.rot[j], cur.rot[j + 1], cur.rot[j + 2]) : null;
       let ok = true;
       for (let v = 0; v < 8; v++) {
-        let vx = VERTS[v][0] * hs, vy = VERTS[v][1] * hs, vz = VERTS[v][2] * hs;
-        if (R) {
-          const nx = R[0]*vx + R[1]*vy + R[2]*vz;
-          const ny = R[3]*vx + R[4]*vy + R[5]*vz;
-          const nz = R[6]*vx + R[7]*vy + R[8]*vz;
-          vx = nx; vy = ny; vz = nz;
-        }
-        const p = project(it.x + vx, it.y + vy, it.z + vz);
+        let vx = VERTS[v][0] * hx, vy = VERTS[v][1] * hy, vz = VERTS[v][2] * hz;
+        if (R) { const a = R[0]*vx + R[1]*vy + R[2]*vz, b = R[3]*vx + R[4]*vy + R[5]*vz, c = R[6]*vx + R[7]*vy + R[8]*vz; vx = a; vy = b; vz = c; }
+        const p = project(x + vx, y + vy, z + vz);
         if (!p) { ok = false; break; }
         pts[v] = p;
       }
       if (!ok) continue;
-
-      let br = it.col[0], bg = it.col[1], bb = it.col[2];
-      if (it.bar === hovered && done) {
-        br = lerp(br, HOVER[0], .55); bg = lerp(bg, HOVER[1], .55); bb = lerp(bb, HOVER[2], .55);
-      }
-
+      let r = cur.col[j], g = cur.col[j + 1], b = cur.col[j + 2];
+      const hot = settled && hovered >= 0 && hoverScene === hs && grp[k] === hovered;
+      if (hot) { r = lerp(r, HOVER[0], .55); g = lerp(g, HOVER[1], .55); b = lerp(b, HOVER[2], .55); }
       for (let f = 0; f < 6; f++) {
-        const fc = FACES[f];
-        let nx = fc.n[0], ny = fc.n[1], nz = fc.n[2];
-        if (R) {
-          const rx = R[0]*nx + R[1]*ny + R[2]*nz;
-          const ry = R[3]*nx + R[4]*ny + R[5]*nz;
-          const rz = R[6]*nx + R[7]*ny + R[8]*nz;
-          nx = rx; ny = ry; nz = rz;
-        }
-        // cull faces pointing away from camera
-        const vx = camX - (it.x + nx * hs), vy = camY - (it.y + ny * hs), vz = camZ - (it.z + nz * hs);
-        if (nx * vx + ny * vy + nz * vz <= 0) continue;
-
-        const ndotl = Math.max(0, nx * LX + ny * LY + nz * LZ);
-        const hemi = 0.5 + 0.5 * ny;
-        const shade = 0.30 + 0.28 * hemi + 0.54 * ndotl;
-        const fill = `rgb(${Math.min(255, Math.round(br * shade))},${Math.min(255, Math.round(bg * shade))},${Math.min(255, Math.round(bb * shade))})`;
-        const q = [pts[fc.i[0]], pts[fc.i[1]], pts[fc.i[2]], pts[fc.i[3]]];
-        ctx.fillStyle = fill;
-        ctx.strokeStyle = 'rgba(15,16,18,0.22)';
-        ctx.lineWidth = 0.6;
-        ctx.beginPath();
-        ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]);
-        ctx.lineTo(q[2][0], q[2][1]); ctx.lineTo(q[3][0], q[3][1]);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        if (done) hitPolys.push({ bar: it.bar, q });
+        let nx = FACES[f].n[0], ny = FACES[f].n[1], nz = FACES[f].n[2];
+        if (R) { const a = R[0]*nx + R[1]*ny + R[2]*nz, bb = R[3]*nx + R[4]*ny + R[5]*nz, c = R[6]*nx + R[7]*ny + R[8]*nz; nx = a; ny = bb; nz = c; }
+        const fx = x + nx * hx, fy = y + ny * hy, fzz = z + nz * hz;
+        if (nx * (camX - fx) + ny * (camY - fy) + nz * (camZ - fzz) <= 0) continue; // back face
+        const sh = 0.30 + 0.28 * (0.5 + 0.5 * ny) + 0.54 * Math.max(0, nx * LX + ny * LY + nz * LZ);
+        const q = [pts[FACES[f].i[0]], pts[FACES[f].i[1]], pts[FACES[f].i[2]], pts[FACES[f].i[3]]];
+        ctx.fillStyle = `rgb(${Math.min(255, r * sh | 0)},${Math.min(255, g * sh | 0)},${Math.min(255, b * sh | 0)})`;
+        quad(q); ctx.fill(); ctx.stroke();
+        if (settled && grp[k] >= 0) hitPolys.push(k, q);
       }
     }
-    placeTags();
-  }
 
-  // ---------- pointer orbit + hover pick ----------
-  function setHover(bar) {
-    if (bar === hovered) return;
-    hovered = bar;
-    tip.style.opacity = bar < 0 ? 0 : 1;
-    if (bar >= 0) {
-      const s = SERIES[Math.floor(bar / 12)], m = bar % 12, n = s.v[m];
-      tip.innerHTML = `<span>${MONTHS[m]} 2026 · ${s.name}</span><span class="num">Rp ${(n / 10).toFixed(1).replace('.', ',')} M</span>`;
+    // labels
+    for (const tg of tags) {
+      const w = weight(tg.si) * (tg.intro ? (landed > 300 ? 0 : 1) : 1);
+      tg.el.style.opacity = w;
+      if (w <= 0) continue;
+      const p = project(...tg.p);
+      if (p) tg.el.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`;
     }
+    const rows = hudEl.querySelector('.rows');
+    if (rows) rows.textContent = landed;
   }
 
-  canvas.addEventListener('pointerdown', e => {
-    dragging = true; dragX = e.clientX; dragY = e.clientY;
-    canvas.setPointerCapture(e.pointerId);
-  });
-  canvas.addEventListener('pointerup', e => { dragging = false; canvas.releasePointerCapture(e.pointerId); });
+  // ---------- HUD follows the nearest scene ----------
+  let hudScene = -1;
+  function syncHud() {
+    const hs = Math.round(s);
+    if (hs === hudScene) return;
+    hudScene = hs;
+    hudEl.innerHTML = SC[hs].hud;
+    legendEl.innerHTML = SC[hs].legend;
+    replayBtn.style.opacity = hs === 0 ? 1 : 0;
+    replayBtn.style.pointerEvents = hs === 0 ? 'auto' : 'none';
+    setHover(-1);
+  }
+
+  // ---------- pointer: drag to orbit, hover for values ----------
+  let px = 0, py = 0, inside = false, dragging = false, dragX = 0, dragY = 0, needsPick = false;
+  function setHover(g) {
+    const hs = Math.round(s);
+    if (g === hovered && hs === hoverScene) return;
+    hovered = g; hoverScene = hs;
+    tip.style.opacity = g < 0 ? 0 : 1;
+    if (g >= 0) { const [a, b] = SC[hs].groups[g]; tip.innerHTML = `<span>${a}</span><span class="num">${b}</span>`; }
+  }
+  function inQuad(x, y, q) {
+    let c = false;
+    for (let i = 0, j = 3; i < 4; j = i++) {
+      const xi = q[i][0], yi = q[i][1], xj = q[j][0], yj = q[j][1];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+    }
+    return c;
+  }
+  function pick() {
+    const grp = SC[Math.round(s)].grp;
+    for (let n = hitPolys.length - 2; n >= 0; n -= 2) if (inQuad(px, py, hitPolys[n + 1])) return grp[hitPolys[n]];
+    return -1;
+  }
+  canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; dragging = true; dragX = e.clientX; dragY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
   canvas.addEventListener('pointercancel', () => { dragging = false; });
   canvas.addEventListener('pointermove', e => {
-    const r = stage.getBoundingClientRect();
-    px = e.clientX - r.left; py = e.clientY - r.top;
-    pointerInside = true;
+    const r = viz.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top; inside = true; needsPick = true;
+    tip.style.transform = `translate(${px + 16}px, ${py - 56}px)`;
     if (dragging) {
-      tyaw = clamp(tyaw - (e.clientX - dragX) * 0.006, YAW0 - 0.7, YAW0 + 0.6);
-      tpitch = clamp(tpitch + (e.clientY - dragY) * 0.005, 0.22, 0.87);
+      tuyaw = clamp(tuyaw - (e.clientX - dragX) * 0.006, -0.8, 0.8);
+      tupitch = clamp(tupitch + (e.clientY - dragY) * 0.004, -0.2, 0.4);
       dragX = e.clientX; dragY = e.clientY;
     }
   });
-  canvas.addEventListener('pointerleave', () => { pointerInside = false; setHover(-1); });
+  canvas.addEventListener('pointerleave', () => { inside = false; setHover(-1); });
+  replayBtn.onclick = () => { t0 = performance.now(); };
 
-  document.getElementById('replay').onclick = () => {
-    t0 = performance.now(); done = false; setHover(-1);
-  };
-
+  // ---------- loop: only redraw when something changed ----------
   function resize() {
-    cw = stage.clientWidth || 600; ch = stage.clientHeight || 480;
+    cw = viz.clientWidth || 600; ch = viz.clientHeight || 480;
     dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(cw * dpr);
-    canvas.height = Math.round(ch * dpr);
-    render();
+    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    lastKey = '';
   }
-  new ResizeObserver(resize).observe(stage);
-
-  let raf = 0, visible = true;
+  new ResizeObserver(resize).observe(viz);
+  let lastKey = '';
   function tick() {
-    if (!done) stepState((performance.now() - t0) / 1000);
-    render();
-    if (done && pointerInside && !dragging) {
-      let hit = -1;
-      for (let i = hitPolys.length - 1; i >= 0; i--) {
-        if (pointInQuad(px, py, hitPolys[i].q)) { hit = hitPolys[i].bar; break; }
-      }
-      setHover(hit);
-    }
-    if (hovered >= 0) tip.style.transform = `translate(${px + 16}px, ${py - 56}px)`;
-    if (visible) raf = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
+    s += (sTarget - s) * (reduce ? 1 : 0.12);
+    if (Math.abs(sTarget - s) < 1e-4) s = sTarget;
+    uyaw += (tuyaw - uyaw) * 0.14; upitch += (tupitch - upitch) * 0.14;
+    syncHud();
+    const t = (performance.now() - t0) / 1000;
+    const k = `${s.toFixed(4)}|${uyaw.toFixed(4)}|${upitch.toFixed(4)}|${hovered}|${cw}x${ch}|${t < END + 0.1 && s < 1}`;
+    if (k !== lastKey || (t < END + 0.1 && s < 1)) { lastKey = k; compute(); render(); }
+    if (needsPick && inside && !dragging) { needsPick = false; setHover(pick()); }
   }
-  stepState(reduce ? Infinity : 0);
-  resize();
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    cancelAnimationFrame(raf);
-    if (visible) raf = requestAnimationFrame(tick);
-  }).observe(stage);
-
-  // ---------- portfolio chart (SVG) ----------
-  seed = 42;
-  const N = 52, P = [100], I = [100];
-  for (let i = 1; i < N; i++) {
-    const mkt = (rand() - .5) * 0.035 + 0.0012;
-    I.push(I[i - 1] * (1 + mkt));
-    P.push(P[i - 1] * (1 + mkt * 1.1 + (rand() - .5) * 0.02 + 0.0022));
-  }
-  const W = 720, CH = 280, L = 40, R = 56, T = 12, B = 28;
-  const lo = Math.floor(Math.min(...P, ...I) / 5) * 5, hi = Math.ceil(Math.max(...P, ...I) / 5) * 5;
-  const X = i => L + i / (N - 1) * (W - L - R), Y = val => T + (hi - val) / (hi - lo) * (CH - T - B);
-  const path = a => a.map((val, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(val).toFixed(1)).join('');
-  let svg = '';
-  for (let g = lo; g <= hi; g += (hi - lo) / 4) {
-    svg += `<line x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(237,237,240,.07)"/>
-            <text x="${L - 10}" y="${Y(g) + 4}" text-anchor="end" fill="#6e7178" font-family="IBM Plex Mono,monospace" font-size="11">${Math.round(g)}</text>`;
-  }
-  [['Jan', 0], ['Apr', 13], ['Jul', 26], ['Okt', 39], ['Des', 51]].forEach(([m, i]) =>
-    svg += `<text x="${X(i)}" y="${CH - 6}" text-anchor="middle" fill="#6e7178" font-family="IBM Plex Mono,monospace" font-size="11">${m}</text>`);
-  svg += `<path d="${path(I)}" fill="none" stroke="#6e7178" stroke-width="1.5"/>
-          <path d="${path(P)}" fill="none" stroke="#e3a23b" stroke-width="2" stroke-linejoin="round"/>
-          <circle cx="${X(N - 1)}" cy="${Y(P[N - 1])}" r="3.5" fill="#e3a23b"/>
-          <text x="${X(N - 1) + 10}" y="${Y(P[N - 1]) + 4}" fill="#ededf0" font-family="IBM Plex Mono,monospace" font-size="12">${P[N - 1].toFixed(0)}</text>
-          <text x="${X(N - 1) + 10}" y="${Y(I[N - 1]) + 4}" fill="#a4a6ad" font-family="IBM Plex Mono,monospace" font-size="12">${I[N - 1].toFixed(0)}</text>`;
-  document.getElementById('chart').innerHTML = svg;
-  const pct = val => (val >= 100 ? '+' : '') + (val - 100).toFixed(1).replace('.', ',') + '%';
-  document.getElementById('kpiP').textContent = pct(P[N - 1]);
-  document.getElementById('kpiI').textContent = pct(I[N - 1]);
+  resize(); measure(); s = sTarget;
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
