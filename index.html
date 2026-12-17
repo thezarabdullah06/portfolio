@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thezar Abdullah · Data engineer & analyst</title>
+<meta name="description" content="Portofolio data engineering, analitik, akuntansi, pasar modal, ERP dan supply chain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1012;--s1:#151619;--s2:#1b1c20;
+  --line:rgba(237,237,240,.08);--line2:rgba(237,237,240,.14);
+  --t1:#ededf0;--t2:#a4a6ad;--t3:#6e7178;
+  --acc:#e3a23b;--up:#6fbf8e;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* signature: double underline, like a total in a ledger */
+.total{text-decoration:underline double;text-decoration-color:var(--t3);text-underline-offset:6px;text-decoration-thickness:1px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+/* nav */
+header{position:absolute;inset:0 0 auto;z-index:5}
+nav{display:flex;align-items:center;gap:32px;height:72px}
+.logo{font-weight:500}
+.logo span{color:var(--t3);font-family:var(--mono);font-size:14px;margin-left:8px}
+.links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--t2)}
+.links a{transition:color .15s var(--ease)}
+.links a:hover{color:var(--t1)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--t1);color:#121315}
+.btn-primary:hover{background:#fff}
+.btn-ghost{border:1px solid var(--line2);color:var(--t1)}
+.btn-ghost:hover{background:var(--s2)}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;max-width:1440px;margin:0 auto;padding-left:max(32px,calc((100vw - 1200px)/2 + 32px))}
+.hero-text{padding:120px 0 64px;animation:rise .6s var(--ease) both}
+.hero-meta{font-family:var(--mono);font-size:14px;color:var(--t3);margin-bottom:24px}
+h1{font-size:44px;line-height:1.15;font-weight:500;letter-spacing:-.01em;max-width:14em}
+.hero-text p{color:var(--t2);font-size:18px;max-width:30em;margin-top:24px}
+.actions{display:flex;gap:12px;margin-top:40px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+
+.stage{position:relative;height:min(78svh,720px);min-height:480px}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.hud{position:absolute;font-family:var(--mono);font-size:12px;color:var(--t3);line-height:1.5;pointer-events:none}
+.hud-tl{top:24px;left:24px}
+.hud-bl{bottom:24px;left:24px}
+.hud-br{bottom:20px;right:32px;pointer-events:auto}
+.hud b{font-weight:400;color:var(--t2)}
+.key{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.replay{font:inherit;color:var(--t2);background:var(--s1);border:1px solid var(--line2);border-radius:8px;height:32px;padding:0 12px;cursor:pointer;transition:color .15s var(--ease),background-color .15s var(--ease)}
+.replay:hover{color:var(--t1);background:var(--s2)}
+.tag{position:absolute;left:0;top:0;transition:opacity .4s var(--ease);font-family:var(--mono);font-size:12px;color:var(--t3);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%)}
+.tag.big{font-size:13px;color:var(--t2)}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-size:13px;opacity:0;transition:opacity .12s var(--ease);white-space:nowrap}
+.tip .num{display:block;font-size:16px;color:var(--t1)}
+.tip span{color:var(--t2)}
+
+/* sections */
+section{padding:128px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-bottom:48px}
+h2{font-size:28px;line-height:1.25;font-weight:500}
+.head p{color:var(--t2);max-width:36em}
+.idx{font-family:var(--mono);font-size:14px;color:var(--t3);display:block;margin-bottom:8px}
+
+/* about */
+.about{display:grid;grid-template-columns:280px minmax(0,1fr);gap:64px;align-items:start}
+.photo{aspect-ratio:4/5;border-radius:16px;background:var(--s1);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .ini{font-family:var(--mono);font-size:40px;color:var(--t3)}
+.about-body p{color:var(--t2);font-size:18px;max-width:34em}
+.about-body p+p{margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--t3)}
+.facts dd{margin-top:4px}
+
+/* ledger table */
+.ledger{width:100%;border-collapse:collapse;font-size:15px}
+.ledger th{text-align:left;font-weight:400;font-size:13px;color:var(--t3);padding:0 16px 12px 0;border-bottom:1px solid var(--line2)}
+.ledger td{padding:20px 16px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.ledger tr{transition:background-color .15s var(--ease)}
+.ledger tbody tr:hover{background:var(--s1)}
+.ledger .c{font-family:var(--mono);color:var(--t3);width:64px}
+.ledger .n{font-weight:500;width:220px}
+.ledger .d{color:var(--t2)}
+.ledger .tools{font-family:var(--mono);font-size:13px;color:var(--t3);width:300px}
+
+/* projects */
+.feature{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;padding:32px;background:var(--s1);border:1px solid var(--line);border-radius:16px}
+.feature h3{font-size:20px;font-weight:500;line-height:1.3}
+.feature p{color:var(--t2);margin-top:12px;font-size:15px}
+.feature .tools{font-family:var(--mono);font-size:13px;color:var(--t3);margin-top:20px}
+.kpis{display:flex;gap:32px;margin-top:32px}
+.kpis dt{font-size:13px;color:var(--t3)}
+.kpis dd{font-family:var(--mono);font-size:28px;font-variant-numeric:tabular-nums;margin-top:4px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:20px;font-family:var(--mono);font-size:12px;color:var(--t2);margin-bottom:12px}
+.plist{margin-top:16px}
+.prow{display:grid;grid-template-columns:64px minmax(0,1fr) 240px 200px;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.prow h3{font-size:17px;font-weight:500}
+.prow p{color:var(--t2);font-size:15px;margin-top:4px}
+.prow .yr{font-family:var(--mono);font-size:13px;color:var(--t3)}
+.prow .tools{font-family:var(--mono);font-size:13px;color:var(--t3)}
+.prow .fig{text-align:right}
+.prow .fig .num{font-size:20px}
+.prow .fig small{display:block;font-size:13px;color:var(--t3);margin-top:4px}
+
+/* cv */
+.cv{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:64px}
+.job{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.job:first-child{border-top:1px solid var(--line2)}
+.job .when{font-family:var(--mono);font-size:13px;color:var(--t3);padding-top:2px}
+.job h3{font-size:17px;font-weight:500}
+.job h3 span{color:var(--t3);font-weight:400}
+.job ul{margin-top:8px;padding-left:18px;color:var(--t2);font-size:15px}
+.job li+li{margin-top:4px}
+.side h3{font-size:13px;font-weight:400;color:var(--t3);margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.side ul{list-style:none;margin-bottom:40px}
+.side li{padding:8px 0;font-size:15px}
+.side li small{display:block;color:var(--t3);font-family:var(--mono);font-size:12px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;padding-bottom:96px}
+.contact p{color:var(--t2);margin-top:12px}
+.clinks a{display:grid;grid-template-columns:120px minmax(0,1fr) 16px;gap:16px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);transition:color .15s var(--ease)}
+.clinks a:first-child{border-top:1px solid var(--line2)}
+.clinks a span:first-child{color:var(--t3);font-size:14px}
+.clinks a:hover{color:var(--acc)}
+.clinks svg{width:16px;height:16px;color:var(--t3)}
+footer{border-top:1px solid var(--line);padding:24px 0;font-family:var(--mono);font-size:12px;color:var(--t3)}
+footer .wrap{display:flex;justify-content:space-between}
+
+@media (max-width:960px){
+  .links{display:none}
+  nav .btn{margin-left:auto}
+  .hero{grid-template-columns:1fr;padding:0 24px}
+  .hero-text{padding:112px 0 16px}
+  h1{font-size:32px}
+  .stage{height:440px;min-height:0;margin:0 -24px}
+  .wrap{padding:0 24px}
+  .head,.about,.feature,.cv,.contact{grid-template-columns:1fr}
+  .about{gap:32px}.photo{max-width:240px}
+  .feature{padding:24px;gap:32px}
+  .ledger .tools,.ledger th:last-child{display:none}
+  .ledger .n{width:auto}
+  .prow{grid-template-columns:1fr;gap:8px}
+  .prow .fig{text-align:left}
+  .job{grid-template-columns:1fr;gap:4px}
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#">Thezar Abdullah<span>/ data</span></a>
+    <div class="links">
+      <a href="#tentang">Tentang</a><a href="#bidang">Bidang</a><a href="#proyek">Proyek</a><a href="#cv">Pengalaman</a><a href="#kontak">Kontak</a>
+    </div>
+    <a class="btn btn-ghost" href="cv.pdf" download>Unduh CV</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-meta">Data engineer & analyst · Keuangan · Supply chain</div>
+      <h1>Saya merapikan data keuangan dan operasional sampai siap dipakai untuk mengambil keputusan</h1>
+      <p>Pipeline data, laporan akuntansi, analisis pasar modal, dan ERP. Di sekitarnya saya juga membangun aplikasi web kecil dan otomasi dengan AI.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#proyek">Lihat proyek</a>
+        <a class="btn btn-ghost" href="#cv">Pengalaman</a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" aria-label="Visualisasi 3D: 375 baris data penjualan mentah melewati tahap transform lalu tersusun menjadi grafik batang penjualan bulanan per kanal tahun 2026">
+      <div class="hud hud-tl">penjualan_2026.csv<br><b id="rows">0</b> / 375 baris diproses</div>
+      <div class="hud hud-bl">
+        <div><span class="key" style="background:#e3a23b"></span><b>Online</b> &nbsp;<span class="key" style="background:#9a9ca3"></span>Ritel &nbsp;<span class="key" style="background:#6c6f76"></span>Distributor &nbsp;<span class="key" style="background:#4a4c52"></span>Ekspor</div>
+        <div>1 kubus = Rp 100 jt · data contoh · geser untuk memutar</div>
+      </div>
+      <div class="hud hud-br"><button class="replay" id="replay" type="button">Putar ulang</button></div>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+
+  <section id="tentang">
+    <div class="wrap about">
+      <!-- Foto: simpan sebagai foto.jpg di folder yang sama. Kalau belum ada, inisial yang tampil. -->
+      <div class="photo"><img src="foto.jpg" alt="Foto Thezar Abdullah" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ini',textContent:'TA'}))"></div>
+      <div class="about-body">
+        <span class="idx">01 Tentang</span>
+        <h2>Latar akuntansi, kerja sehari-hari di data</h2>
+        <p style="margin-top:20px">Saya mulai dari akuntansi: menutup buku, merekonsiliasi rekening, dan menyusun laporan keuangan. Dari situ saya sadar sebagian besar waktu habis untuk menyalin dan membersihkan data, jadi saya belajar SQL dan Python untuk mengotomatiskannya.</p>
+        <p>Sekarang saya membangun pipeline yang mengambil data dari ERP, bank, dan bursa, lalu mengubahnya menjadi laporan yang dibaca tim keuangan dan operasional setiap pagi.</p>
+        <dl class="facts">
+          <div><dt>Domisili</dt><dd>Jakarta, Indonesia</dd></div>
+          <div><dt>Bahasa</dt><dd>Indonesia, Inggris</dd></div>
+          <div><dt>Status</dt><dd>Terbuka untuk kerja penuh waktu</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="bidang">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="idx">02 Bidang</span><h2>Yang saya kerjakan</h2></div>
+        <p>Enam bidang yang saling terhubung. Data mengalir dari transaksi dan gudang ke laporan, lalu dipakai untuk keputusan investasi dan operasional.</p>
+      </div>
+      <table class="ledger">
+        <thead><tr><th>Kode</th><th>Bidang</th><th>Pekerjaan</th><th>Alat</th></tr></thead>
+        <tbody>
+          <tr><td class="c">01</td><td class="n">Data engineering</td><td class="d">Pipeline ELT harian, pemodelan data, dan pengecekan kualitas data</td><td class="tools">Python, SQL, Airflow, dbt, BigQuery</td></tr>
+          <tr><td class="c">02</td><td class="n">Data analytics</td><td class="d">Dashboard KPI, analisis kohort, dan laporan bulanan untuk manajemen</td><td class="tools">Power BI, Looker Studio, Excel</td></tr>
+          <tr><td class="c">03</td><td class="n">Akuntansi</td><td class="d">Rekonsiliasi bank, tutup buku bulanan, dan laporan keuangan sesuai PSAK</td><td class="tools">Accurate, Excel, SQL</td></tr>
+          <tr><td class="c">04</td><td class="n">Pasar modal</td><td class="d">Analisis fundamental emiten BEI, valuasi DCF, dan pelacakan portofolio</td><td class="tools">Python, pandas, Excel</td></tr>
+          <tr><td class="c">05</td><td class="n">ERP & supply chain</td><td class="d">Master data, perencanaan stok, dan alur procure-to-pay</td><td class="tools">Odoo, SAP Business One, SQL</td></tr>
+          <tr><td class="c">06</td><td class="n">Web & otomasi AI</td><td class="d">Aplikasi internal kecil dan alur kerja otomatis yang memakai LLM</td><td class="tools">JavaScript, n8n, OpenAI API</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="proyek">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="idx">03 Proyek</span><h2>Proyek pilihan</h2></div>
+        <p>Setiap proyek dimulai dari masalah nyata di keuangan atau operasional. Angka di bawah adalah hasil yang terukur setelah proyek berjalan.</p>
+      </div>
+
+      <article class="feature">
+        <div>
+          <span class="idx">2026 · Pasar modal</span>
+          <h3>Pelacak portofolio saham BEI</h3>
+          <p>Mengambil harga penutupan dan laporan keuangan emiten setiap hari, menghitung return, rasio valuasi, dan bobot portofolio, lalu membandingkannya dengan IHSG.</p>
+          <div class="tools">Python · yfinance · PostgreSQL · Streamlit</div>
+          <dl class="kpis">
+            <div><dt>Return 52 minggu</dt><dd class="total" id="kpiP">–</dd></div>
+            <div><dt>IHSG</dt><dd id="kpiI" style="color:var(--t2)">–</dd></div>
+          </dl>
+        </div>
+        <div class="chart">
+          <div class="legend"><span><span class="key" style="background:#e3a23b"></span>Portofolio</span><span><span class="key" style="background:#6e7178"></span>IHSG</span><span style="margin-left:auto;color:var(--t3)">indeks, awal = 100</span></div>
+          <svg id="chart" viewBox="0 0 720 280" role="img" aria-label="Grafik garis nilai portofolio dibanding IHSG selama 52 minggu"></svg>
+        </div>
+      </article>
+
+      <div class="plist">
+        <div class="prow"><span class="yr">2026</span><div><h3>Pipeline penjualan harian</h3><p>Data penjualan dari 40 cabang dikumpulkan ke BigQuery dan dimodelkan dengan dbt, menggantikan rekap Excel manual.</p></div><span class="tools">Airflow · dbt · BigQuery</span><div class="fig"><span class="num total">22 mnt</span><small>dari 3 jam 10 mnt</small></div></div>
+        <div class="prow"><span class="yr">2025</span><div><h3>Rekonsiliasi bank otomatis</h3><p>Mencocokkan mutasi rekening dengan buku besar memakai aturan dan pencocokan nominal-tanggal.</p></div><span class="tools">Python · SQL · Excel</span><div class="fig"><span class="num total">94%</span><small>transaksi cocok otomatis</small></div></div>
+        <div class="prow"><span class="yr">2025</span><div><h3>Perkiraan stok gudang</h3><p>Model perkiraan permintaan per SKU yang dihubungkan ke titik pemesanan ulang di Odoo.</p></div><span class="tools">Odoo · Prophet · SQL</span><div class="fig"><span class="num total">3,1%</span><small>stockout, dari 7,8%</small></div></div>
+        <div class="prow"><span class="yr">2024</span><div><h3>Ekstraksi faktur pemasok</h3><p>Faktur PDF dari email dibaca LLM, dicek terhadap PO, lalu masuk ke sheet hutang usaha.</p></div><span class="tools">n8n · OpenAI API · Google Sheets</span><div class="fig"><span class="num total">1.240</span><small>faktur per bulan tanpa input manual</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="idx">04 Pengalaman</span><h2>Riwayat kerja</h2></div>
+        <p>Versi lengkap ada di CV.</p>
+      </div>
+      <div class="cv">
+        <div>
+          <div class="job"><span class="when">2025 – sekarang</span><div><h3>Data Engineer <span>· PT Sinar Logistik Nusantara</span></h3><ul><li>Membangun dan merawat 30+ pipeline harian dari ERP, WMS, dan bank</li><li>Menyusun model data penjualan dan persediaan yang dipakai 4 divisi</li></ul></div></div>
+          <div class="job"><span class="when">2023 – 2025</span><div><h3>Data Analyst <span>· PT Arta Distribusi Mandiri</span></h3><ul><li>Membuat dashboard KPI penjualan dan piutang di Power BI</li><li>Mengotomatiskan laporan tutup buku bulanan dari 5 hari menjadi 2 hari</li></ul></div></div>
+          <div class="job"><span class="when">2022 – 2023</span><div><h3>Staf Akuntansi <span>· KAP Hadi Wijaya & Rekan</span></h3><ul><li>Audit umum untuk klien manufaktur dan distribusi</li><li>Rekonsiliasi, pengujian substantif, dan penyusunan kertas kerja</li></ul></div></div>
+        </div>
+        <aside class="side">
+          <h3>Pendidikan</h3>
+          <ul><li>S1 Akuntansi<small>2018 – 2022 · IPK 3,62</small></li></ul>
+          <h3>Sertifikasi</h3>
+          <ul>
+            <li>Google Data Analytics<small>2023</small></li>
+            <li>Wakil Perantara Pedagang Efek (WPPE)<small>2024</small></li>
+            <li>dbt Fundamentals<small>2025</small></li>
+          </ul>
+          <a class="btn btn-ghost" href="cv.pdf" download>Unduh CV (PDF)</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="wrap contact">
+      <div><span class="idx">05 Kontak</span><h2>Mari bicara soal data Anda</h2><p>Paling cepat lewat email. Biasanya saya balas dalam 1–2 hari kerja.</p></div>
+      <div class="clinks">
+        <a href="mailto:thezarabdullah06@gmail.com"><span>Email</span><span>thezarabdullah06@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span><span>linkedin.com/in/thezarabdullah</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://github.com/" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/thezarabdullah</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Thezar Abdullah</span><span>Dibuat dengan Three.js</span></div></footer>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+
+// ---------- data (contoh) ----------
+const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const SERIES = [ // v = jumlah kubus per bulan, 1 kubus = Rp 100 jt
+  { name:'Ekspor',      color:0x4a4c52, z: 0.66, v:[2,2,3,3,2,4,3,4,4,5,5,6] },
+  { name:'Online',      color:0xe3a23b, z: 0.22, v:[3,4,4,5,6,6,7,8,9,10,12,14] },
+  { name:'Ritel',       color:0x9a9ca3, z:-0.22, v:[8,7,8,8,9,8,9,9,8,9,10,11] },
+  { name:'Distributor', color:0x6c6f76, z:-0.66, v:[11,10,11,12,11,12,12,11,12,12,13,13] },
+];
+const S = 0.2, STEP_X = 0.28, STEP_Y = 0.22, X0 = -0.6, GATE_X = -1.6;
+const RAW = new THREE.Color(0x55575d), HOVER = new THREE.Color(0xf3d29a);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let seed = 7;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+const items = [];
+SERIES.forEach((s, si) => s.v.forEach((n, m) => {
+  for (let k = 0; k < n; k++) {
+    items.push({
+      si, m, bar: si * 12 + m,
+      src: new THREE.Vector3(-4.4 + (rand() - .5) * 2.2, 0.3 + rand() * 2.3, (rand() - .5) * 2.6),
+      srcQ: new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * 6, rand() * 6, rand() * 6)),
+      tgt: new THREE.Vector3(X0 + m * STEP_X, S / 2 + k * STEP_Y, s.z),
+      start: 1 + k * 0.09 + m * 0.04 + rand() * 0.5, // 1s hold so the raw pile reads first
+    });
+  }
+}));
+console.assert(items.length === 375, 'jumlah kubus harus sama dengan total data', items.length);
+const DUR = 1.8, END = Math.max(...items.map(i => i.start)) + DUR;
+
+// ---------- scene ----------
+const stage = document.getElementById('stage');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+catch (e) { // no WebGL: say so instead of an empty box
+  stage.insertAdjacentHTML('afterbegin', '<p class="hud" style="top:50%;left:24px">Browser ini tidak mendukung WebGL, jadi grafik 3D tidak bisa ditampilkan.</p>');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+// camera follows the data: framed on the raw pile at start, on the finished chart at the end
+const T0 = new THREE.Vector3(-2.0, 1.1, 0), T1 = new THREE.Vector3(X0 + 5.5 * STEP_X, 1.0, 0), target = T0.clone();
+const dir = new THREE.Vector3(2.2, 3.0, 8).normalize();
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1b1e, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.position.set(-3, 8, 6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -7, right: 5, top: 5, bottom: -5 });
+sun.shadow.radius = 4;
+scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.35 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// hairlines: transform gate and base of the chart
+const lineMat = new THREE.LineBasicMaterial({ color: 0x3a3c42 });
+const seg = (pts) => scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p))), lineMat));
+seg([[GATE_X,0,-1.3],[GATE_X,0,1.3],[GATE_X,0,1.3],[GATE_X,2.9,1.3],[GATE_X,2.9,1.3],[GATE_X,2.9,-1.3],[GATE_X,2.9,-1.3],[GATE_X,0,-1.3]]);
+const bx0 = X0 - 0.22, bx1 = X0 + 11 * STEP_X + 0.22;
+seg([[bx0,0.001,-0.9],[bx1,0.001,-0.9],[bx1,0.001,-0.9],[bx1,0.001,0.9],[bx1,0.001,0.9],[bx0,0.001,0.9],[bx0,0.001,0.9],[bx0,0.001,-0.9]]);
+
+const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 }), items.length);
+mesh.castShadow = true;
+mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(mesh);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, minPolarAngle: 0.7, maxPolarAngle: 1.35 });
+const az = Math.atan2(dir.x, dir.z);
+controls.minAzimuthAngle = az - 0.7;
+controls.maxAzimuthAngle = az + 0.6;
+
+// ---------- labels projected from 3D ----------
+const tags = [];
+const tag = (text, pos, cls = '') => {
+  const el = Object.assign(document.createElement('div'), { className: 'tag ' + cls, textContent: text });
+  stage.appendChild(el);
+  tags.push({ el, pos: new THREE.Vector3(...pos) });
+};
+tag('data mentah', [-4.4, 3.0, 0], 'big');
+tag('transform', [GATE_X, 3.25, 0], 'big');
+tag('laporan bulanan', [X0 + 5.5 * STEP_X, 3.6, -0.66], 'big');
+MONTHS.forEach((m, i) => i % 3 || tag(m, [X0 + i * STEP_X, 0, 1.2]));
+const rawTag = tags[0].el;
+const v = new THREE.Vector3();
+function placeTags(w, h) {
+  for (const t of tags) {
+    v.copy(t.pos).project(camera);
+    t.el.style.transform = `translate(${(v.x * .5 + .5) * w}px, ${(-v.y * .5 + .5) * h}px) translate(-50%,-50%)`;
+  }
+}
+
+// ---------- flow animation ----------
+const o = new THREE.Object3D(), gate = new THREE.Vector3(), col = new THREE.Color(), ID = new THREE.Quaternion();
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let t0 = performance.now(), done = false, hovered = -1;
+const rowsEl = document.getElementById('rows');
+
+function update(t) {
+  let landed = 0;
+  items.forEach((it, i) => {
+    const p = THREE.MathUtils.clamp((t - it.start) / DUR, 0, 1);
+    gate.set(GATE_X, it.tgt.y * 0.5 + 0.9, it.tgt.z);
+    if (p < 0.5) { // raw record moving into the gate, still unaligned
+      const e = ease(p * 2);
+      o.position.lerpVectors(it.src, gate, e);
+      o.quaternion.slerpQuaternions(it.srcQ, ID, e);
+      o.scale.setScalar(0.75 + 0.25 * e);
+      col.copy(RAW);
+    } else {
+      o.position.lerpVectors(gate, it.tgt, ease((p - .5) * 2));
+      o.quaternion.identity();
+      o.scale.setScalar(1);
+      col.setHex(SERIES[it.si].color);
+      if (it.bar === hovered) col.lerp(HOVER, .55);
+    }
+    if (p === 1) landed++;
+    o.updateMatrix();
+    mesh.setMatrixAt(i, o.matrix);
+    mesh.setColorAt(i, col);
+  });
+  mesh.instanceMatrix.needsUpdate = true;
+  mesh.instanceColor.needsUpdate = true;
+  rowsEl.textContent = landed;
+  rawTag.style.opacity = landed > 300 ? 0 : 1;
+  frame(ease(THREE.MathUtils.clamp((t - 1) / (END - 1), 0, 1)));
+  if (t >= END) { done = true; mesh.boundingSphere = null; mesh.computeBoundingSphere(); }
+}
+
+document.getElementById('replay').onclick = () => { t0 = performance.now(); done = false; hovered = -1; tip.style.opacity = 0; };
+if (reduce) t0 = -1e9;
+
+// ---------- hover: which bar ----------
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), tip = document.getElementById('tip');
+let px = 0, py = 0, needsPick = false;
+renderer.domElement.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect();
+  px = e.clientX - r.left; py = e.clientY - r.top;
+  ptr.set(px / r.width * 2 - 1, -py / r.height * 2 + 1);
+  needsPick = true;
+});
+renderer.domElement.addEventListener('pointerleave', () => { setHover(-1); needsPick = false; });
+function setHover(bar) {
+  if (bar === hovered) return;
+  hovered = bar;
+  tip.style.opacity = bar < 0 ? 0 : 1;
+  if (bar >= 0) {
+    const s = SERIES[Math.floor(bar / 12)], m = bar % 12, n = s.v[m];
+    tip.innerHTML = `<span>${MONTHS[m]} 2026 · ${s.name}</span><span class="num">Rp ${(n / 10).toFixed(1).replace('.', ',')} M</span>`;
+  }
+  update(Infinity);
+}
+
+// ---------- size + loop ----------
+let q = 0;
+function frame(e) {
+  q = e;
+  if (camera.position.lengthSq()) dir.subVectors(camera.position, controls.target).normalize(); // keep user's rotation
+  target.lerpVectors(T0, T1, e);
+  camera.position.copy(target).addScaledVector(dir, (14 - 3 * e) * Math.max(1, 1.25 / camera.aspect));
+  controls.target.copy(target);
+}
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  frame(q);
+  controls.update();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+function tick() {
+  if (!done) update((performance.now() - t0) / 1000);
+  controls.update();
+  if (needsPick && done) {
+    needsPick = false;
+    ray.setFromCamera(ptr, camera);
+    const hit = ray.intersectObject(mesh)[0];
+    setHover(hit ? items[hit.instanceId].bar : -1);
+  }
+  if (hovered >= 0) tip.style.transform = `translate(${px + 16}px, ${py - 56}px)`;
+  renderer.render(scene, camera);
+  placeTags(stage.clientWidth, stage.clientHeight);
+}
+// stop rendering when the hero is off screen
+new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(stage);
+
+// ---------- portfolio chart (SVG) ----------
+seed = 42;
+const N = 52, P = [100], I = [100];
+for (let i = 1; i < N; i++) {
+  const mkt = (rand() - .5) * 0.035 + 0.0012;
+  I.push(I[i - 1] * (1 + mkt));
+  P.push(P[i - 1] * (1 + mkt * 1.1 + (rand() - .5) * 0.02 + 0.0022));
+}
+const W = 720, H = 280, L = 40, R = 56, T = 12, B = 28;
+const lo = Math.floor(Math.min(...P, ...I) / 5) * 5, hi = Math.ceil(Math.max(...P, ...I) / 5) * 5;
+const X = i => L + i / (N - 1) * (W - L - R), Y = val => T + (hi - val) / (hi - lo) * (H - T - B);
+const path = a => a.map((val, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(val).toFixed(1)).join('');
+let svg = '';
+for (let g = lo; g <= hi; g += (hi - lo) / 4) {
+  svg += `<line x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(237,237,240,.07)"/>
+          <text x="${L - 10}" y="${Y(g) + 4}" text-anchor="end" fill="#6e7178" font-family="IBM Plex Mono" font-size="11">${Math.round(g)}</text>`;
+}
+[['Jan', 0], ['Apr', 13], ['Jul', 26], ['Okt', 39], ['Des', 51]].forEach(([m, i]) =>
+  svg += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" fill="#6e7178" font-family="IBM Plex Mono" font-size="11">${m}</text>`);
+svg += `<path d="${path(I)}" fill="none" stroke="#6e7178" stroke-width="1.5"/>
+        <path d="${path(P)}" fill="none" stroke="#e3a23b" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="${X(N - 1)}" cy="${Y(P[N - 1])}" r="3.5" fill="#e3a23b"/>
+        <text x="${X(N - 1) + 10}" y="${Y(P[N - 1]) + 4}" fill="#ededf0" font-family="IBM Plex Mono" font-size="12">${P[N - 1].toFixed(0)}</text>
+        <text x="${X(N - 1) + 10}" y="${Y(I[N - 1]) + 4}" fill="#a4a6ad" font-family="IBM Plex Mono" font-size="12">${I[N - 1].toFixed(0)}</text>`;
+document.getElementById('chart').innerHTML = svg;
+const pct = val => (val >= 100 ? '+' : '') + (val - 100).toFixed(1).replace('.', ',') + '%';
+document.getElementById('kpiP').textContent = pct(P[N - 1]);
+document.getElementById('kpiI').textContent = pct(I[N - 1]);
+</script>
+</body>
+</html>
