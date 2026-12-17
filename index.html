@@ -15,8 +15,8 @@
   --t1:#ededf0;--t2:#a4a6ad;--t3:#6e7178;
   --acc:#e3a23b;--up:#6fbf8e;
   --ease:cubic-bezier(.2,.7,.2,1);
-  --sans:'IBM Plex Sans',system-ui,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -55,8 +55,8 @@ h1{font-size:44px;line-height:1.15;font-weight:500;letter-spacing:-.01em;max-wid
 .actions{display:flex;gap:12px;margin-top:40px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 
-.stage{position:relative;height:min(78svh,720px);min-height:480px}
-.stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage{position:relative;height:min(78svh,720px);min-height:480px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 .stage canvas:active{cursor:grabbing}
 .hud{position:absolute;font-family:var(--mono);font-size:12px;color:var(--t3);line-height:1.5;pointer-events:none}
 .hud-tl{top:24px;left:24px}
@@ -66,7 +66,7 @@ h1{font-size:44px;line-height:1.15;font-weight:500;letter-spacing:-.01em;max-wid
 .key{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
 .replay{font:inherit;color:var(--t2);background:var(--s1);border:1px solid var(--line2);border-radius:8px;height:32px;padding:0 12px;cursor:pointer;transition:color .15s var(--ease),background-color .15s var(--ease)}
 .replay:hover{color:var(--t1);background:var(--s2)}
-.tag{position:absolute;left:0;top:0;transition:opacity .4s var(--ease);font-family:var(--mono);font-size:12px;color:var(--t3);white-space:nowrap;pointer-events:none;transform:translate(-50%,-50%)}
+.tag{position:absolute;left:0;top:0;font-family:var(--mono);font-size:12px;color:var(--t3);white-space:nowrap;pointer-events:none;transition:opacity .4s var(--ease);transform:translate(-50%,-50%)}
 .tag.big{font-size:13px;color:var(--t2)}
 .tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--s2);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-size:13px;opacity:0;transition:opacity .12s var(--ease);white-space:nowrap}
 .tip .num{display:block;font-size:16px;color:var(--t1)}
@@ -192,6 +192,7 @@ footer .wrap{display:flex;justify-content:space-between}
     </div>
 
     <div class="stage" id="stage" aria-label="Visualisasi 3D: 375 baris data penjualan mentah melewati tahap transform lalu tersusun menjadi grafik batang penjualan bulanan per kanal tahun 2026">
+      <canvas id="canvas3d"></canvas>
       <div class="hud hud-tl">penjualan_2026.csv<br><b id="rows">0</b> / 375 baris diproses</div>
       <div class="hud hud-bl">
         <div><span class="key" style="background:#e3a23b"></span><b>Online</b> &nbsp;<span class="key" style="background:#9a9ca3"></span>Ritel &nbsp;<span class="key" style="background:#6c6f76"></span>Distributor &nbsp;<span class="key" style="background:#4a4c52"></span>Ekspor</div>
@@ -306,245 +307,403 @@ footer .wrap{display:flex;justify-content:space-between}
       <div class="clinks">
         <a href="mailto:thezarabdullah06@gmail.com"><span>Email</span><span>thezarabdullah06@gmail.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         <a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span><span>linkedin.com/in/thezarabdullah</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        <a href="https://github.com/" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/thezarabdullah</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://github.com/thezarabdullah06" target="_blank" rel="noopener"><span>GitHub</span><span>github.com/thezarabdullah06</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Thezar Abdullah</span><span>Dibuat dengan Three.js</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Thezar Abdullah</span><span>3D Canvas · Tanpa dependensi eksternal</span></div></footer>
 
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from './vendor/OrbitControls.js';
+<script>
+(() => {
+  // ---------- data (contoh) ----------
+  const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const SERIES = [ // v = jumlah kubus per bulan, 1 kubus = Rp 100 jt
+    { name:'Ekspor',      rgb:[74,76,82],    z: 0.66, v:[2,2,3,3,2,4,3,4,4,5,5,6] },
+    { name:'Online',      rgb:[227,162,59],  z: 0.22, v:[3,4,4,5,6,6,7,8,9,10,12,14] },
+    { name:'Ritel',       rgb:[154,156,163], z:-0.22, v:[8,7,8,8,9,8,9,9,8,9,10,11] },
+    { name:'Distributor', rgb:[108,111,118], z:-0.66, v:[11,10,11,12,11,12,12,11,12,12,13,13] },
+  ];
+  const S = 0.2, H = S / 2, STEP_X = 0.28, STEP_Y = 0.22, X0 = -0.6, GATE_X = -1.6;
+  const RAW = [85,87,93], HOVER = [243,210,154];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ---------- data (contoh) ----------
-const MONTHS = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
-const SERIES = [ // v = jumlah kubus per bulan, 1 kubus = Rp 100 jt
-  { name:'Ekspor',      color:0x4a4c52, z: 0.66, v:[2,2,3,3,2,4,3,4,4,5,5,6] },
-  { name:'Online',      color:0xe3a23b, z: 0.22, v:[3,4,4,5,6,6,7,8,9,10,12,14] },
-  { name:'Ritel',       color:0x9a9ca3, z:-0.22, v:[8,7,8,8,9,8,9,9,8,9,10,11] },
-  { name:'Distributor', color:0x6c6f76, z:-0.66, v:[11,10,11,12,11,12,12,11,12,12,13,13] },
-];
-const S = 0.2, STEP_X = 0.28, STEP_Y = 0.22, X0 = -0.6, GATE_X = -1.6;
-const RAW = new THREE.Color(0x55575d), HOVER = new THREE.Color(0xf3d29a);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-let seed = 7;
-const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-const items = [];
-SERIES.forEach((s, si) => s.v.forEach((n, m) => {
-  for (let k = 0; k < n; k++) {
-    items.push({
-      si, m, bar: si * 12 + m,
-      src: new THREE.Vector3(-4.4 + (rand() - .5) * 2.2, 0.3 + rand() * 2.3, (rand() - .5) * 2.6),
-      srcQ: new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * 6, rand() * 6, rand() * 6)),
-      tgt: new THREE.Vector3(X0 + m * STEP_X, S / 2 + k * STEP_Y, s.z),
-      start: 1 + k * 0.09 + m * 0.04 + rand() * 0.5, // 1s hold so the raw pile reads first
-    });
-  }
-}));
-console.assert(items.length === 375, 'jumlah kubus harus sama dengan total data', items.length);
-const DUR = 1.8, END = Math.max(...items.map(i => i.start)) + DUR;
-
-// ---------- scene ----------
-const stage = document.getElementById('stage');
-let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
-catch (e) { // no WebGL: say so instead of an empty box
-  stage.insertAdjacentHTML('afterbegin', '<p class="hud" style="top:50%;left:24px">Browser ini tidak mendukung WebGL, jadi grafik 3D tidak bisa ditampilkan.</p>');
-  throw e;
-}
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-stage.prepend(renderer.domElement);
-
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-// camera follows the data: framed on the raw pile at start, on the finished chart at the end
-const T0 = new THREE.Vector3(-2.0, 1.1, 0), T1 = new THREE.Vector3(X0 + 5.5 * STEP_X, 1.0, 0), target = T0.clone();
-const dir = new THREE.Vector3(2.2, 3.0, 8).normalize();
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1b1e, 1.4));
-const sun = new THREE.DirectionalLight(0xffffff, 2.4);
-sun.position.set(-3, 8, 6);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-Object.assign(sun.shadow.camera, { left: -7, right: 5, top: 5, bottom: -5 });
-sun.shadow.radius = 4;
-scene.add(sun);
-
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.35 }));
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
-
-// hairlines: transform gate and base of the chart
-const lineMat = new THREE.LineBasicMaterial({ color: 0x3a3c42 });
-const seg = (pts) => scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p))), lineMat));
-seg([[GATE_X,0,-1.3],[GATE_X,0,1.3],[GATE_X,0,1.3],[GATE_X,2.9,1.3],[GATE_X,2.9,1.3],[GATE_X,2.9,-1.3],[GATE_X,2.9,-1.3],[GATE_X,0,-1.3]]);
-const bx0 = X0 - 0.22, bx1 = X0 + 11 * STEP_X + 0.22;
-seg([[bx0,0.001,-0.9],[bx1,0.001,-0.9],[bx1,0.001,-0.9],[bx1,0.001,0.9],[bx1,0.001,0.9],[bx0,0.001,0.9],[bx0,0.001,0.9],[bx0,0.001,-0.9]]);
-
-const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 }), items.length);
-mesh.castShadow = true;
-mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-scene.add(mesh);
-
-const controls = new OrbitControls(camera, renderer.domElement);
-Object.assign(controls, { enableDamping: true, enableZoom: false, enablePan: false, minPolarAngle: 0.7, maxPolarAngle: 1.35 });
-const az = Math.atan2(dir.x, dir.z);
-controls.minAzimuthAngle = az - 0.7;
-controls.maxAzimuthAngle = az + 0.6;
-
-// ---------- labels projected from 3D ----------
-const tags = [];
-const tag = (text, pos, cls = '') => {
-  const el = Object.assign(document.createElement('div'), { className: 'tag ' + cls, textContent: text });
-  stage.appendChild(el);
-  tags.push({ el, pos: new THREE.Vector3(...pos) });
-};
-tag('data mentah', [-4.4, 3.0, 0], 'big');
-tag('transform', [GATE_X, 3.25, 0], 'big');
-tag('laporan bulanan', [X0 + 5.5 * STEP_X, 3.6, -0.66], 'big');
-MONTHS.forEach((m, i) => i % 3 || tag(m, [X0 + i * STEP_X, 0, 1.2]));
-const rawTag = tags[0].el;
-const v = new THREE.Vector3();
-function placeTags(w, h) {
-  for (const t of tags) {
-    v.copy(t.pos).project(camera);
-    t.el.style.transform = `translate(${(v.x * .5 + .5) * w}px, ${(-v.y * .5 + .5) * h}px) translate(-50%,-50%)`;
-  }
-}
-
-// ---------- flow animation ----------
-const o = new THREE.Object3D(), gate = new THREE.Vector3(), col = new THREE.Color(), ID = new THREE.Quaternion();
-const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-let t0 = performance.now(), done = false, hovered = -1;
-const rowsEl = document.getElementById('rows');
-
-function update(t) {
-  let landed = 0;
-  items.forEach((it, i) => {
-    const p = THREE.MathUtils.clamp((t - it.start) / DUR, 0, 1);
-    gate.set(GATE_X, it.tgt.y * 0.5 + 0.9, it.tgt.z);
-    if (p < 0.5) { // raw record moving into the gate, still unaligned
-      const e = ease(p * 2);
-      o.position.lerpVectors(it.src, gate, e);
-      o.quaternion.slerpQuaternions(it.srcQ, ID, e);
-      o.scale.setScalar(0.75 + 0.25 * e);
-      col.copy(RAW);
-    } else {
-      o.position.lerpVectors(gate, it.tgt, ease((p - .5) * 2));
-      o.quaternion.identity();
-      o.scale.setScalar(1);
-      col.setHex(SERIES[it.si].color);
-      if (it.bar === hovered) col.lerp(HOVER, .55);
+  const items = [];
+  SERIES.forEach((s, si) => s.v.forEach((n, m) => {
+    for (let k = 0; k < n; k++) {
+      items.push({
+        si, m, bar: si * 12 + m,
+        sx: -4.4 + (rand() - .5) * 2.2, sy: 0.3 + rand() * 2.3, sz: (rand() - .5) * 2.6,
+        rx: (rand() - .5) * 3.6, ry: (rand() - .5) * 3.6, rz: (rand() - .5) * 3.6,
+        tx: X0 + m * STEP_X, ty: H + k * STEP_Y, tz: s.z,
+        start: 1 + k * 0.09 + m * 0.04 + rand() * 0.5, // 1s hold so the raw pile reads first
+        x: 0, y: 0, z: 0, ax: 0, ay: 0, az: 0, sc: 1, col: RAW, d2: 0
+      });
     }
-    if (p === 1) landed++;
-    o.updateMatrix();
-    mesh.setMatrixAt(i, o.matrix);
-    mesh.setColorAt(i, col);
+  }));
+  console.assert(items.length === 375, 'jumlah kubus harus sama dengan total data', items.length);
+  const DUR = 1.8, END = Math.max(...items.map(i => i.start)) + DUR;
+
+  // ---------- self-contained 3D engine (no CDN / no WebGL lockouts) ----------
+  const stage = document.getElementById('stage');
+  const canvas = document.getElementById('canvas3d');
+  const ctx = canvas.getContext('2d');
+  const rowsEl = document.getElementById('rows');
+  const tip = document.getElementById('tip');
+
+  // unit cube geometry: 8 vertices, 6 outward faces with normals
+  const VERTS = [
+    [-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],
+    [-1,-1, 1],[1,-1, 1],[1,1, 1],[-1,1, 1]
+  ];
+  const FACES = [
+    { i:[4,5,6,7], n:[ 0, 0, 1] }, { i:[1,0,3,2], n:[ 0, 0,-1] },
+    { i:[3,7,6,2], n:[ 0, 1, 0] }, { i:[0,1,5,4], n:[ 0,-1, 0] },
+    { i:[5,1,2,6], n:[ 1, 0, 0] }, { i:[0,4,7,3], n:[-1, 0, 0] },
+  ];
+  // directional sun matching (-3, 8, 6)
+  const SLEN = Math.hypot(-3, 8, 6), LX = -3 / SLEN, LY = 8 / SLEN, LZ = 6 / SLEN;
+  const SH_X = LX / LY, SH_Z = LZ / LY;
+
+  // camera orbit state (yaw, pitch, target follows data from T0 to T1)
+  const T0 = [-2.0, 1.1, 0], T1 = [X0 + 5.5 * STEP_X, 1.0, 0];
+  let yaw = Math.atan2(2.2, 8), pitch = Math.asin(3.0 / Math.hypot(2.2, 3.0, 8));
+  let tyaw = yaw, tpitch = pitch;
+  const YAW0 = yaw;
+  let camX = 0, camY = 0, camZ = 0, tgtX = T0[0], tgtY = T0[1], tgtZ = T0[2];
+  let rx0, rx1, rx2, uy0, uy1, uy2, fz0, fz1, fz2, fl = 800, cw = 1, ch = 1, dpr = 1;
+
+  function buildCamera(q) {
+    yaw += (tyaw - yaw) * 0.14;
+    pitch += (tpitch - pitch) * 0.14;
+    tgtX = lerp(T0[0], T1[0], q);
+    tgtY = lerp(T0[1], T1[1], q);
+    tgtZ = lerp(T0[2], T1[2], q);
+    const aspect = cw / Math.max(1, ch);
+    const dist = (14 - 3 * q) * Math.max(1, 1.25 / aspect);
+    const cp = Math.cos(pitch);
+    camX = tgtX + dist * cp * Math.sin(yaw);
+    camY = tgtY + dist * Math.sin(pitch);
+    camZ = tgtZ + dist * cp * Math.cos(yaw);
+    // forward (camera -> target)
+    let fx = tgtX - camX, fy = tgtY - camY, fz = tgtZ - camZ;
+    let l = Math.hypot(fx, fy, fz); fx /= l; fy /= l; fz /= l;
+    // right = normalize(forward x worldUp(0,1,0)) = (-fz, 0, fx)
+    let rlen = Math.hypot(-fz, fx) || 1;
+    rx0 = -fz / rlen; rx1 = 0; rx2 = fx / rlen;
+    // up = right x forward
+    uy0 = rx1 * fz - rx2 * fy;
+    uy1 = rx2 * fx - rx0 * fz;
+    uy2 = rx0 * fy - rx1 * fx;
+    fz0 = fx; fz1 = fy; fz2 = fz;
+    fl = (ch * 0.5) / Math.tan(16 * Math.PI / 180); // 32 deg vertical FOV
+  }
+
+  function project(x, y, z) {
+    const dx = x - camX, dy = y - camY, dz = z - camZ;
+    const pz = dx * fz0 + dy * fz1 + dz * fz2;
+    if (pz <= 0.1) return null;
+    const s = fl / pz;
+    return [
+      cw * 0.5 + (dx * rx0 + dy * rx1 + dz * rx2) * s,
+      ch * 0.5 - (dx * uy0 + dy * uy1 + dz * uy2) * s,
+      pz
+    ];
+  }
+
+  // ---------- labels projected from 3D ----------
+  const tags = [];
+  const addTag = (text, pos, cls = '') => {
+    const el = Object.assign(document.createElement('div'), { className: 'tag ' + cls, textContent: text });
+    stage.appendChild(el);
+    tags.push({ el, pos });
+  };
+  addTag('data mentah', [-4.4, 3.0, 0], 'big');
+  addTag('transform', [GATE_X, 3.25, 0], 'big');
+  addTag('laporan bulanan', [X0 + 5.5 * STEP_X, 3.6, -0.66], 'big');
+  MONTHS.forEach((m, i) => i % 3 || addTag(m, [X0 + i * STEP_X, 0, 1.2]));
+  const rawTag = tags[0].el;
+
+  function placeTags() {
+    for (const t of tags) {
+      const p = project(t.pos[0], t.pos[1], t.pos[2]);
+      if (!p) continue;
+      t.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px) translate(-50%,-50%)`;
+    }
+  }
+
+  // ---------- wireframes (transform gate + chart base) ----------
+  const bx0 = X0 - 0.22, bx1 = X0 + 11 * STEP_X + 0.22;
+  const GATE_SEGS = [
+    [[GATE_X,0,-1.3],[GATE_X,0,1.3]], [[GATE_X,0,1.3],[GATE_X,2.9,1.3]],
+    [[GATE_X,2.9,1.3],[GATE_X,2.9,-1.3]], [[GATE_X,2.9,-1.3],[GATE_X,0,-1.3]],
+  ];
+  const BASE_SEGS = [
+    [[bx0,0.001,-0.9],[bx1,0.001,-0.9]], [[bx1,0.001,-0.9],[bx1,0.001,0.9]],
+    [[bx1,0.001,0.9],[bx0,0.001,0.9]], [[bx0,0.001,0.9],[bx0,0.001,-0.9]],
+  ];
+  function drawSegs(segs, color) {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const [a, b] of segs) {
+      const pa = project(a[0], a[1], a[2]), pb = project(b[0], b[1], b[2]);
+      if (pa && pb) { ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); }
+    }
+    ctx.stroke();
+  }
+
+  // ---------- animation + hit test state ----------
+  let t0 = reduce ? -1e9 : performance.now(), done = false, hovered = -1, flowQ = 0;
+  let px = -1, py = -1, pointerInside = false, dragging = false, dragX = 0, dragY = 0;
+  const order = items.map((_, i) => i);
+  const hitPolys = []; // filled while drawing so hover matches exact visible cube faces
+
+  function rotMat(ax, ay, az) {
+    const cx = Math.cos(ax), sx = Math.sin(ax);
+    const cy = Math.cos(ay), sy = Math.sin(ay);
+    const cz = Math.cos(az), sz = Math.sin(az);
+    return [
+      cy * cz, sx * sy * cz - cx * sz, cx * sy * cz + sx * sz,
+      cy * sz, sx * sy * sz + cx * cz, cx * sy * sz - sx * cz,
+      -sy,     sx * cy,                cx * cy
+    ];
+  }
+
+  function pointInQuad(x, y, q) {
+    let inside = false;
+    for (let i = 0, j = 3; i < 4; j = i++) {
+      const xi = q[i][0], yi = q[i][1], xj = q[j][0], yj = q[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  function stepState(t) {
+    let landed = 0;
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const p = clamp((t - it.start) / DUR, 0, 1);
+      const gy = it.ty * 0.5 + 0.9, gz = it.tz;
+      if (p < 0.5) {
+        const e = ease(p * 2);
+        it.x = lerp(it.sx, GATE_X, e);
+        it.y = lerp(it.sy, gy, e);
+        it.z = lerp(it.sz, gz, e);
+        const r = 1 - e;
+        it.ax = it.rx * r; it.ay = it.ry * r; it.az = it.rz * r;
+        it.sc = 0.75 + 0.25 * e;
+        it.col = RAW;
+      } else {
+        const e = ease((p - .5) * 2);
+        it.x = lerp(GATE_X, it.tx, e);
+        it.y = lerp(gy, it.ty, e);
+        it.z = lerp(gz, it.tz, e);
+        it.ax = it.ay = it.az = 0;
+        it.sc = 1;
+        it.col = SERIES[it.si].rgb;
+      }
+      if (p === 1) landed++;
+    }
+    rowsEl.textContent = landed;
+    rawTag.style.opacity = landed > 300 ? 0 : 1;
+    flowQ = ease(clamp((t - 1) / (END - 1), 0, 1));
+    if (t >= END) done = true;
+  }
+
+  function render() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+
+    buildCamera(flowQ);
+
+    // 1. base frame + projected ground shadows
+    drawSegs(BASE_SEGS, '#3a3c42');
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i], hs = H * it.sc;
+      const sx = it.x - it.y * SH_X, sz = it.z - it.y * SH_Z;
+      const p0 = project(sx - hs, 0, sz - hs), p1 = project(sx + hs, 0, sz - hs);
+      const p2 = project(sx + hs, 0, sz + hs), p3 = project(sx - hs, 0, sz + hs);
+      if (p0 && p1 && p2 && p3) {
+        ctx.beginPath();
+        ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]);
+        ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    drawSegs(GATE_SEGS, '#3a3c42');
+
+    // 2. sort cubes back-to-front by squared distance from camera
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const dx = it.x - camX, dy = it.y - camY, dz = it.z - camZ;
+      it.d2 = dx * dx + dy * dy + dz * dz;
+    }
+    order.sort((a, b) => items[b].d2 - items[a].d2);
+
+    // 3. draw cubes (back-face culled + directional & hemisphere shading)
+    hitPolys.length = 0;
+    const pts = new Array(8);
+    for (let oi = 0; oi < order.length; oi++) {
+      const it = items[order[oi]];
+      const hs = H * it.sc;
+      const rotated = it.ax !== 0 || it.ay !== 0 || it.az !== 0;
+      const R = rotated ? rotMat(it.ax, it.ay, it.az) : null;
+      let ok = true;
+      for (let v = 0; v < 8; v++) {
+        let vx = VERTS[v][0] * hs, vy = VERTS[v][1] * hs, vz = VERTS[v][2] * hs;
+        if (R) {
+          const nx = R[0]*vx + R[1]*vy + R[2]*vz;
+          const ny = R[3]*vx + R[4]*vy + R[5]*vz;
+          const nz = R[6]*vx + R[7]*vy + R[8]*vz;
+          vx = nx; vy = ny; vz = nz;
+        }
+        const p = project(it.x + vx, it.y + vy, it.z + vz);
+        if (!p) { ok = false; break; }
+        pts[v] = p;
+      }
+      if (!ok) continue;
+
+      let br = it.col[0], bg = it.col[1], bb = it.col[2];
+      if (it.bar === hovered && done) {
+        br = lerp(br, HOVER[0], .55); bg = lerp(bg, HOVER[1], .55); bb = lerp(bb, HOVER[2], .55);
+      }
+
+      for (let f = 0; f < 6; f++) {
+        const fc = FACES[f];
+        let nx = fc.n[0], ny = fc.n[1], nz = fc.n[2];
+        if (R) {
+          const rx = R[0]*nx + R[1]*ny + R[2]*nz;
+          const ry = R[3]*nx + R[4]*ny + R[5]*nz;
+          const rz = R[6]*nx + R[7]*ny + R[8]*nz;
+          nx = rx; ny = ry; nz = rz;
+        }
+        // cull faces pointing away from camera
+        const vx = camX - (it.x + nx * hs), vy = camY - (it.y + ny * hs), vz = camZ - (it.z + nz * hs);
+        if (nx * vx + ny * vy + nz * vz <= 0) continue;
+
+        const ndotl = Math.max(0, nx * LX + ny * LY + nz * LZ);
+        const hemi = 0.5 + 0.5 * ny;
+        const shade = 0.30 + 0.28 * hemi + 0.54 * ndotl;
+        const fill = `rgb(${Math.min(255, Math.round(br * shade))},${Math.min(255, Math.round(bg * shade))},${Math.min(255, Math.round(bb * shade))})`;
+        const q = [pts[fc.i[0]], pts[fc.i[1]], pts[fc.i[2]], pts[fc.i[3]]];
+        ctx.fillStyle = fill;
+        ctx.strokeStyle = 'rgba(15,16,18,0.22)';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(q[0][0], q[0][1]); ctx.lineTo(q[1][0], q[1][1]);
+        ctx.lineTo(q[2][0], q[2][1]); ctx.lineTo(q[3][0], q[3][1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        if (done) hitPolys.push({ bar: it.bar, q });
+      }
+    }
+    placeTags();
+  }
+
+  // ---------- pointer orbit + hover pick ----------
+  function setHover(bar) {
+    if (bar === hovered) return;
+    hovered = bar;
+    tip.style.opacity = bar < 0 ? 0 : 1;
+    if (bar >= 0) {
+      const s = SERIES[Math.floor(bar / 12)], m = bar % 12, n = s.v[m];
+      tip.innerHTML = `<span>${MONTHS[m]} 2026 · ${s.name}</span><span class="num">Rp ${(n / 10).toFixed(1).replace('.', ',')} M</span>`;
+    }
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; dragX = e.clientX; dragY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
   });
-  mesh.instanceMatrix.needsUpdate = true;
-  mesh.instanceColor.needsUpdate = true;
-  rowsEl.textContent = landed;
-  rawTag.style.opacity = landed > 300 ? 0 : 1;
-  frame(ease(THREE.MathUtils.clamp((t - 1) / (END - 1), 0, 1)));
-  if (t >= END) { done = true; mesh.boundingSphere = null; mesh.computeBoundingSphere(); }
-}
+  canvas.addEventListener('pointerup', e => { dragging = false; canvas.releasePointerCapture(e.pointerId); });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  canvas.addEventListener('pointermove', e => {
+    const r = stage.getBoundingClientRect();
+    px = e.clientX - r.left; py = e.clientY - r.top;
+    pointerInside = true;
+    if (dragging) {
+      tyaw = clamp(tyaw - (e.clientX - dragX) * 0.006, YAW0 - 0.7, YAW0 + 0.6);
+      tpitch = clamp(tpitch + (e.clientY - dragY) * 0.005, 0.22, 0.87);
+      dragX = e.clientX; dragY = e.clientY;
+    }
+  });
+  canvas.addEventListener('pointerleave', () => { pointerInside = false; setHover(-1); });
 
-document.getElementById('replay').onclick = () => { t0 = performance.now(); done = false; hovered = -1; tip.style.opacity = 0; };
-if (reduce) t0 = -1e9;
+  document.getElementById('replay').onclick = () => {
+    t0 = performance.now(); done = false; setHover(-1);
+  };
 
-// ---------- hover: which bar ----------
-const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), tip = document.getElementById('tip');
-let px = 0, py = 0, needsPick = false;
-renderer.domElement.addEventListener('pointermove', e => {
-  const r = stage.getBoundingClientRect();
-  px = e.clientX - r.left; py = e.clientY - r.top;
-  ptr.set(px / r.width * 2 - 1, -py / r.height * 2 + 1);
-  needsPick = true;
-});
-renderer.domElement.addEventListener('pointerleave', () => { setHover(-1); needsPick = false; });
-function setHover(bar) {
-  if (bar === hovered) return;
-  hovered = bar;
-  tip.style.opacity = bar < 0 ? 0 : 1;
-  if (bar >= 0) {
-    const s = SERIES[Math.floor(bar / 12)], m = bar % 12, n = s.v[m];
-    tip.innerHTML = `<span>${MONTHS[m]} 2026 · ${s.name}</span><span class="num">Rp ${(n / 10).toFixed(1).replace('.', ',')} M</span>`;
+  function resize() {
+    cw = stage.clientWidth || 600; ch = stage.clientHeight || 480;
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    render();
   }
-  update(Infinity);
-}
+  new ResizeObserver(resize).observe(stage);
 
-// ---------- size + loop ----------
-let q = 0;
-function frame(e) {
-  q = e;
-  if (camera.position.lengthSq()) dir.subVectors(camera.position, controls.target).normalize(); // keep user's rotation
-  target.lerpVectors(T0, T1, e);
-  camera.position.copy(target).addScaledVector(dir, (14 - 3 * e) * Math.max(1, 1.25 / camera.aspect));
-  controls.target.copy(target);
-}
-function resize() {
-  const w = stage.clientWidth, h = stage.clientHeight;
-  renderer.setSize(w, h, false);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  frame(q);
-  controls.update();
-}
-new ResizeObserver(resize).observe(stage);
-resize();
-
-function tick() {
-  if (!done) update((performance.now() - t0) / 1000);
-  controls.update();
-  if (needsPick && done) {
-    needsPick = false;
-    ray.setFromCamera(ptr, camera);
-    const hit = ray.intersectObject(mesh)[0];
-    setHover(hit ? items[hit.instanceId].bar : -1);
+  let raf = 0, visible = true;
+  function tick() {
+    if (!done) stepState((performance.now() - t0) / 1000);
+    render();
+    if (done && pointerInside && !dragging) {
+      let hit = -1;
+      for (let i = hitPolys.length - 1; i >= 0; i--) {
+        if (pointInQuad(px, py, hitPolys[i].q)) { hit = hitPolys[i].bar; break; }
+      }
+      setHover(hit);
+    }
+    if (hovered >= 0) tip.style.transform = `translate(${px + 16}px, ${py - 56}px)`;
+    if (visible) raf = requestAnimationFrame(tick);
   }
-  if (hovered >= 0) tip.style.transform = `translate(${px + 16}px, ${py - 56}px)`;
-  renderer.render(scene, camera);
-  placeTags(stage.clientWidth, stage.clientHeight);
-}
-// stop rendering when the hero is off screen
-new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? tick : null)).observe(stage);
+  stepState(reduce ? Infinity : 0);
+  resize();
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    cancelAnimationFrame(raf);
+    if (visible) raf = requestAnimationFrame(tick);
+  }).observe(stage);
 
-// ---------- portfolio chart (SVG) ----------
-seed = 42;
-const N = 52, P = [100], I = [100];
-for (let i = 1; i < N; i++) {
-  const mkt = (rand() - .5) * 0.035 + 0.0012;
-  I.push(I[i - 1] * (1 + mkt));
-  P.push(P[i - 1] * (1 + mkt * 1.1 + (rand() - .5) * 0.02 + 0.0022));
-}
-const W = 720, H = 280, L = 40, R = 56, T = 12, B = 28;
-const lo = Math.floor(Math.min(...P, ...I) / 5) * 5, hi = Math.ceil(Math.max(...P, ...I) / 5) * 5;
-const X = i => L + i / (N - 1) * (W - L - R), Y = val => T + (hi - val) / (hi - lo) * (H - T - B);
-const path = a => a.map((val, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(val).toFixed(1)).join('');
-let svg = '';
-for (let g = lo; g <= hi; g += (hi - lo) / 4) {
-  svg += `<line x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(237,237,240,.07)"/>
-          <text x="${L - 10}" y="${Y(g) + 4}" text-anchor="end" fill="#6e7178" font-family="IBM Plex Mono" font-size="11">${Math.round(g)}</text>`;
-}
-[['Jan', 0], ['Apr', 13], ['Jul', 26], ['Okt', 39], ['Des', 51]].forEach(([m, i]) =>
-  svg += `<text x="${X(i)}" y="${H - 6}" text-anchor="middle" fill="#6e7178" font-family="IBM Plex Mono" font-size="11">${m}</text>`);
-svg += `<path d="${path(I)}" fill="none" stroke="#6e7178" stroke-width="1.5"/>
-        <path d="${path(P)}" fill="none" stroke="#e3a23b" stroke-width="2" stroke-linejoin="round"/>
-        <circle cx="${X(N - 1)}" cy="${Y(P[N - 1])}" r="3.5" fill="#e3a23b"/>
-        <text x="${X(N - 1) + 10}" y="${Y(P[N - 1]) + 4}" fill="#ededf0" font-family="IBM Plex Mono" font-size="12">${P[N - 1].toFixed(0)}</text>
-        <text x="${X(N - 1) + 10}" y="${Y(I[N - 1]) + 4}" fill="#a4a6ad" font-family="IBM Plex Mono" font-size="12">${I[N - 1].toFixed(0)}</text>`;
-document.getElementById('chart').innerHTML = svg;
-const pct = val => (val >= 100 ? '+' : '') + (val - 100).toFixed(1).replace('.', ',') + '%';
-document.getElementById('kpiP').textContent = pct(P[N - 1]);
-document.getElementById('kpiI').textContent = pct(I[N - 1]);
+  // ---------- portfolio chart (SVG) ----------
+  seed = 42;
+  const N = 52, P = [100], I = [100];
+  for (let i = 1; i < N; i++) {
+    const mkt = (rand() - .5) * 0.035 + 0.0012;
+    I.push(I[i - 1] * (1 + mkt));
+    P.push(P[i - 1] * (1 + mkt * 1.1 + (rand() - .5) * 0.02 + 0.0022));
+  }
+  const W = 720, CH = 280, L = 40, R = 56, T = 12, B = 28;
+  const lo = Math.floor(Math.min(...P, ...I) / 5) * 5, hi = Math.ceil(Math.max(...P, ...I) / 5) * 5;
+  const X = i => L + i / (N - 1) * (W - L - R), Y = val => T + (hi - val) / (hi - lo) * (CH - T - B);
+  const path = a => a.map((val, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(val).toFixed(1)).join('');
+  let svg = '';
+  for (let g = lo; g <= hi; g += (hi - lo) / 4) {
+    svg += `<line x1="${L}" x2="${W - R}" y1="${Y(g)}" y2="${Y(g)}" stroke="rgba(237,237,240,.07)"/>
+            <text x="${L - 10}" y="${Y(g) + 4}" text-anchor="end" fill="#6e7178" font-family="IBM Plex Mono,monospace" font-size="11">${Math.round(g)}</text>`;
+  }
+  [['Jan', 0], ['Apr', 13], ['Jul', 26], ['Okt', 39], ['Des', 51]].forEach(([m, i]) =>
+    svg += `<text x="${X(i)}" y="${CH - 6}" text-anchor="middle" fill="#6e7178" font-family="IBM Plex Mono,monospace" font-size="11">${m}</text>`);
+  svg += `<path d="${path(I)}" fill="none" stroke="#6e7178" stroke-width="1.5"/>
+          <path d="${path(P)}" fill="none" stroke="#e3a23b" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="${X(N - 1)}" cy="${Y(P[N - 1])}" r="3.5" fill="#e3a23b"/>
+          <text x="${X(N - 1) + 10}" y="${Y(P[N - 1]) + 4}" fill="#ededf0" font-family="IBM Plex Mono,monospace" font-size="12">${P[N - 1].toFixed(0)}</text>
+          <text x="${X(N - 1) + 10}" y="${Y(I[N - 1]) + 4}" fill="#a4a6ad" font-family="IBM Plex Mono,monospace" font-size="12">${I[N - 1].toFixed(0)}</text>`;
+  document.getElementById('chart').innerHTML = svg;
+  const pct = val => (val >= 100 ? '+' : '') + (val - 100).toFixed(1).replace('.', ',') + '%';
+  document.getElementById('kpiP').textContent = pct(P[N - 1]);
+  document.getElementById('kpiI').textContent = pct(I[N - 1]);
+})();
 </script>
 </body>
 </html>
