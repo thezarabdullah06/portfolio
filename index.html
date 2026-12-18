@@ -4,284 +4,275 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Thezar Abdullah · Bisnis Digital, Data & Sistem</title>
-<meta name="description" content="Portofolio Muhammad Thezar Abdullah — mahasiswa S1 Bisnis Digital Universitas Pakuan (IPK 3,88) yang bereksplorasi lintas bidang: analisis data, pengembangan web, QA, ERP, akuntansi, dan business development.">
+<meta name="description" content="Portofolio interaktif bergaya video oleh Muhammad Thezar Abdullah — S1 Bisnis Digital Universitas Pakuan (IPK 3,88) dengan eksplorasi lintas bidang: data, web, ERP, QA, akuntansi, dan bisnis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f5f4ef;
-  --paper:rgba(255,255,255,.86);
   --solid:#ffffff;
+  --paper:rgba(255,255,255,.92);
   --stone:#eae8e0;
-  --ink:#16171a;
-  --ink2:#484b54;
+  --ink:#141518;
+  --ink2:#474a54;
   --ink3:#727680;
-  --line:rgba(22,23,26,.09);
-  --line2:rgba(22,23,26,.16);
+  --line:rgba(20,21,24,.10);
+  --line2:rgba(20,21,24,.18);
   --acc:#1d4e89;
-  --acc-hover:#163d6c;
-  --acc-soft:rgba(29,78,137,.08);
-  --terra:#b8472a;
+  --acc-hover:#153c6b;
+  --acc-soft:rgba(29,78,137,.09);
+  --terra:#c84b31;
+  --terra-soft:rgba(200,75,49,.11);
   --ease:cubic-bezier(.2,.7,.2,1);
   --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
-.mono{font-family:var(--mono)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 
-/* Full-viewport continuous 3D background canvas */
-#bg3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block}
-.stage-hud{position:fixed;left:24px;bottom:20px;z-index:20;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--ink2);background:rgba(245,244,239,.88);border:1px solid var(--line2);border-radius:8px;padding:6px 12px}
-.stage-hud .dot{width:8px;height:8px;border-radius:2px;background:var(--acc);flex:none}
-.stage-hud .sep{color:var(--ink3)}
-.pause-btn{background:transparent;border:0;border-left:1px solid var(--line2);padding-left:12px;margin-left:4px;cursor:pointer;color:var(--ink2);font-family:var(--mono);font-size:12px;transition:color .15s var(--ease)}
-.pause-btn:hover{color:var(--acc)}
+/* Fullscreen Three.js WebGL Stage */
+#stage3d{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;display:block;cursor:grab}
+#stage3d:active{cursor:grabbing}
 
-/* Right-edge 3D station rail */
-.rail{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:8px}
-.rail a{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:4px 0;font-family:var(--mono);font-size:11px;color:var(--ink3);transition:color .15s var(--ease)}
-.rail a span{opacity:0;transform:translateX(4px);transition:opacity .15s var(--ease),transform .15s var(--ease);background:rgba(245,244,239,.92);padding:2px 6px;border-radius:4px;border:1px solid var(--line)}
-.rail a:hover span,.rail a.active span{opacity:1;transform:none}
-.rail a i{display:block;width:12px;height:2px;background:var(--line2);transition:width .2s var(--ease),background-color .2s var(--ease)}
-.rail a.active{color:var(--acc)}
-.rail a.active i{width:24px;background:var(--acc)}
+/* Architectural wipe veil between frames */
+#wipe{position:fixed;inset:60px 0 64px;z-index:25;background:var(--stone);pointer-events:none;transform:scaleX(0)}
 
-/* Top navigation */
-header{position:sticky;top:0;z-index:30;background:rgba(245,244,239,.86);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
-nav{max-width:1240px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;gap:28px}
-.brand{font-weight:600;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+/* Top Cinema Header */
+header{position:fixed;inset:0 0 auto;height:60px;z-index:30;background:rgba(245,244,239,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav{max-width:1360px;height:100%;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:24px}
+.brand{font-weight:600;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .brand small{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink3)}
-.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--ink2)}
-.nav-links a{transition:color .15s var(--ease)}
+.nav-links{display:flex;gap:18px;margin-left:auto;font-size:13px;color:var(--ink2)}
+.nav-links a{padding:4px 0;border-bottom:2px solid transparent;transition:color .15s var(--ease),border-color .15s var(--ease)}
 .nav-links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .1s var(--ease)}
+.nav-links a.active{color:var(--acc);border-color:var(--acc);font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .1s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--acc);color:#fff;border:1px solid var(--acc)}
 .btn-primary:hover{background:var(--acc-hover);border-color:var(--acc-hover)}
-.btn-ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line2)}
-.btn-ghost:hover{background:var(--solid);border-color:rgba(22,23,26,.28)}
-.btn svg{width:16px;height:16px;flex:none}
+.btn-ghost{background:var(--solid);color:var(--ink);border:1px solid var(--line2)}
+.btn-ghost:hover{background:var(--stone)}
+.btn svg{width:15px;height:15px;flex:none}
 
-/* Main content sits above 3D canvas */
-main,footer{position:relative;z-index:2}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
-section{padding:112px 0;scroll-margin-top:68px}
-.kicker{font-family:var(--mono);font-size:12px;color:var(--acc);display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
-.kicker::before{content:"";width:16px;height:1px;background:var(--acc)}
-h1{font-size:44px;line-height:1.14;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
-h2{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
-h3{font-size:18px;line-height:1.3;font-weight:600;color:var(--ink)}
-.lead{color:var(--ink2);font-size:17px;max-width:38em;margin-top:16px}
+/* Viewport-locked Frame Deck */
+.deck{position:fixed;inset:60px 0 64px;z-index:10;pointer-events:none}
+.frame{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;pointer-events:none;overflow-y:auto;padding:24px 0}
+.frame.is-active{opacity:1;visibility:visible;pointer-events:auto}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 32px}
+.interactive-zone{pointer-events:none}
+.interactive-zone > *{pointer-events:auto}
 
-/* Surface card */
-.card{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(22,23,26,.04)}
+.kicker{font-family:var(--mono);font-size:12px;color:var(--acc);display:inline-flex;align-items:center;gap:8px;margin-bottom:10px}
+.kicker::before{content:"";width:16px;height:1.5px;background:var(--acc)}
+h1{font-size:42px;line-height:1.12;font-weight:600;letter-spacing:-.02em}
+h2{font-size:30px;line-height:1.18;font-weight:600;letter-spacing:-.015em}
+h3{font-size:17px;line-height:1.3;font-weight:600}
+.lead{color:var(--ink2);font-size:16px;margin-top:12px;max-width:38em}
+.hint-3d{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink3);background:rgba(245,244,239,.88);border:1px solid var(--line);border-radius:6px;padding:4px 10px;margin-top:12px}
+.hint-3d i{width:6px;height:6px;border-radius:2px;background:var(--acc);display:inline-block}
+.panel-card{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(20,21,24,.06);backdrop-filter:blur(6px)}
 
-/* 01 · Hero (Photo up front) */
-.hero{min-height:calc(100svh - 68px);display:flex;align-items:center;padding:48px 0 64px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center;width:100%}
-.hero-copy{animation:rise .55s var(--ease) both}
-.hero-copy h1{max-width:16em}
-.hero-copy p{color:var(--ink2);font-size:18px;max-width:34em;margin-top:20px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line2)}
-.hero-stats dt{font-size:12px;color:var(--ink3);margin-top:4px}
-.hero-stats dd{font-family:var(--mono);font-size:24px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+/* FRAME 01 · HERO (Photo up front + 3D compass behind) */
+.f1-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+.f1-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.f1-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line2)}
+.f1-stats dd{font-family:var(--mono);font-size:24px;font-weight:500;line-height:1.1}
+.f1-stats dt{font-size:12px;color:var(--ink3);margin-top:4px}
+.f1-visual{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.portrait-stage{position:relative;width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;pointer-events:auto}
+.portrait-stage img{width:88%;height:auto;max-height:54vh;object-fit:contain;display:block;filter:drop-shadow(0 18px 26px rgba(20,21,24,.16))}
+.portrait-tag{width:100%;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line2);padding-top:10px;margin-top:-2px;background:rgba(245,244,239,.72);font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.portrait-tag strong{color:var(--ink);font-weight:500}
 
-.hero-visual{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:480px}
-.portrait-frame{position:relative;width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center}
-.portrait-pedestal{position:relative;width:100%;aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--line2);overflow:visible}
-.portrait-pedestal::before{content:"";position:absolute;inset:24px 16px 0;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.15));z-index:0}
-.portrait-pedestal img{position:relative;z-index:1;width:92%;height:auto;max-height:100%;object-fit:contain;object-position:bottom center;display:block;filter:drop-shadow(0 16px 24px rgba(22,23,26,.12))}
-.portrait-meta{width:100%;display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-family:var(--mono);font-size:12px;color:var(--ink3)}
-.portrait-meta strong{font-weight:500;color:var(--ink)}
+/* FRAME 02 · TRAJECTORY (3D ascending steps on left + Narrative & Forum photo on right) */
+.split-left3d{display:grid;grid-template-columns:minmax(0,5.2fr) minmax(0,6.8fr);gap:36px;align-items:center}
+.split-right3d{display:grid;grid-template-columns:minmax(0,6.8fr) minmax(0,5.2fr);gap:36px;align-items:center}
+.stage-spacer{min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+.stage-legend{background:rgba(245,244,239,.88);border:1px solid var(--line2);border-radius:12px;padding:12px 16px;pointer-events:auto;max-width:400px}
+.stage-legend .sl-title{font-family:var(--mono);font-size:11px;color:var(--acc);margin-bottom:6px}
+.stage-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.stage-steps b{display:block;color:var(--ink);font-weight:500}
 
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.f2-right{display:grid;gap:16px}
+.f2-top{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px;align-items:center}
+.forum-mini{background:var(--solid);border:1px solid var(--line2);border-radius:12px;padding:8px}
+.forum-mini img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:6px;display:block}
+.forum-mini figcaption{font-family:var(--mono);font-size:11px;color:var(--ink3);margin-top:6px;text-align:center}
+.edu-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.edu-card{background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.edu-card .yr{font-family:var(--mono);font-size:11px;color:var(--acc)}
+.edu-card h3{font-size:15px;margin-top:4px}
+.edu-card p{font-size:13px;color:var(--ink2);margin-top:4px}
 
-/* 02 · Profil & Pendidikan */
-.profile-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
-.narrative p{color:var(--ink2);font-size:17px;max-width:38em}
-.narrative p+p{margin-top:16px}
-.edu-stack{display:grid;gap:16px;margin-top:32px}
-.edu-item{background:var(--paper);border:1px solid var(--line2);border-radius:12px;padding:20px}
-.edu-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.edu-item .period{font-family:var(--mono);font-size:12px;color:var(--acc)}
-.edu-item .org{color:var(--ink2);font-size:14px;margin-top:4px}
-.edu-item .detail{color:var(--ink2);font-size:14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+/* FRAME 03 · 5 ROLES (3D 5-module stage left + Interactive role card right) */
+.role-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tab-btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--solid);font-size:12px;font-family:var(--mono);color:var(--ink2);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
+.tab-btn:hover{border-color:var(--acc);color:var(--ink)}
+.tab-btn.active{background:var(--acc);border-color:var(--acc);color:#fff}
+.role-body{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.role-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.badge{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--acc);background:var(--acc-soft);padding:2px 8px;border-radius:6px;margin-bottom:6px}
+.role-org{font-size:14px;color:var(--ink2);margin-top:2px}
+.role-period{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.role-points{margin-top:12px;padding-left:18px;color:var(--ink2);font-size:14px}
+.role-points li+li{margin-top:6px}
+.role-metrics{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.role-metrics strong{display:block;font-family:var(--mono);font-size:16px;color:var(--ink);font-weight:500}
+.role-metrics span{font-size:12px;color:var(--ink3)}
 
-.forum-card{background:var(--solid);border:1px solid var(--line2);border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(22,23,26,.05)}
-.forum-card img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:8px;display:block}
-.forum-cap{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 4px;font-size:13px;color:var(--ink2)}
-.forum-cap span:last-child{font-family:var(--mono);font-size:12px;color:var(--ink3);white-space:nowrap}
-.domain-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.domain-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.domain-box dt{font-family:var(--mono);font-size:11px;color:var(--ink3)}
-.domain-box dd{font-size:14px;font-weight:500;color:var(--ink);margin-top:4px}
+/* FRAME 04 · INTERACTIVE 3D KNN CREDIT RISK */
+.knn-controls{margin-top:18px;padding:16px;background:var(--solid);border:1px solid var(--line);border-radius:12px}
+.knn-slider-row{display:flex;align-items:center;gap:14px;margin-top:8px}
+.knn-slider-row input[type=range]{flex:1;accent-color:var(--acc);cursor:pointer}
+.knn-k{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--acc);min-width:52px;text-align:right}
+.knn-readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.knn-pill{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:12px}
+.knn-pill small{display:block;color:var(--ink3);font-size:11px}
+.knn-pill strong{display:block;font-size:14px;margin-top:2px;color:var(--ink)}
+.knn-pill.high strong{color:var(--terra)}
+.knn-verdict{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--acc-soft);color:var(--acc);font-family:var(--mono);font-size:13px;font-weight:500;text-align:center}
+.knn-verdict.warn{background:var(--terra-soft);color:var(--terra)}
+.knn-meta{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-top:14px}
 
-/* 03 · Pengalaman Kerja (left column leaves right 38% open for 3D 5-node pipeline) */
-.col-left{max-width:760px}
-.col-right{max-width:800px;margin-left:auto}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.chip{height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:var(--paper);font-size:13px;color:var(--ink2);cursor:pointer;transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease)}
-.chip:hover{background:var(--solid);color:var(--ink)}
-.chip.active{background:var(--acc);border-color:var(--acc);color:#fff}
+/* FRAME 05 · 4 PROJECTS WITH RICH ANIMATED SVG MOTION DIAGRAMS */
+.proj4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.p-card{background:var(--solid);border:1px solid var(--line2);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px rgba(20,21,24,.04)}
+.p-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.p-card-top span{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.p-card p{font-size:13.5px;color:var(--ink2)}
+.p-diag{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.p-diag svg{width:100%;height:54px;display:block}
+.p-stack{font-family:var(--mono);font-size:11.5px;color:var(--acc);margin-top:auto}
 
-.exp-list{display:grid;gap:16px;margin-top:24px}
-.exp-card{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:24px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
-.exp-card:hover{background:var(--solid);border-color:rgba(29,78,137,.32)}
-.exp-card[hidden]{display:none}
-.exp-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.exp-role{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.exp-org{font-size:15px;color:var(--ink2);font-weight:400}
-.exp-when{font-family:var(--mono);font-size:12px;color:var(--ink3)}
-.exp-tag{font-family:var(--mono);font-size:11px;color:var(--acc);background:var(--acc-soft);padding:2px 8px;border-radius:6px;display:inline-block;margin-top:8px}
-.exp-card ul{margin-top:12px;padding-left:18px;color:var(--ink2);font-size:15px}
-.exp-card li+li{margin-top:6px}
-.exp-metrics{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink)}
+/* FRAME 06 · AWARDS + 3D COMPETENCY TERRAIN */
+.awards4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.aw{background:var(--solid);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.aw small{font-family:var(--mono);font-size:11px;color:var(--acc);display:block}
+.aw strong{font-size:13.5px;display:block;margin-top:3px;line-height:1.3}
+.aw span{font-size:12px;color:var(--ink3);display:block;margin-top:2px}
+.skill-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.skill-tools{font-family:var(--mono);font-size:12.5px;color:var(--ink);margin-top:10px;line-height:1.6}
+.skill-note{font-size:13.5px;color:var(--ink2);margin-top:6px}
+.lang-row{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-top:10px}
 
-/* 04 · Proyek Pilihan (right column leaves left open for 3D KNN cloud) */
-.proj-grid{display:grid;gap:16px;margin-top:24px}
-.proj-card{background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:24px;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
-.proj-card:hover{background:var(--solid);border-color:rgba(29,78,137,.35)}
-.proj-card[hidden]{display:none}
-.proj-card.featured{background:var(--solid);border-color:rgba(29,78,137,.28)}
-.proj-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-.proj-meta{font-family:var(--mono);font-size:12px;color:var(--ink3)}
-.proj-card p{color:var(--ink2);font-size:15px;margin-top:8px}
-.proj-foot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.proj-stack{font-family:var(--mono);font-size:12px;color:var(--ink3)}
-.proj-out{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--acc)}
+/* FRAME 07 · CLOSING */
+.closing-card{max-width:680px;margin:0 auto;text-align:left}
+.clinks{margin-top:20px;border-top:1px solid var(--line2)}
+.clinks a{display:grid;grid-template-columns:100px minmax(0,1fr) 16px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);transition:color .15s var(--ease)}
+.clinks a:hover{color:var(--acc)}
+.clinks .lbl{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.clinks .val{font-size:15px;font-weight:500}
+.clinks svg{width:15px;height:15px;color:var(--ink3)}
+.closing-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 
-/* 05 · Penghargaan & Keterampilan */
-.awards-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;max-width:780px}
-.award-card{background:var(--paper);border:1px solid var(--line2);border-radius:14px;padding:20px}
-.award-year{font-family:var(--mono);font-size:12px;color:var(--acc)}
-.award-card h3{font-size:16px;margin-top:6px}
-.award-org{font-size:13px;color:var(--ink3);margin-top:4px}
-.award-card p{font-size:14px;color:var(--ink2);margin-top:10px}
+/* Bottom Video Timeline Player Bar */
+.timeline-bar{position:fixed;inset:auto 0 0;height:64px;z-index:35;background:rgba(245,244,239,.95);border-top:1px solid var(--line2);backdrop-filter:blur(10px)}
+.tl-inner{max-width:1360px;height:100%;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:16px}
+.tl-controls{display:flex;align-items:center;gap:6px;flex:none}
+.ctrl-btn{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:var(--solid);display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;cursor:pointer;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+.ctrl-btn:hover{border-color:var(--acc);color:var(--acc)}
+.ctrl-btn.play{background:var(--acc);border-color:var(--acc);color:#fff;min-width:86px;justify-content:center}
+.ctrl-btn.play:hover{background:var(--acc-hover);color:#fff}
+.ctrl-btn svg{width:14px;height:14px}
+.ctrl-icon{width:34px;padding:0;justify-content:center}
 
-.skills-wrap{margin-top:40px;max-width:780px}
-.skills-table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
-.skills-table tr{border-bottom:1px solid var(--line)}
-.skills-table tr:last-child{border-bottom:0}
-.skills-table th{text-align:left;font-weight:500;font-size:14px;color:var(--ink);padding:16px 20px;width:220px;vertical-align:top;background:rgba(234,232,224,.45)}
-.skills-table td{padding:16px 20px;font-size:14px;color:var(--ink2);vertical-align:top}
-.skills-table .mono-list{font-family:var(--mono);font-size:13px;color:var(--ink)}
+.tl-track{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:center}
+.tl-seg{background:none;border:0;text-align:left;cursor:pointer;padding:6px 0;display:flex;flex-direction:column;gap:5px}
+.tl-bar{height:4px;border-radius:2px;background:rgba(20,21,24,.12);overflow:hidden;position:relative}
+.tl-fill{position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left center}
+.tl-seg.done .tl-fill{transform:scaleX(1)}
+.tl-seg span{font-family:var(--mono);font-size:11px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s var(--ease)}
+.tl-seg.active span,.tl-seg:hover span{color:var(--ink);font-weight:500}
+.tl-seg.active span{color:var(--acc)}
 
-/* 06 · Kontak */
-.contact-box{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line2);border-radius:16px;padding:40px}
-.contact-links{margin-top:28px;border-top:1px solid var(--line2)}
-.contact-links a{display:grid;grid-template-columns:120px minmax(0,1fr) 16px;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);transition:color .15s var(--ease)}
-.contact-links a:hover{color:var(--acc)}
-.contact-links .lbl{font-family:var(--mono);font-size:12px;color:var(--ink3)}
-.contact-links .val{font-size:15px;font-weight:500}
-.contact-links svg{width:16px;height:16px;color:var(--ink3)}
-.contact-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}
-.contact-loc{font-family:var(--mono);font-size:12px;color:var(--ink3)}
-
-footer{border-top:1px solid var(--line);padding:24px 0 72px;font-family:var(--mono);font-size:12px;color:var(--ink3)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tl-meta{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11.5px;color:var(--ink3);flex:none;font-variant-numeric:tabular-nums}
+.tl-meta strong{color:var(--ink);font-weight:500}
 
 @media (max-width:960px){
-  #bg3d{opacity:.42}
-  nav{padding:0 16px;height:60px;gap:12px}
-  .brand{font-size:14px;white-space:nowrap}
+  nav{padding:0 16px}
   .brand small,.nav-links{display:none}
-  nav .btn{margin-left:auto;height:36px;padding:0 12px;font-size:13px;white-space:nowrap}
-  .wrap{padding:0 20px}
-  section{padding:72px 0}
-  h1{font-size:32px}
-  h2{font-size:26px}
-  .hero{min-height:0;padding:28px 0 48px}
-  .hero-grid,.profile-grid,.awards-grid{grid-template-columns:1fr;gap:32px}
-  .hero-visual{order:-1;min-height:0}
-  .portrait-frame{max-width:260px}
-  .portrait-meta{flex-direction:column;align-items:center;gap:2px}
-  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .col-left,.col-right,.awards-grid,.skills-wrap{max-width:none;margin-left:0}
-  .skills-table th,.skills-table td{display:block;width:100%;padding:12px 16px}
-  .skills-table th{padding-bottom:4px}
-  .contact-box{padding:24px}
-  .contact-links a{grid-template-columns:84px minmax(0,1fr) 16px}
-  .rail{display:none}
-  .stage-hud{left:12px;right:12px;bottom:10px;padding:6px 10px;font-size:11px;gap:8px}
-  #hud-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pause-btn{white-space:nowrap;padding-left:10px;font-size:11px}
+  nav .btn{margin-left:auto;height:34px;padding:0 12px;font-size:12px}
+  .wrap{padding:0 16px}
+  .frame{align-items:flex-start;padding:14px 0 24px}
+  h1{font-size:26px}
+  h2{font-size:22px}
+  .f1-grid,.split-left3d,.split-right3d,.f2-top,.edu-row,.proj4-grid,.awards4{grid-template-columns:1fr;gap:14px}
+  .f1-visual{order:-1}
+  .f1-grid .interactive-zone{background:var(--paper);border:1px solid var(--line2);border-radius:14px;padding:16px;backdrop-filter:blur(6px)}
+  .portrait-stage{max-width:190px}
+  .portrait-stage img{max-height:24vh}
+  .portrait-tag{flex-direction:column;align-items:center;gap:1px}
+  .f1-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px;padding-top:12px}
+  .stage-spacer{min-height:220px}
+  .panel-card{padding:16px}
+  .tl-inner{padding:0 12px;gap:10px}
+  .tl-seg span{display:none}
+  .tl-meta #timecode{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<canvas id="bg3d" aria-hidden="true"></canvas>
-
-<div class="stage-hud" aria-live="polite">
-  <span class="dot"></span>
-  <span id="hud-label">01 / 06 · Kompas 5 arah eksplorasi</span>
-  <button class="pause-btn" id="pause-btn" type="button">Jeda gerak</button>
-</div>
-
-<aside class="rail" aria-label="Navigasi frame 3D">
-  <a href="#depan" class="active" data-i="0"><span>01 Depan</span><i></i></a>
-  <a href="#profil" data-i="1"><span>02 Profil</span><i></i></a>
-  <a href="#pengalaman" data-i="2"><span>03 Pengalaman</span><i></i></a>
-  <a href="#proyek" data-i="3"><span>04 Proyek</span><i></i></a>
-  <a href="#pencapaian" data-i="4"><span>05 Keahlian</span><i></i></a>
-  <a href="#kontak" data-i="5"><span>06 Kontak</span><i></i></a>
-</aside>
+<canvas id="stage3d" aria-hidden="true"></canvas>
+<div id="wipe" aria-hidden="true"></div>
 
 <header>
   <nav>
-    <a class="brand" href="#depan">Muhammad Thezar Abdullah <small>/ thezar.tech</small></a>
+    <a class="brand nav-jump" href="#frame-0" data-jump="0">Muhammad Thezar Abdullah <small>/ thezar.tech</small></a>
     <div class="nav-links">
-      <a href="#profil">Profil</a>
-      <a href="#pengalaman">Pengalaman</a>
-      <a href="#proyek">Proyek</a>
-      <a href="#pencapaian">Keahlian</a>
-      <a href="#kontak">Kontak</a>
+      <a class="nav-jump active" href="#frame-0" data-jump="0">Intro</a>
+      <a class="nav-jump" href="#frame-1" data-jump="1">Profil</a>
+      <a class="nav-jump" href="#frame-2" data-jump="2">Pengalaman</a>
+      <a class="nav-jump" href="#frame-3" data-jump="3">Risiko Kredit 3D</a>
+      <a class="nav-jump" href="#frame-4" data-jump="4">Proyek</a>
+      <a class="nav-jump" href="#frame-5" data-jump="5">Keahlian</a>
+      <a class="nav-jump" href="#frame-6" data-jump="6">Kontak</a>
     </div>
     <a class="btn btn-primary" href="cv.pdf" download="CV_Muhammad_Thezar_Abdullah.pdf">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
       Unduh CV
     </a>
   </nav>
 </header>
 
-<main>
-  <!-- 01 · HERO (Foto di depan) -->
-  <section id="depan" class="hero" data-frame="0">
+<main class="deck" id="deck">
+
+  <!-- FRAME 01 · OPENING INTRO -->
+  <section class="frame is-active" id="frame-0" aria-label="Frame 1: Intro">
     <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="kicker">01 · S1 Bisnis Digital · Bogor, Jawa Barat</span>
-          <h1>Saya senang bereksplorasi lintas bidang — dari data dan web hingga akuntansi dan bisnis</h1>
-          <p>Mahasiswa S1 Bisnis Digital Universitas Pakuan (IPK 3,88/4,00) yang menguji rasa ingin tahu lewat kerja nyata: mencatat laporan keuangan 3 tahun, memulihkan website perusahaan, menjadi asisten dosen statistik, menjalankan QA testing, hingga menggalang sponsor event.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#pengalaman">Lihat perjalanan</a>
+      <div class="f1-grid">
+        <div class="interactive-zone">
+          <span class="kicker" data-anim>01 · S1 Bisnis Digital · Bogor, Jawa Barat</span>
+          <h1 data-anim>Saya senang bereksplorasi lintas bidang — dibuktikan lewat pengalaman nyata</h1>
+          <p class="lead" data-anim>Mahasiswa S1 Bisnis Digital Universitas Pakuan (IPK 3,88/4,00) yang berpindah-pindah peran untuk memahami bisnis secara utuh: dari laporan keuangan 3 tahun, pemulihan website, praktikum SPSS, QA testing, hingga sponsor event.</p>
+          <div class="f1-actions" data-anim>
+            <button class="btn btn-primary" id="hero-play" type="button">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              Putar cerita (51 dtk)
+            </button>
             <a class="btn btn-ghost" href="cv.pdf" download="CV_Muhammad_Thezar_Abdullah.pdf">Unduh CV (PDF)</a>
           </div>
-          <dl class="hero-stats">
-            <div><dd>3,88</dd><dt>IPK Semester 5</dt></div>
-            <div><dd>5</dd><dt>Peran lintas bidang</dt></div>
-            <div><dd>5</dd><dt>Proyek terbangun</dt></div>
-            <div><dd>2</dd><dt>Penghargaan intl</dt></div>
+          <dl class="f1-stats" data-anim>
+            <div><dd class="num" data-count="3.88" data-dec="2">3,88</dd><dt>IPK Semester 5</dt></div>
+            <div><dd class="num" data-count="5">5</dd><dt>Peran lintas bidang</dt></div>
+            <div><dd class="num" data-count="5">5</dd><dt>Proyek terbangun</dt></div>
+            <div><dd class="num" data-count="2">2</dd><dt>Penghargaan intl</dt></div>
           </dl>
         </div>
 
-        <div class="hero-visual">
-          <div class="portrait-frame">
-            <div class="portrait-pedestal">
-              <img src="assets/portrait-hero.png" alt="Muhammad Thezar Abdullah">
-            </div>
-            <div class="portrait-meta">
+        <div class="f1-visual" data-anim>
+          <div class="portrait-stage">
+            <img src="assets/portrait-hero.png" alt="Muhammad Thezar Abdullah">
+            <div class="portrait-tag">
               <strong>Muhammad Thezar Abdullah</strong>
-              <span>Universitas Pakuan · Sem 5</span>
+              <span>Unpak · Sem 5</span>
             </div>
           </div>
         </div>
@@ -289,921 +280,306 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
-  <!-- 02 · PROFIL & PENDIDIKAN -->
-  <section id="profil" data-frame="1">
+  <!-- FRAME 02 · ORIGIN & TRAJECTORY (3D ascending steps left + Narrative & Forum photo right) -->
+  <section class="frame" id="frame-1" aria-label="Frame 2: Profil dan Pendidikan">
     <div class="wrap">
-      <div class="profile-grid">
-        <div class="narrative">
-          <span class="kicker">02 · Profil & Pendidikan</span>
-          <h2>Satu jalur rasa ingin tahu yang menyambung</h2>
-          <p style="margin-top:20px">Perjalanan saya dimulai dari akuntansi di SMK dengan sertifikasi nasional BNSP KKNI Level II. Dari sana saya terbiasa membaca alur transaksi dan memastikan setiap angka punya jejak. Saat masuk S1 Bisnis Digital Universitas Pakuan, saya membuka ruang eksplorasi lebih luas: analisis data dan statistik, perancangan sistem dan ERP, pengembangan web, QA testing, sampai pengembangan bisnis.</p>
-          <p>Bagi saya, setiap bidang itu bukan pekerjaan yang terpisah. Pengalaman akuntansi membantu saya saat merancang simulasi ERP dan otomatisasi kas kecil; latar web dan QA membuat saya teliti membaca alur sistem; sementara peran business development dan asisten dosen melatih saya menjelaskan data kepada orang lain.</p>
-
-          <div class="edu-stack">
-            <div class="edu-item">
-              <div class="edu-head">
-                <h3>Universitas Pakuan — S1 Bisnis Digital</h3>
-                <span class="period">2024 – Sekarang</span>
-              </div>
-              <div class="org">Fakultas Ekonomi dan Bisnis · Bogor · <span class="num">IPK 3,88 / 4,00</span> (Semester 5)</div>
-              <div class="detail">Fokus kompetensi: Analisis Data & Statistik (R, SPSS, SQL, Looker Studio), Perancangan Sistem & Database (ERD, Proses Bisnis/ERP, UI/UX), serta Akuntansi & Keuangan Digital (MYOB, Excel).</div>
-            </div>
-            <div class="edu-item">
-              <div class="edu-head">
-                <h3>Sertifikasi BNSP — KKNI Level II Akuntansi & Keuangan Lembaga</h3>
-                <span class="period">Jun 2024 – Jun 2027</span>
-              </div>
-              <div class="org">LSP SMKN 2 Ogan Komering Ulu</div>
-              <div class="detail">Tersertifikasi kompeten nasional oleh Badan Nasional Sertifikasi Profesi (BNSP) sebagai fondasi pembukuan, penyusunan laporan keuangan, dan administrasi transaksi.</div>
+      <div class="split-left3d">
+        <div class="stage-spacer">
+          <div class="stage-legend" data-anim>
+            <div class="sl-title">3D · Tangga fondasi kompetensi</div>
+            <div class="stage-steps">
+              <div><b>01</b>SMK Akuntansi</div>
+              <div><b>02</b>BNSP KKNI II</div>
+              <div><b>03</b>S1 Bisnis Digital</div>
+              <div><b>04</b>IPK 3,88</div>
             </div>
           </div>
         </div>
 
-        <div>
-          <figure class="forum-card">
-            <img src="assets/forum-action.jpg" alt="Muhammad Thezar Abdullah berbicara dalam forum diskusi">
-            <figcaption class="forum-cap">
-              <span>Berbicara dalam forum akademik & kebijakan</span>
-              <span>FEB Unpak</span>
-            </figcaption>
-          </figure>
-          <dl class="domain-strip">
-            <div class="domain-box"><dt>Bidang 01</dt><dd>Analisis Data & Statistik</dd></div>
-            <div class="domain-box"><dt>Bidang 02</dt><dd>Web Development & SEO</dd></div>
-            <div class="domain-box"><dt>Bidang 03</dt><dd>ERP, QA & Otomasi AI</dd></div>
-            <div class="domain-box"><dt>Bidang 04</dt><dd>Akuntansi & Business Dev</dd></div>
-          </dl>
+        <div class="panel-card f2-right" data-anim>
+          <div class="f2-top">
+            <div>
+              <span class="kicker">02 · Profil & Pendidikan</span>
+              <h2>Satu jalur rasa ingin tahu yang menyambung</h2>
+              <p class="lead" style="font-size:14.5px;margin-top:10px">Berawal dari akuntansi dasar (tersertifikasi BNSP KKNI II), saya terbiasa memastikan setiap angka punya jejak. Di S1 Bisnis Digital Universitas Pakuan, fondasi itu saya perluas ke analisis data, perancangan sistem/ERP, pengembangan web, QA testing, dan pengembangan bisnis.</p>
+            </div>
+            <figure class="forum-mini">
+              <img src="assets/forum-action.jpg" alt="Muhammad Thezar Abdullah berbicara di forum">
+              <figcaption>Public speaking · FEB Unpak</figcaption>
+            </figure>
+          </div>
+          <div class="edu-row">
+            <div class="edu-card">
+              <span class="yr">2024 – Sekarang · IPK 3,88 / 4,00</span>
+              <h3>Universitas Pakuan — S1 Bisnis Digital</h3>
+              <p>Fakultas Ekonomi & Bisnis, Bogor (Sem 5). Fokus: Analisis Data & Statistik (R, SPSS, SQL, Looker Studio), Sistem/ERD/ERP, Akuntansi Digital.</p>
+            </div>
+            <div class="edu-card">
+              <span class="yr">Jun 2024 – Jun 2027 · Nasional</span>
+              <h3>BNSP KKNI Level II Akuntansi</h3>
+              <p>LSP SMKN 2 Ogan Komering Ulu. Sertifikasi kompetensi nasional Akuntansi & Keuangan Lembaga (berlaku 3 tahun sejak 17 Juni 2024).</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 03 · PENGALAMAN KERJA -->
-  <section id="pengalaman" data-frame="2">
+  <!-- FRAME 03 · 5 ROLES INTERACTIVE 3D DECK -->
+  <section class="frame" id="frame-2" aria-label="Frame 3: Pengalaman Kerja">
     <div class="wrap">
-      <div class="col-left">
-        <span class="kicker">03 · Pengalaman Kerja</span>
-        <h2>Lima peran berbeda sebagai bukti eksplorasi</h2>
-        <p class="lead">Setiap peran menuntut cara kerja yang berlainan — mulai dari pengujian sistem, pemulihan database web, bimbingan statistik, negosiasi sponsor, sampai pembukuan tiga tahun.</p>
-
-        <div class="filters" role="group" aria-label="Filter pengalaman kerja" data-filter="exp">
-          <button class="chip active" type="button" data-cat="all">Semua (5)</button>
-          <button class="chip" type="button" data-cat="tech">Teknologi & QA</button>
-          <button class="chip" type="button" data-cat="data">Data & Akademik</button>
-          <button class="chip" type="button" data-cat="finance">Keuangan</button>
-          <button class="chip" type="button" data-cat="biz">Bisnis</button>
+      <div class="split-left3d">
+        <div class="stage-spacer">
+          <div class="stage-legend" data-anim>
+            <div class="sl-title">3D · Lima peran lintas fungsi</div>
+            <div style="font-size:12px;color:var(--ink2)">Klik tab peran di kanan untuk menyorot modul 3D-nya, atau geser layar untuk memutar sudut kamera.</div>
+          </div>
         </div>
 
-        <div class="exp-list" id="exp-list">
-          <article class="exp-card" data-cat="tech">
-            <div class="exp-top">
-              <div class="exp-role"><h3>Software Tester</h3><span class="exp-org">· Data Media Informatika</span></div>
-              <span class="exp-when">Nov 2026 – Sekarang</span>
-            </div>
-            <span class="exp-tag">Quality Assurance</span>
-            <ul>
-              <li>Melaksanakan pengujian fungsional web app pada 4 role berbeda dengan simulasi 20+ akun user untuk memverifikasi kesesuaian fitur, hak akses, dan alur sistem sebelum rilis.</li>
-              <li>Menyusun dokumentasi penggunaan (manual book) terstruktur untuk seluruh 4 role sebagai panduan operasional pengguna dan tim terkait.</li>
-            </ul>
-            <div class="exp-metrics"><span>4 role diuji</span><span>20+ akun simulasi</span><span>4 manual book</span></div>
-          </article>
-
-          <article class="exp-card" data-cat="tech">
-            <div class="exp-top">
-              <div class="exp-role"><h3>Web Development</h3><span class="exp-org">· AZ Law Office</span></div>
-              <span class="exp-when">Okt 2026 – Des 2026</span>
-            </div>
-            <span class="exp-tag">Web, Database & SEO</span>
-            <ul>
-              <li>Mengelola 3+ website perusahaan, merancang ulang situs dari WordPress ke PHP kustom, memperbaiki bug/error, serta memulihkan situs dari peretasan injeksi spam ilegal melalui pembersihan database hingga normal kembali.</li>
-              <li>Mengelola basis data 650+ peserta (pendaftaran mediator, pembaruan data, dan pelatihan) serta memublikasikan 20+ artikel dan pustaka untuk optimasi on-page SEO.</li>
-            </ul>
-            <div class="exp-metrics"><span>3+ website</span><span>650+ data peserta</span><span>20+ artikel SEO</span></div>
-          </article>
-
-          <article class="exp-card" data-cat="data">
-            <div class="exp-top">
-              <div class="exp-role"><h3>Asisten Dosen – Statistics for Business</h3><span class="exp-org">· Universitas Pakuan</span></div>
-              <span class="exp-when">Okt 2026 – Des 2026</span>
-            </div>
-            <span class="exp-tag">Data & Statistik</span>
-            <ul>
-              <li>Membimbing 50+ mahasiswa S1 Bisnis Digital dalam praktikum pengolahan data dan analisis statistik bisnis menggunakan IBM SPSS.</li>
-              <li>Mengevaluasi ketepatan interpretasi dan laporan output praktikum mahasiswa.</li>
-            </ul>
-            <div class="exp-metrics"><span>50+ mahasiswa</span><span>IBM SPSS</span></div>
-          </article>
-
-          <article class="exp-card" data-cat="biz">
-            <div class="exp-top">
-              <div class="exp-role"><h3>Business Development</h3><span class="exp-org">· Sejenak Space by MOVA by Sparta Experience</span></div>
-              <span class="exp-when">Okt 2026 – Des 2026</span>
-            </div>
-            <span class="exp-tag">Kemitraan & Event</span>
-            <ul>
-              <li>Mengelola outreach kemitraan brand dan mengamankan 5+ sponsor (product sampling, goodie bag, booth, dan doorprize) dengan total nilai ±Rp3,5 juta.</li>
-              <li>Mendukung rangkaian event yoga & wellness di 4+ lokasi wilayah Sentul dan Jakarta: Damar Langit, Racquet Club Sentul, Taman Budaya Sentul City, dan Land's End PIK.</li>
-            </ul>
-            <div class="exp-metrics"><span>5+ sponsor</span><span>±Rp3,5 juta</span><span>4+ lokasi Sentul–Jakarta</span></div>
-          </article>
-
-          <article class="exp-card" data-cat="finance">
-            <div class="exp-top">
-              <div class="exp-role"><h3>Accounting Staff</h3><span class="exp-org">· Puraka (Pusat Hukum & Resolusi Konflik)</span></div>
-              <span class="exp-when">2024 – 2025</span>
-            </div>
-            <span class="exp-tag">Akuntansi & Pelaporan</span>
-            <ul>
-              <li>Merancang struktur 50+ akun keuangan (Chart of Accounts) sesuai standar SAK serta membangun buku pembantu piutang dan utang sebagai dasar pembukuan organisasi.</li>
-              <li>Mengonversi data mentah mutasi debit/kredit bank dan catatan utang menjadi laporan keuangan bulanan dan tahunan utuh untuk periode 3 tahun (termasuk Laporan Posisi Keuangan).</li>
-              <li>Menganalisis kondisi keuangan berkala untuk mendukung evaluasi kesehatan finansial bagi manajemen.</li>
-            </ul>
-            <div class="exp-metrics"><span>50+ akun COA (SAK)</span><span>Laporan 3 tahun</span></div>
-          </article>
+        <div class="panel-card" data-anim>
+          <span class="kicker">03 · Pengalaman Kerja (5 Peran)</span>
+          <h2>Teruji di lima peran yang berbeda</h2>
+          <div class="role-tabs" id="role-tabs" role="tablist" aria-label="Pilih pengalaman kerja">
+            <button class="tab-btn active" type="button" data-role="0">01 QA Tester</button>
+            <button class="tab-btn" type="button" data-role="1">02 Web Dev</button>
+            <button class="tab-btn" type="button" data-role="2">03 Asdos SPSS</button>
+            <button class="tab-btn" type="button" data-role="3">04 BizDev</button>
+            <button class="tab-btn" type="button" data-role="4">05 Accounting</button>
+          </div>
+          <div class="role-body" id="role-body"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 04 · PROYEK PILIHAN -->
-  <section id="proyek" data-frame="3">
+  <!-- FRAME 04 · REAL INTERACTIVE 3D KNN CREDIT RISK CLASSIFIER -->
+  <section class="frame" id="frame-3" aria-label="Frame 4: Proyek Analisis Risiko Kredit 3D">
     <div class="wrap">
-      <div class="col-right">
-        <span class="kicker">04 · Proyek Pilihan</span>
-        <h2>Lima proyek dari klasifikasi data hingga ERP</h2>
-        <p class="lead">Di sebelah kiri pada ruang 3D terlihat model ruang keputusan kNN (k = 9) dari proyek analisis risiko kredit. Setiap kartu di bawah adalah proyek yang saya rancang sendiri atau bersama tim.</p>
-
-        <div class="filters" role="group" aria-label="Filter proyek" data-filter="proj">
-          <button class="chip active" type="button" data-cat="all">Semua (5)</button>
-          <button class="chip" type="button" data-cat="data">Data & AI</button>
-          <button class="chip" type="button" data-cat="system">Sistem & ERP</button>
-          <button class="chip" type="button" data-cat="web">Web & UI/UX</button>
+      <div class="split-left3d">
+        <div class="stage-spacer">
+          <div class="stage-legend" data-anim>
+            <div class="sl-title">3D · credit_risk_dataset.csv (32.581 baris · 12 variabel)</div>
+            <div style="font-size:12px;color:var(--ink2)">Geser ruang 3D untuk memutar titik data. Biru = pemohon & batas kNN; abu = risiko rendah; merah bata = risiko tinggi.</div>
+          </div>
         </div>
 
-        <div class="proj-grid" id="proj-list">
-          <article class="proj-card featured" data-cat="data">
-            <div class="proj-top">
-              <h3>Analisis Risiko Kredit (KNN)</h3>
-              <span class="proj-meta">Nov 2026</span>
-            </div>
-            <p>Mengolah <code>credit_risk_dataset.csv</code> sebanyak 32.581 baris dan 12 variabel: pemisahan data 80:20, standarisasi Z-score, evaluasi akurasi kNN untuk rentang k = 1–21 dengan k optimal = 9, serta simulasi prediksi kelayakan pemohon baru.</p>
-            <div class="proj-foot">
-              <span class="proj-stack">R · Google Colab · Z-score · kNN</span>
-              <span class="proj-out">32.581 baris · 12 variabel · k = 9</span>
-            </div>
-          </article>
+        <div class="panel-card" data-anim>
+          <span class="kicker">04 · Proyek Data · Nov 2026</span>
+          <h2>Analisis Risiko Kredit (KNN) dalam 3D</h2>
+          <p class="lead" style="font-size:14.5px;margin-top:8px">Model klasifikasi di R (Google Colab) dengan pemisahan data 80:20, standarisasi Z-score, dan evaluasi k = 1–21 (optimal di k = 9). Geser nilai k di bawah untuk melihat bola keputusan 3D berubah langsung.</p>
 
-          <article class="proj-card" data-cat="system">
-            <div class="proj-top">
-              <h3>Simulasi ERP Interaktif – Aerostreet</h3>
-              <span class="proj-meta">Apr 2026</span>
+          <div class="knn-controls">
+            <label for="k-slider" style="font-family:var(--mono);font-size:12px;color:var(--ink2)">Jumlah tetangga terdekat (k = 1–21, optimal 9)</label>
+            <div class="knn-slider-row">
+              <input id="k-slider" type="range" min="1" max="21" step="2" value="9">
+              <span class="knn-k">k = <span id="k-val">9</span></span>
             </div>
-            <p>Mengembangkan prototipe aplikasi web ERP single-page lengkap dengan time-engine, Bill of Materials (BOM) produksi, pengendalian persediaan, pencocokan 3-way match, dan kontrol akses berbasis peran (RBAC).</p>
-            <div class="proj-foot">
-              <span class="proj-stack">Web Application Prototype · BOM · 3-Way Match · RBAC</span>
-              <span class="proj-out">Single-page ERP</span>
+            <div class="knn-readout">
+              <div class="knn-pill"><small>Tetangga risiko rendah</small><strong id="k-low">7 tetangga</strong></div>
+              <div class="knn-pill high"><small>Tetangga risiko tinggi</small><strong id="k-high">2 tetangga</strong></div>
             </div>
-          </article>
-
-          <article class="proj-card" data-cat="data">
-            <div class="proj-top">
-              <h3>Cent AI – Otomasi Kas Kecil</h3>
-              <span class="proj-meta">Des 2025 – Jan 2026</span>
-            </div>
-            <p>Merancang chatbot pembaca struk transaksi otomatis menggunakan OCR dan Gemini API yang langsung mengekstrak nominal, tanggal, serta kategori lalu mencatatnya ke Google Sheets melalui n8n.</p>
-            <div class="proj-foot">
-              <span class="proj-stack">n8n · OCR · Gemini API · Google Sheets</span>
-              <span class="proj-out">Struk → Sheets otomatis</span>
-            </div>
-          </article>
-
-          <article class="proj-card" data-cat="web">
-            <div class="proj-top">
-              <h3>Website B2B Company Profile – UD NIMARS</h3>
-              <span class="proj-meta">Apr – Jun 2026</span>
-            </div>
-            <p>Membangun situs company profile multi-halaman yang responsif untuk pemasok hasil bumi B2B, dilengkapi penyusunan dokumen PRD teknis sebelum implementasi.</p>
-            <div class="proj-foot">
-              <span class="proj-stack">HTML · CSS · Technical PRD</span>
-              <span class="proj-out">Multi-halaman B2B</span>
-            </div>
-          </article>
-
-          <article class="proj-card" data-cat="web">
-            <div class="proj-top">
-              <h3>E&amp;F Class App</h3>
-              <span class="proj-meta">Jun 2026</span>
-            </div>
-            <p>Membangun prototipe aplikasi kelas mobile-first berisi jadwal kuliah, hitung mundur tugas, dan pratinjau dokumen; desain divalidasi langsung melalui survei UX kepada 33 responden.</p>
-            <div class="proj-foot">
-              <span class="proj-stack">UI/UX · Mobile-First Web Prototype</span>
-              <span class="proj-out">Validasi 33 responden</span>
-            </div>
-          </article>
+            <div class="knn-verdict" id="k-verdict">Risiko Rendah (Layak)</div>
+          </div>
+          <div class="knn-meta">Alat: R · Google Colab · Split 80:20 · Z-score Scaling · Simulasi Pemohon</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 05 · PENGHARGAAN & KETERAMPILAN -->
-  <section id="pencapaian" data-frame="4">
+  <!-- FRAME 05 · 4 OTHER PROJECTS WITH RICH ANIMATED SVG MOTION DIAGRAMS -->
+  <section class="frame" id="frame-4" aria-label="Frame 5: Proyek ERP, AI Otomasi, Web, dan UI/UX">
     <div class="wrap">
-      <span class="kicker">05 · Penghargaan & Keterampilan</span>
-      <h2>Pengakuan kompetisi dan peta keahlian</h2>
-      <p class="lead">Tiga penghargaan kompetisi kampus hingga tingkat internasional di Malaysia, satu sertifikasi kompetensi nasional, serta empat klaster alat kerja.</p>
-
-      <div class="awards-grid">
-        <article class="award-card">
-          <span class="award-year">2025 · Internasional</span>
-          <h3>Silver Medal – Business Analytics Assignment Presentation</h3>
-          <div class="award-org">MMU Malaysia × Universitas Pakuan</div>
-          <p>Meraih medali perak internasional pada presentasi tugas analisis bisnis di Multimedia University Malaysia (sertifikat terbit Nov 2026).</p>
-        </article>
-        <article class="award-card">
-          <span class="award-year">2025 · Internasional</span>
-          <h3>Innovation Award – International Business Idea Challenge</h3>
-          <div class="award-org">MMU Selangor × Universitas Pakuan</div>
-          <p>Meraih penghargaan inovasi internasional dalam kolaborasi Multimedia University Selangor Malaysia × Universitas Pakuan (sertifikat terbit Nov 2026).</p>
-        </article>
-        <article class="award-card">
-          <span class="award-year">FEB Universitas Pakuan</span>
-          <h3>Juara 2 – Video Competition</h3>
-          <div class="award-org">Prodi Manajemen FEB Unpak · Tim: Para Nabi, Para Rasul</div>
-          <p>Meraih Juara 2 kompetisi video bertema "Kenapa Kalian Harus Kuliah di Manajemen FEB-Unpak?".</p>
-        </article>
-        <article class="award-card">
-          <span class="award-year">Jun 2024 – Jun 2027 · Nasional</span>
-          <h3>Sertifikat Kompetensi BNSP – KKNI Level II</h3>
-          <div class="award-org">Akuntansi & Keuangan Lembaga · LSP SMKN 2 OKU</div>
-          <p>Tersertifikasi kompeten nasional oleh Badan Nasional Sertifikasi Profesi (berlaku 3 tahun sejak 17 Juni 2024).</p>
-        </article>
+      <div data-anim>
+        <span class="kicker">05 · Proyek Sistem, AI & Web</span>
+        <h2>Empat proyek lain — dari simulasi ERP hingga otomasi kas kecil</h2>
       </div>
 
-      <div class="skills-wrap">
-        <table class="skills-table" aria-label="Daftar keterampilan dan bahasa">
-          <tbody>
-            <tr>
-              <th>Analisis Data &amp; Statistik</th>
-              <td class="mono-list">R (RStudio, Colab) · SQL (MySQL/MariaDB) · IBM SPSS · Power BI · Looker Studio · Excel / Sheets</td>
-            </tr>
-            <tr>
-              <th>Pengembangan Web &amp; Desain</th>
-              <td class="mono-list">HTML · CSS · JavaScript · PHP · WordPress (Elementor) · cPanel · VPS · On-page SEO</td>
-            </tr>
-            <tr>
-              <th>Sistem, ERP &amp; Otomasi</th>
-              <td class="mono-list">MYOB · Desain ERD &amp; Database Relasional · n8n · Software Testing (QA) · AI Automation · PRD &amp; Wireframing</td>
-            </tr>
-            <tr>
-              <th>Bisnis &amp; Operasional</th>
-              <td class="mono-list">Sponsorship Outreach · Negosiasi · Public Speaking · Koordinasi Event · Administrasi Akuntansi · Analisis Pasar Modal (IDX)</td>
-            </tr>
-            <tr>
-              <th>Bahasa</th>
-              <td>Bahasa Indonesia (Native) · Bahasa Inggris (Intermediate)</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="proj4-grid">
+        <article class="p-card" data-anim>
+          <div class="p-card-top"><h3>Simulasi ERP Interaktif – Aerostreet</h3><span>Apr 2026</span></div>
+          <div class="p-diag" aria-hidden="true">
+            <svg viewBox="0 0 320 54">
+              <line x1="28" y1="27" x2="292" y2="27" stroke="#1d4e89" stroke-opacity=".28" stroke-width="2" stroke-dasharray="4 4"/>
+              <rect x="8" y="13" width="60" height="28" rx="6" fill="#fff" stroke="#1d4e89"/>
+              <text x="38" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#141518">BOM</text>
+              <rect x="92" y="13" width="60" height="28" rx="6" fill="#fff" stroke="#1d4e89"/>
+              <text x="122" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#141518">Stok</text>
+              <rect x="176" y="13" width="60" height="28" rx="6" fill="#fff" stroke="#1d4e89"/>
+              <text x="206" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#141518">3-Way</text>
+              <rect x="256" y="13" width="56" height="28" rx="6" fill="#1d4e89"/>
+              <text x="284" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#fff">RBAC</text>
+              <circle class="svg-packet" data-x0="68" data-x1="256" cx="68" cy="27" r="4" fill="#c84b31"/>
+            </svg>
+          </div>
+          <p>Prototipe aplikasi web ERP single-page dengan time-engine, BOM produksi, pengendalian persediaan, pencocokan 3-way match, dan kontrol akses RBAC.</p>
+          <div class="p-stack">Web Prototype · Time-Engine · BOM · 3-Way Match · RBAC</div>
+        </article>
+
+        <article class="p-card" data-anim>
+          <div class="p-card-top"><h3>Cent AI – Otomasi Kas Kecil</h3><span>Des 2025 – Jan 2026</span></div>
+          <div class="p-diag" aria-hidden="true">
+            <svg viewBox="0 0 320 54">
+              <line x1="28" y1="27" x2="292" y2="27" stroke="#c84b31" stroke-opacity=".3" stroke-width="2"/>
+              <rect x="8" y="13" width="60" height="28" rx="6" fill="#fff" stroke="#727680"/>
+              <text x="38" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#141518">Struk</text>
+              <rect x="92" y="13" width="60" height="28" rx="6" fill="#fff" stroke="#1d4e89"/>
+              <text x="122" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#141518">OCR</text>
+              <rect x="176" y="13" width="64" height="28" rx="6" fill="#fff" stroke="#1d4e89"/>
+              <text x="208" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#141518">Gemini</text>
+              <rect x="256" y="13" width="56" height="28" rx="6" fill="#1d4e89"/>
+              <text x="284" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#fff">Sheets</text>
+              <circle class="svg-packet" data-x0="68" data-x1="256" cx="68" cy="27" r="4" fill="#1d4e89"/>
+            </svg>
+          </div>
+          <p>Chatbot pembaca struk transaksi otomatis via OCR dan Gemini API yang mencatat nominal serta kategori langsung ke Google Sheets lewat alur n8n.</p>
+          <div class="p-stack">n8n · OCR · Gemini API · Google Sheets</div>
+        </article>
+
+        <article class="p-card" data-anim>
+          <div class="p-card-top"><h3>Website B2B Company Profile – UD NIMARS</h3><span>Apr – Jun 2026</span></div>
+          <div class="p-diag" aria-hidden="true">
+            <svg viewBox="0 0 320 54">
+              <rect x="10" y="10" width="90" height="34" rx="5" fill="#fff" stroke="#141518" stroke-opacity=".2"/>
+              <rect x="18" y="17" width="38" height="5" rx="2" fill="#1d4e89"/>
+              <rect x="18" y="26" width="70" height="4" rx="2" fill="#d9d6cb"/>
+              <rect x="18" y="34" width="52" height="4" rx="2" fill="#d9d6cb"/>
+              <rect x="115" y="10" width="90" height="34" rx="5" fill="#fff" stroke="#141518" stroke-opacity=".2"/>
+              <rect x="123" y="17" width="44" height="5" rx="2" fill="#141518" fill-opacity=".6"/>
+              <rect x="123" y="26" width="72" height="12" rx="2" fill="#eae8e0"/>
+              <rect x="220" y="10" width="90" height="34" rx="5" fill="#1d4e89" fill-opacity=".08" stroke="#1d4e89"/>
+              <text x="265" y="31" text-anchor="middle" font-family="IBM Plex Mono" font-size="10" fill="#1d4e89">PRD Teknis</text>
+            </svg>
+          </div>
+          <p>Situs multi-halaman responsif untuk pemasok hasil bumi B2B, dirancang dari dokumen PRD teknis hingga implementasi struktur halaman bersih.</p>
+          <div class="p-stack">HTML · CSS · Multi-halaman Responsif · Technical PRD</div>
+        </article>
+
+        <article class="p-card" data-anim>
+          <div class="p-card-top"><h3>E&amp;F Class App</h3><span>Jun 2026</span></div>
+          <div class="p-diag" aria-hidden="true">
+            <svg viewBox="0 0 320 54">
+              <text x="10" y="20" font-family="IBM Plex Mono" font-size="10" fill="#474a54">Validasi Survei UX · 33 responden</text>
+              <rect x="10" y="28" width="300" height="12" rx="6" fill="#eae8e0"/>
+              <rect id="ux-bar" x="10" y="28" width="264" height="12" rx="6" fill="#1d4e89"/>
+              <text x="282" y="38" font-family="IBM Plex Mono" font-size="9" fill="#141518">33/33</text>
+            </svg>
+          </div>
+          <p>Prototipe aplikasi kelas mobile-first berisi jadwal kuliah, hitung mundur tugas, dan pratinjau dokumen; divalidasi langsung oleh survei UX 33 responden.</p>
+          <div class="p-stack">UI/UX · Mobile-First Web Prototype · UX Survey (n = 33)</div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 06 · KONTAK -->
-  <section id="kontak" data-frame="5">
+  <!-- FRAME 06 · AWARDS & 3D TOPOGRAPHIC COMPETENCY TERRAIN -->
+  <section class="frame" id="frame-5" aria-label="Frame 6: Penghargaan dan Peta Keahlian 3D">
     <div class="wrap">
-      <div class="contact-box">
-        <span class="kicker">06 · Kontak</span>
-        <h2>Terbuka untuk magang, proyek data, web, dan kolaborasi</h2>
-        <p class="lead" style="margin-top:12px">Cara paling cepat menghubungi saya adalah lewat email atau LinkedIn. Ringkasan lengkap beserta nomor kontak tersedia di file CV PDF.</p>
+      <div class="split-right3d">
+        <div class="panel-card" data-anim>
+          <span class="kicker">06 · Penghargaan & Peta Keahlian</span>
+          <h2>Pengakuan internasional dan 4 klaster alat kerja</h2>
 
-        <div class="contact-links">
+          <div class="awards4">
+            <div class="aw"><small>2025 · Internasional</small><strong>Silver Medal – Business Analytics</strong><span>MMU Malaysia × Unpak (sert. Nov 2026)</span></div>
+            <div class="aw"><small>2025 · Internasional</small><strong>Innovation Award – Business Idea</strong><span>MMU Selangor × Unpak (sert. Nov 2026)</span></div>
+            <div class="aw"><small>FEB Universitas Pakuan</small><strong>Juara 2 – Video Competition</strong><span>Prodi Manajemen · Tim Para Nabi, Para Rasul</span></div>
+            <div class="aw"><small>2024 – 2027 · Nasional</small><strong>BNSP KKNI Level II Akuntansi</strong><span>LSP SMKN 2 Ogan Komering Ulu</span></div>
+          </div>
+
+          <div class="skill-box">
+            <div class="role-tabs" id="skill-tabs" role="tablist" aria-label="Pilih klaster keahlian">
+              <button class="tab-btn active" type="button" data-skill="0">Data & Statistik</button>
+              <button class="tab-btn" type="button" data-skill="1">Web & SEO</button>
+              <button class="tab-btn" type="button" data-skill="2">ERP, QA & AI</button>
+              <button class="tab-btn" type="button" data-skill="3">Bisnis & Akuntansi</button>
+            </div>
+            <div id="skill-detail"></div>
+            <div class="lang-row">Bahasa: Bahasa Indonesia (Native) · Bahasa Inggris (Intermediate)</div>
+          </div>
+        </div>
+
+        <div class="stage-spacer" style="align-items:flex-end">
+          <div class="stage-legend" data-anim>
+            <div class="sl-title">3D · Topografi 4 puncak keahlian</div>
+            <div style="font-size:12px;color:var(--ink2)">Klik klaster di kiri untuk memfokuskan puncak keahlian di medan 3D, atau geser untuk memutar sudut pandang.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRAME 07 · CLOSING & CONTACT -->
+  <section class="frame" id="frame-6" aria-label="Frame 7: Kontak dan Unduh CV">
+    <div class="wrap">
+      <div class="panel-card closing-card" data-anim>
+        <span class="kicker">07 · Kontak & Penutup</span>
+        <h2>Terbuka untuk magang, proyek data, web, dan kolaborasi lintas bidang</h2>
+        <p class="lead" style="font-size:15px">Paling cepat lewat email atau LinkedIn. Nomor kontak dan ringkasan lengkap tersedia di CV PDF asli.</p>
+
+        <div class="clinks">
           <a href="mailto:thezarabdullah06@gmail.com">
             <span class="lbl">Email</span>
             <span class="val">thezarabdullah06@gmail.com</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
           <a href="https://www.linkedin.com/in/thezar/" target="_blank" rel="noopener">
             <span class="lbl">LinkedIn</span>
             <span class="val">linkedin.com/in/thezar</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
           <a href="https://github.com/thezarabdullah06" target="_blank" rel="noopener">
             <span class="lbl">GitHub</span>
             <span class="val">github.com/thezarabdullah06</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
         </div>
 
-        <div class="contact-foot">
-          <span class="contact-loc">Bogor, Jawa Barat · 6.60°S 106.80°E</span>
-          <a class="btn btn-primary" href="cv.pdf" download="CV_Muhammad_Thezar_Abdullah.pdf">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
-            Unduh CV Lengkap (PDF)
-          </a>
+        <div class="closing-foot">
+          <span style="font-family:var(--mono);font-size:12px;color:var(--ink3)">Bogor, Jawa Barat · thezar.tech</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost" id="replay-all" type="button">↺ Putar dari awal</button>
+            <a class="btn btn-primary" href="cv.pdf" download="CV_Muhammad_Thezar_Abdullah.pdf">Unduh CV (PDF)</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© 2026 Muhammad Thezar Abdullah</span>
-    <span>thezar.tech · 6 frame 3D dalam 1 lintasan</span>
+<!-- Video Timeline Scrubber Bar -->
+<div class="timeline-bar" role="region" aria-label="Kontrol pemutar frame">
+  <div class="tl-inner">
+    <div class="tl-controls">
+      <button class="ctrl-btn ctrl-icon" id="prev-btn" type="button" aria-label="Frame sebelumnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="ctrl-btn play" id="play-btn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+        <span>Putar</span>
+      </button>
+      <button class="ctrl-btn ctrl-icon" id="next-btn" type="button" aria-label="Frame berikutnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="tl-track" role="tablist" aria-label="Daftar chapter">
+      <button class="tl-seg active" type="button"><div class="tl-bar"><div class="tl-fill"></div></div><span>01 Intro</span></button>
+      <button class="tl-seg" type="button"><div class="tl-bar"><div class="tl-fill"></div></div><span>02 Profil</span></button>
+      <button class="tl-seg" type="button"><div class="tl-bar"><div class="tl-fill"></div></div><span>03 5 Peran</span></button>
+      <button class="tl-seg" type="button"><div class="tl-bar"><div class="tl-fill"></div></div><span>04 KNN 3D</span></button>
+      <button class="tl-seg" type="button"><div class="tl-bar"><div class="tl-fill"></div></div><span>05 Proyek</span></button>
+      <button class="tl-seg" type="button"><div class="tl-bar"><div class="tl-fill"></div></div><span>06 Keahlian</span></button>
+      <button class="tl-seg" type="button"><div class="tl-bar"><div class="tl-fill"></div></div><span>07 Kontak</span></button>
+    </div>
+
+    <div class="tl-meta">
+      <strong id="frame-code">01 / 07</strong>
+      <span id="timecode">00:00 / 00:51</span>
+    </div>
   </div>
-</footer>
+</div>
 
-<script>
-(() => {
-  // ---------- Interactive filters (Experience & Projects) ----------
-  document.querySelectorAll('[data-filter]').forEach(group => {
-    const targetId = group.dataset.filter === 'exp' ? 'exp-list' : 'proj-list';
-    const cards = [...document.getElementById(targetId).children];
-    group.addEventListener('click', e => {
-      const btn = e.target.closest('button[data-cat]');
-      if (!btn) return;
-      group.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const cat = btn.dataset.cat;
-      cards.forEach(c => { c.hidden = cat !== 'all' && c.dataset.cat !== cat; });
-      measureSections();
-    });
-  });
-
-  // ---------- Continuous 3D Fly-Through Background Engine ----------
-  // One spline path Z = 0..80 with 6 distinct 3D architectural stations, blended into warm paper #F5F4EF via depth fog.
-  const canvas = document.getElementById('bg3d');
-  const ctx = canvas.getContext('2d');
-  const hudLabel = document.getElementById('hud-label');
-  const pauseBtn = document.getElementById('pause-btn');
-  const railLinks = [...document.querySelectorAll('.rail a')];
-  const sections = [...document.querySelectorAll('section[data-frame]')];
-
-  const BG = [245, 244, 239];
-  const INK = [22, 23, 26];
-  const ACC = [29, 78, 137];
-  const TERRA = [184, 71, 42];
-  const STONE = [176, 173, 164];
-
-  const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const smooth = t => t * t * (3 - 2 * t);
-  let seed = 1337;
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-  const STATIONS = [
-    { z: 0,  ox: 2.35,  oy: 0.45, name: '01 / 06 · Kompas 5 arah eksplorasi' },
-    { z: 18, ox: -2.2,  oy: -0.2, name: '02 / 06 · Fondasi berundak (BNSP → S1)' },
-    { z: 36, ox: 2.6,   oy: 0.05, name: '03 / 06 · Jaringan 5 peran lintas fungsi' },
-    { z: 54, ox: -2.55, oy: 0.05, name: '04 / 06 · Ruang keputusan kNN (k = 9)' },
-    { z: 72, ox: 3.1,   oy: -0.35,name: '05 / 06 · Topografi 4 klaster keahlian' },
-    { z: 90, ox: 0.0,   oy: -0.25,name: '06 / 06 · Titik temu · thezar.tech' },
-  ];
-  const MAX_S = STATIONS.length - 1;
-  const FLOOR_Y = -2.25;
-
-  // Spine path connecting every station in one continuous gentle curve
-  function spineX(z) {
-    // Interpolate smoothly through station anchor curves
-    const t = clamp(z / 18, 0, MAX_S);
-    const i = Math.min(Math.floor(t), MAX_S - 1);
-    const f = smooth(t - i);
-    return lerp(STATIONS[i].ox * 0.42, STATIONS[i + 1].ox * 0.42, f) + Math.sin(z * 0.11) * 0.45;
-  }
-
-  // ---------- Pre-build geometry for each of the 6 distinct stations ----------
-  // Station 0: Exploration Compass (concentric rings + 5 domain spokes + core octahedron)
-  const COMPASS_DIRS = ['Data', 'Web', 'ERP / QA', 'Akuntansi', 'Bisnis'];
-
-  // Station 3: 3D KNN Point Cloud (110 points + 1 query point + 9 nearest neighbors)
-  const knnPoints = [];
-  for (let i = 0; i < 110; i++) {
-    const highRisk = i < 38;
-    const cx = highRisk ? 0.85 : -0.65;
-    const cy = highRisk ? 0.55 : -0.35;
-    const cz = highRisk ? -0.45 : 0.45;
-    const x = cx + (rand() + rand() - 1) * 1.45;
-    const y = cy + (rand() + rand() - 1) * 1.15;
-    const z = cz + (rand() + rand() - 1) * 1.35;
-    knnPoints.push({ x, y, z, highRisk });
-  }
-  const knnQuery = { x: 0.12, y: 0.12, z: 0.05 };
-  const knnNearest = knnPoints
-    .map((p, idx) => ({ idx, d: Math.hypot(p.x - knnQuery.x, p.y - knnQuery.y, p.z - knnQuery.z) }))
-    .sort((a, b) => a.d - b.d)
-    .slice(0, 9);
-  const knnRadius = knnNearest[knnNearest.length - 1].d;
-
-  // Station 4: 4-Peak Topographic Competency Terrain (11x11 grid -> 200 triangles)
-  const T_N = 10;
-  const PEAKS = [
-    { x: -1.1, z: -0.9, h: 1.75, label: 'Data' },
-    { x:  1.1, z: -0.7, h: 1.45, label: 'Web' },
-    { x: -0.8, z:  1.0, h: 1.55, label: 'ERP & QA' },
-    { x:  1.0, z:  0.9, h: 1.30, label: 'Bisnis' },
-  ];
-  const terrainVerts = [];
-  for (let iz = 0; iz <= T_N; iz++) {
-    for (let ix = 0; ix <= T_N; ix++) {
-      const lx = (ix / T_N - 0.5) * 4.4;
-      const lz = (iz / T_N - 0.5) * 4.0;
-      let ly = 0;
-      for (const pk of PEAKS) {
-        const d2 = (lx - pk.x) ** 2 + (lz - pk.z) ** 2;
-        ly += pk.h * Math.exp(-d2 * 0.72);
-      }
-      terrainVerts.push([lx, ly, lz]);
-    }
-  }
-  const terrainTris = [];
-  for (let iz = 0; iz < T_N; iz++) {
-    for (let ix = 0; ix < T_N; ix++) {
-      const a = iz * (T_N + 1) + ix;
-      const b = a + 1;
-      const c = a + (T_N + 1);
-      const d = c + 1;
-      terrainTris.push([a, b, d], [a, d, c]);
-    }
-  }
-
-  // ---------- Scroll progress -> continuous station float `s` ----------
-  let secTops = [];
-  let sTarget = 0, s = 0;
-  function measureSections() {
-    secTops = sections.map(el => el.getBoundingClientRect().top + scrollY);
-    onScroll();
-  }
-  function onScroll() {
-    const mid = scrollY + innerHeight * 0.42;
-    let idx = 0;
-    for (let i = 0; i < secTops.length - 1; i++) {
-      const a = secTops[i], b = secTops[i + 1];
-      if (mid >= b) { idx = i + 1; }
-      else if (mid > a) { idx = i + (mid - a) / Math.max(1, b - a); break; }
-    }
-    sTarget = clamp(idx, 0, MAX_S);
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', () => { resize(); measureSections(); });
-
-  // ---------- Pointer subtle parallax & Pause motion ----------
-  let ptrX = 0, ptrY = 0, pSmoothX = 0, pSmoothY = 0;
-  addEventListener('pointermove', e => {
-    ptrX = (e.clientX / Math.max(1, innerWidth) - 0.5) * 2;
-    ptrY = (e.clientY / Math.max(1, innerHeight) - 0.5) * 2;
-  }, { passive: true });
-
-  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  pauseBtn.textContent = paused ? 'Lanjut gerak' : 'Jeda gerak';
-  pauseBtn.addEventListener('click', () => {
-    paused = !paused;
-    pauseBtn.textContent = paused ? 'Lanjut gerak' : 'Jeda gerak';
-  });
-
-  // ---------- 3D Camera & Projection ----------
-  let cw = 1, ch = 1, dpr = 1, fl = 800;
-  let camX = 0, camY = 0, camZ = -9;
-  let rx0 = 1, rx1 = 0, rx2 = 0, uy0 = 0, uy1 = 1, uy2 = 0, fz0 = 0, fz1 = 0, fz2 = 1;
-  const FOV_TAN = Math.tan(23 * Math.PI / 180);
-
-  function resize() {
-    cw = innerWidth; ch = innerHeight;
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(cw * dpr);
-    canvas.height = Math.round(ch * dpr);
-    fl = (ch * 0.5) / FOV_TAN;
-  }
-
-  function updateCamera(sVal) {
-    const mobile = cw < 960;
-    const zPos = sVal * 18;
-    const cx = spineX(zPos);
-    camX = cx + pSmoothX * (mobile ? 0.15 : 0.45);
-    camY = 1.05 - pSmoothY * (mobile ? 0.1 : 0.28);
-    camZ = zPos - (mobile ? 11.2 : 9.6);
-
-    const lookZ = zPos + 4.5;
-    const lookX = spineX(lookZ) * (mobile ? 0.35 : 0.65);
-    const lookY = -0.15;
-
-    let fx = lookX - camX, fy = lookY - camY, fz = lookZ - camZ;
-    const flen = Math.hypot(fx, fy, fz) || 1;
-    fx /= flen; fy /= flen; fz /= flen;
-    // right = normalize(forward x worldUp(0,1,0)) = (fz, 0, -fx) wait: (-fz, 0, fx) for +Z forward!
-    // Check: forward = (0,0,1), up = (0,1,0): forward x up = (-1,0,0), so right = up x forward = (1,0,0) = (fz, 0, -fx)!
-    const rlen = Math.hypot(fz, fx) || 1;
-    rx0 = fz / rlen; rx1 = 0; rx2 = -fx / rlen;
-    // up = forward x right
-    uy0 = fy * rx2 - fz * rx1;
-    uy1 = fz * rx0 - fx * rx2;
-    uy2 = fx * rx1 - fy * rx0;
-    fz0 = fx; fz1 = fy; fz2 = fz;
-  }
-
-  function proj(x, y, z) {
-    const dx = x - camX, dy = y - camY, dz = z - camZ;
-    const pz = dx * fz0 + dy * fz1 + dz * fz2;
-    if (pz <= 0.4 || pz > 36) return null;
-    const k = fl / pz;
-    return [
-      cw * 0.5 + (dx * rx0 + dy * rx1 + dz * rx2) * k,
-      ch * 0.5 - (dx * uy0 + dy * uy1 + dz * uy2) * k,
-      pz
-    ];
-  }
-
-  // Blend color with #F5F4EF fog based on depth pz (4..32)
-  function fogRgba(rgb, pz, alpha = 1) {
-    const f = clamp((pz - 5) / 26, 0, 1);
-    const a = alpha * (1 - f * f);
-    if (a <= 0.01) return null;
-    const r = Math.round(lerp(rgb[0], BG[0], f * 0.55));
-    const g = Math.round(lerp(rgb[1], BG[1], f * 0.55));
-    const b = Math.round(lerp(rgb[2], BG[2], f * 0.55));
-    return `rgba(${r},${g},${b},${a.toFixed(3)})`;
-  }
-
-  function drawLine(a, b, rgb, alpha = 0.25, width = 1) {
-    const pa = proj(a[0], a[1], a[2]), pb = proj(b[0], b[1], b[2]);
-    if (!pa || !pb) return;
-    const c = fogRgba(rgb, (pa[2] + pb[2]) * 0.5, alpha);
-    if (!c) return;
-    ctx.strokeStyle = c;
-    ctx.lineWidth = width;
-    ctx.beginPath();
-    ctx.moveTo(pa[0], pa[1]);
-    ctx.lineTo(pb[0], pb[1]);
-    ctx.stroke();
-  }
-
-  function drawPoly(pts3d, fillRgb, fillAlpha, strokeRgb, strokeAlpha) {
-    const pts2d = [];
-    let avgZ = 0;
-    for (const p of pts3d) {
-      const q = proj(p[0], p[1], p[2]);
-      if (!q) return;
-      pts2d.push(q);
-      avgZ += q[2];
-    }
-    avgZ /= pts2d.length;
-    ctx.beginPath();
-    ctx.moveTo(pts2d[0][0], pts2d[0][1]);
-    for (let i = 1; i < pts2d.length; i++) ctx.lineTo(pts2d[i][0], pts2d[i][1]);
-    ctx.closePath();
-    if (fillAlpha > 0) {
-      const fc = fogRgba(fillRgb, avgZ, fillAlpha);
-      if (fc) { ctx.fillStyle = fc; ctx.fill(); }
-    }
-    if (strokeAlpha > 0) {
-      const sc = fogRgba(strokeRgb, avgZ, strokeAlpha);
-      if (sc) { ctx.strokeStyle = sc; ctx.lineWidth = 1; ctx.stroke(); }
-    }
-  }
-
-  function drawBox(cx, cy, cz, hx, hy, hz, rgb, fillA = 0.12, strokeA = 0.28) {
-    const v = [
-      [cx-hx,cy-hy,cz-hz],[cx+hx,cy-hy,cz-hz],[cx+hx,cy+hy,cz-hz],[cx-hx,cy+hy,cz-hz],
-      [cx-hx,cy-hy,cz+hz],[cx+hx,cy-hy,cz+hz],[cx+hx,cy+hy,cz+hz],[cx-hx,cy+hy,cz+hz]
-    ];
-    // Top + front + visible side
-    drawPoly([v[3],v[2],v[6],v[7]], rgb, fillA * 1.4, rgb, strokeA);
-    drawPoly([v[0],v[1],v[2],v[3]], rgb, fillA, rgb, strokeA);
-    drawPoly([v[1],v[5],v[6],v[2]], rgb, fillA * 0.7, rgb, strokeA * 0.8);
-    drawPoly([v[0],v[4],v[7],v[3]], rgb, fillA * 0.7, rgb, strokeA * 0.8);
-  }
-
-  function drawCircle3D(cx, cy, cz, rad, tiltX, tiltY, segs, rgb, alpha, width = 1) {
-    const cX = Math.cos(tiltX), sX = Math.sin(tiltX);
-    const cY = Math.cos(tiltY), sY = Math.sin(tiltY);
-    let prev = null;
-    for (let i = 0; i <= segs; i++) {
-      const a = (i / segs) * Math.PI * 2;
-      const lx = Math.cos(a) * rad, lz = Math.sin(a) * rad;
-      // Rotate X then Y
-      const y1 = -lz * sX, z1 = lz * cX;
-      const x2 = lx * cY + z1 * sY, z2 = -lx * sY + z1 * cY;
-      const p = [cx + x2, cy + y1, cz + z2];
-      if (prev) drawLine(prev, p, rgb, alpha, width);
-      prev = p;
-    }
-  }
-
-  function drawDot(x, y, z, r, rgb, alpha = 0.7) {
-    const p = proj(x, y, z);
-    if (!p) return;
-    const c = fogRgba(rgb, p[2], alpha);
-    if (!c) return;
-    ctx.fillStyle = c;
-    ctx.beginPath();
-    ctx.arc(p[0], p[1], clamp(r * (10 / p[2]), 1.2, 6), 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  let drawIdx = 0;
-  function drawTag3D(x, y, z, text, rgb = INK, alpha = 0.55) {
-    const focus = clamp(1 - Math.abs(s - drawIdx) * 2.2, 0, 1);
-    if (focus <= 0.05) return;
-    const p = proj(x, y, z);
-    if (!p || p[2] > 22) return;
-    const c = fogRgba(rgb, p[2], alpha * focus);
-    if (!c) return;
-    ctx.fillStyle = c;
-    ctx.font = '11px "IBM Plex Mono", monospace';
-    ctx.fillText(text, p[0] + 8, p[1] + 4);
-  }
-
-  // ---------- Draw shared world: Architectural Floor Grid + Continuous Spine Rail ----------
-  function drawSpineAndGrid(time) {
-    const zStart = Math.max(-4, Math.floor((camZ + 1) / 3) * 3);
-    const zEnd = Math.min(104, zStart + 36);
-
-    // Subtle ground grid lines along Z
-    for (let z = zStart; z <= zEnd; z += 3) {
-      const sx = spineX(z);
-      drawLine([sx - 9, FLOOR_Y, z], [sx + 9, FLOOR_Y, z], INK, 0.055, 1);
-    }
-    for (let gx = -6; gx <= 6; gx += 3) {
-      let prev = null;
-      for (let z = zStart; z <= zEnd; z += 3) {
-        const cur = [spineX(z) + gx, FLOOR_Y, z];
-        if (prev) drawLine(prev, cur, INK, 0.05, 1);
-        prev = cur;
-      }
-    }
-
-    // Continuous 1-flow spine rail connecting all 6 stations
-    let prevMain = null, prevSub = null;
-    for (let z = Math.max(-2, Math.floor(camZ + 1)); z <= Math.min(94, camZ + 34); z += 1.0) {
-      const sx = spineX(z);
-      const curMain = [sx, FLOOR_Y + 0.06, z];
-      const curSub  = [sx + 0.36, FLOOR_Y + 0.06, z];
-      if (prevMain) {
-        drawLine(prevMain, curMain, ACC, 0.36, 1.5);
-        drawLine(prevSub, curSub, INK, 0.14, 1);
-      }
-      if (z % 2 === 0) drawLine(curMain, curSub, INK, 0.14, 1);
-      prevMain = curMain;
-      prevSub = curSub;
-    }
-
-    // Subtle traveling coordinate marker along the spine
-    const pulseZ = ((time * 4.5) % 94);
-    if (pulseZ > camZ + 1 && pulseZ < camZ + 32) {
-      drawDot(spineX(pulseZ), FLOOR_Y + 0.08, pulseZ, 3.2, ACC, 0.85);
-    }
-  }
-
-  // ---------- 6 Distinct 3D Stations Along the Same Flow ----------
-  function drawStation0(time, mobile) {
-    // Frame 1 · Exploration Compass Hub (Z = 0)
-    const st = STATIONS[0];
-    const cx = mobile ? 0.3 : st.ox, cy = st.oy, cz = st.z;
-    const rot = time * 0.25;
-
-    // Anchor link from spine rail up to compass center
-    drawLine([spineX(cz), FLOOR_Y + 0.06, cz], [cx, FLOOR_Y, cz], ACC, 0.24, 1);
-    drawLine([cx, FLOOR_Y, cz], [cx, cy - 1.55, cz], INK, 0.14, 1);
-
-    // Three architectural rings at distinct angles
-    drawCircle3D(cx, cy, cz, 2.05, 0.38, rot * 0.4, 48, INK, 0.16, 1);
-    drawCircle3D(cx, cy, cz, 1.52, -0.52, -rot * 0.6, 40, ACC, 0.28, 1.2);
-    drawCircle3D(cx, cy, cz, 1.05, 1.15, rot * 0.8, 32, INK, 0.12, 1);
-
-    // Central octahedron core
-    const r = 0.38;
-    const top = [cx, cy + r, cz], bot = [cx, cy - r, cz];
-    const mid = [0,1,2,3].map(i => {
-      const a = rot + i * Math.PI / 2;
-      return [cx + Math.cos(a) * r, cy, cz + Math.sin(a) * r];
-    });
-    for (let i = 0; i < 4; i++) {
-      const nxt = mid[(i + 1) % 4];
-      drawPoly([top, mid[i], nxt], ACC, 0.09, ACC, 0.26);
-      drawPoly([bot, mid[i], nxt], INK, 0.04, INK, 0.14);
-    }
-
-    // 5 Domain Radial Spokes
-    COMPASS_DIRS.forEach((lbl, i) => {
-      const a = rot * 0.25 + (i / 5) * Math.PI * 2 - 0.3;
-      const rad = 2.35;
-      const nx = cx + Math.cos(a) * rad;
-      const ny = cy + Math.sin(a * 1.5) * 0.55;
-      const nz = cz + Math.sin(a) * rad * 0.72;
-      drawLine([cx, cy, cz], [nx, ny, nz], i === 0 ? ACC : INK, i === 0 ? 0.32 : 0.15, 1);
-      drawLine([nx, ny, nz], [nx, FLOOR_Y, nz], INK, 0.07, 1);
-      drawDot(nx, ny, nz, 3.2, i === 0 ? ACC : INK, 0.65);
-      if (!mobile) drawTag3D(nx, ny, nz, lbl, i === 0 ? ACC : INK, 0.45);
-    });
-  }
-
-  function drawStation1(time, mobile) {
-    // Frame 2 · Stepped Knowledge Terrace (SMK Akuntansi -> BNSP -> S1 Bisnis Digital -> IPK 3.88)
-    const st = STATIONS[1];
-    const cx = mobile ? -0.4 : st.ox, cz = st.z;
-    drawLine([spineX(cz), FLOOR_Y + 0.06, cz], [cx, FLOOR_Y, cz], ACC, 0.25, 1);
-
-    const tiers = [
-      { y: FLOOR_Y + 0.35, w: 2.0, d: 1.5, h: 0.14, rgb: STONE, tag: 'SMK Akuntansi' },
-      { y: FLOOR_Y + 1.05, w: 1.65, d: 1.25, h: 0.14, rgb: INK,   tag: 'BNSP KKNI II' },
-      { y: FLOOR_Y + 1.85, w: 1.35, d: 1.0,  h: 0.16, rgb: ACC,   tag: 'S1 Bisnis Digital' },
-      { y: FLOOR_Y + 2.65, w: 0.95, d: 0.75, h: 0.16, rgb: ACC,   tag: 'IPK 3,88' },
-    ];
-    const sway = Math.sin(time * 0.6) * 0.06;
-    tiers.forEach((tr, idx) => {
-      const tx = cx + (idx - 1.5) * 0.35;
-      const ty = tr.y + sway * (idx * 0.3);
-      drawBox(tx, ty, cz, tr.w, tr.h, tr.d, tr.rgb, idx >= 2 ? 0.13 : 0.07, idx >= 2 ? 0.32 : 0.18);
-      // Vertical pillars down to floor
-      drawLine([tx - tr.w, ty - tr.h, cz - tr.d], [tx - tr.w, FLOOR_Y, cz - tr.d], INK, 0.1, 1);
-      drawLine([tx + tr.w, ty - tr.h, cz + tr.d], [tx + tr.w, FLOOR_Y, cz + tr.d], INK, 0.1, 1);
-      if (!mobile) drawTag3D(tx + tr.w + 0.15, ty, cz, tr.tag, idx >= 2 ? ACC : INK, 0.45);
-    });
-  }
-
-  function drawStation2(time, mobile) {
-    // Frame 3 · 5-Node Modular Experience Pipeline
-    const st = STATIONS[2];
-    const cx = mobile ? 0.2 : st.ox, cz = st.z;
-    const nodes = [
-      { dx: -1.1, dy: -1.1, dz: -2.2, lbl: 'Accounting · Puraka', rgb: STONE },
-      { dx:  0.8, dy: -0.4, dz: -1.0, lbl: 'BizDev · Sejenak',    rgb: TERRA },
-      { dx: -0.5, dy:  0.25,dz:  0.2, lbl: 'Web Dev · AZ Law',    rgb: ACC },
-      { dx:  0.9, dy:  0.85,dz:  1.4, lbl: 'Asdos · SPSS',        rgb: INK },
-      { dx: -0.2, dy:  1.45,dz:  2.5, lbl: 'QA Tester · DMI',     rgb: ACC },
-    ];
-
-    // Connect spine to first node
-    drawLine([spineX(cz - 2.2), FLOOR_Y + 0.06, cz - 2.2], [cx + nodes[0].dx, nodes[0].dy, cz + nodes[0].dz], ACC, 0.24, 1);
-
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      const nx = cx + n.dx, ny = n.dy, nz = cz + n.dz;
-      // Ground drop line
-      drawLine([nx, ny - 0.3, nz], [nx, FLOOR_Y, nz], INK, 0.09, 1);
-      drawDot(nx, FLOOR_Y, nz, 2.0, INK, 0.22);
-
-      // Link to next node + moving data pulse
-      if (i < nodes.length - 1) {
-        const m = nodes[i + 1];
-        const mx = cx + m.dx, my = m.dy, mz = cz + m.dz;
-        drawLine([nx, ny, nz], [mx, my, mz], ACC, 0.28, 1.3);
-        const u = (time * 0.45 + i * 0.2) % 1;
-        drawDot(lerp(nx, mx, u), lerp(ny, my, u), lerp(nz, mz, u), 2.8, ACC, 0.8);
-      }
-
-      // Distinct architectural box/ring per role
-      drawBox(nx, ny, nz, 0.34, 0.22, 0.34, n.rgb, 0.14, 0.34);
-      if (i === 2 || i === 4) drawCircle3D(nx, ny, nz, 0.56, 0.5, time * 0.4 + i, 24, ACC, 0.22, 1);
-      if (!mobile) drawTag3D(nx + 0.38, ny, nz, n.lbl, i === 4 ? ACC : INK, 0.45);
-    }
-  }
-
-  function drawStation3(time, mobile) {
-    // Frame 4 · 3D KNN Decision Space (credit_risk_dataset · 32.581 rows · k = 9)
-    const st = STATIONS[3];
-    const cx = mobile ? -0.2 : st.ox, cy = st.oy, cz = st.z;
-    const rot = time * 0.22;
-    const cR = Math.cos(rot), sR = Math.sin(rot);
-
-    drawLine([spineX(cz), FLOOR_Y + 0.06, cz], [cx, FLOOR_Y, cz], ACC, 0.22, 1);
-
-    // Outer 3D coordinate bounding axes
-    const ax = 2.1;
-    drawLine([cx - ax, cy - 1.5, cz], [cx + ax, cy - 1.5, cz], INK, 0.16, 1);
-    drawLine([cx - ax, cy - 1.5, cz], [cx - ax, cy + 1.6, cz], INK, 0.16, 1);
-    drawLine([cx - ax, cy - 1.5, cz], [cx - ax, cy - 1.5, cz + 2.4], INK, 0.14, 1);
-
-    // Transform helper around station center
-    const xf = p => [cx + p.x * cR - p.z * sR, cy + p.y, cz + p.x * sR + p.z * cR];
-    const q3 = xf(knnQuery);
-
-    // Geodesic sphere around query point (radius = 9th nearest neighbor)
-    drawCircle3D(q3[0], q3[1], q3[2], knnRadius, 0, rot, 36, ACC, 0.30, 1.2);
-    drawCircle3D(q3[0], q3[1], q3[2], knnRadius, Math.PI / 2, rot * 0.7, 36, ACC, 0.22, 1);
-    drawCircle3D(q3[0], q3[1], q3[2], knnRadius, Math.PI / 4, -rot * 0.5, 32, ACC, 0.16, 1);
-
-    // 9 nearest-neighbor vectors
-    for (const nn of knnNearest) {
-      const p3 = xf(knnPoints[nn.idx]);
-      drawLine(q3, p3, ACC, 0.36, 1);
-    }
-
-    // All scattered data points
-    for (let i = 0; i < knnPoints.length; i++) {
-      const pt = knnPoints[i];
-      const p3 = xf(pt);
-      drawDot(p3[0], p3[1], p3[2], pt.highRisk ? 2.5 : 2.1, pt.highRisk ? TERRA : INK, pt.highRisk ? 0.55 : 0.34);
-    }
-    drawDot(q3[0], q3[1], q3[2], 4.2, ACC, 0.92);
-    if (!mobile) {
-      drawTag3D(q3[0] + knnRadius * 0.7, q3[1] + 0.35, q3[2], 'k = 9 · Z-score', ACC, 0.65);
-      drawTag3D(cx - ax, cy + 1.7, cz, '32.581 baris', INK, 0.4);
-    }
-  }
-
-  function drawStation4(time, mobile) {
-    // Frame 5 · 4-Peak Topographic Competency Relief Mesh
-    const st = STATIONS[4];
-    const cx = mobile ? 0.1 : st.ox, cy = FLOOR_Y + 0.15, cz = st.z;
-    const rot = -0.35 + Math.sin(time * 0.25) * 0.14;
-    const cR = Math.cos(rot), sR = Math.sin(rot);
-
-    drawLine([spineX(cz), FLOOR_Y + 0.06, cz], [cx, FLOOR_Y, cz], ACC, 0.22, 1);
-
-    const world = terrainVerts.map(([lx, ly, lz]) => [
-      cx + lx * cR - lz * sR,
-      cy + ly,
-      cz + lx * sR + lz * cR
-    ]);
-
-    // Depth-sort triangles far to near
-    const sorted = terrainTris.map(tri => {
-      const a = world[tri[0]], b = world[tri[1]], c = world[tri[2]];
-      const mx = (a[0] + b[0] + c[0]) / 3, my = (a[1] + b[1] + c[1]) / 3, mz = (a[2] + b[2] + c[2]) / 3;
-      const d2 = (mx - camX) ** 2 + (my - camY) ** 2 + (mz - camZ) ** 2;
-      return { tri, d2, h: my - cy };
-    }).sort((u, v) => v.d2 - u.d2);
-
-    for (const item of sorted) {
-      const [i0, i1, i2] = item.tri;
-      const hi = clamp(item.h / 1.7, 0, 1);
-      const fillRgb = hi > 0.55 ? ACC : STONE;
-      drawPoly([world[i0], world[i1], world[i2]], fillRgb, 0.06 + hi * 0.14, hi > 0.55 ? ACC : INK, 0.12 + hi * 0.18);
-    }
-
-    // Peak markers
-    for (const pk of PEAKS) {
-      const wx = cx + pk.x * cR - pk.z * sR;
-      const wz = cz + pk.x * sR + pk.z * cR;
-      const wy = cy + pk.h + 0.35;
-      drawLine([wx, cy + pk.h, wz], [wx, wy, wz], ACC, 0.4, 1);
-      drawDot(wx, wy, wz, 2.8, ACC, 0.8);
-      if (!mobile) drawTag3D(wx, wy + 0.08, wz, pk.label, ACC, 0.55);
-    }
-  }
-
-  function drawStation5(time) {
-    // Frame 6 · Converging Horizon Landing Pad & Beacon
-    const st = STATIONS[5];
-    const cx = st.ox, cz = st.z;
-    drawCircle3D(cx, FLOOR_Y + 0.05, cz, 3.2, 0, 0, 56, INK, 0.14, 1);
-    drawCircle3D(cx, FLOOR_Y + 0.05, cz, 2.1, 0, 0, 44, ACC, 0.24, 1.2);
-    drawCircle3D(cx, FLOOR_Y + 0.05, cz, 1.0, 0, 0, 32, ACC, 0.34, 1.2);
-    // Cardinal crosshairs on pad
-    drawLine([cx - 3.6, FLOOR_Y + 0.05, cz], [cx + 3.6, FLOOR_Y + 0.05, cz], INK, 0.12, 1);
-    drawLine([cx, FLOOR_Y + 0.05, cz - 3.6], [cx, FLOOR_Y + 0.05, cz + 3.6], INK, 0.12, 1);
-    // Vertical coordinate beacon
-    const topY = FLOOR_Y + 2.8 + Math.sin(time * 1.1) * 0.08;
-    drawLine([cx, FLOOR_Y + 0.05, cz], [cx, topY, cz], ACC, 0.38, 1.4);
-    drawDot(cx, topY, cz, 3.6, ACC, 0.85);
-  }
-
-  const DRAWERS = [drawStation0, drawStation1, drawStation2, drawStation3, drawStation4, drawStation5];
-
-  // ---------- Main loop ----------
-  let activeFrame = -1;
-  let simTime = 0, lastTs = performance.now();
-
-  function syncHud(frameIdx) {
-    if (frameIdx === activeFrame) return;
-    activeFrame = frameIdx;
-    hudLabel.textContent = STATIONS[frameIdx].name;
-    railLinks.forEach((a, i) => a.classList.toggle('active', i === frameIdx));
-  }
-
-  function frame(ts) {
-    requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
-    lastTs = ts;
-    if (!paused) simTime += dt;
-
-    s += (sTarget - s) * (paused ? 1 : 0.1);
-    if (Math.abs(sTarget - s) < 1e-4) s = sTarget;
-    pSmoothX += ((paused ? 0 : ptrX) - pSmoothX) * 0.08;
-    pSmoothY += ((paused ? 0 : ptrY) - pSmoothY) * 0.08;
-
-    syncHud(Math.round(s));
-    updateCamera(s);
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#f5f4ef';
-    ctx.fillRect(0, 0, cw, ch);
-
-    const mobile = cw < 960;
-    drawSpineAndGrid(simTime);
-
-    // Render stations from farthest to nearest within fog visibility window
-    for (let i = MAX_S; i >= 0; i--) {
-      const dz = STATIONS[i].z - camZ;
-      if (dz > -3 && dz < 35) { drawIdx = i; DRAWERS[i](simTime, mobile); }
-    }
-  }
-
-  resize();
-  measureSections();
-  s = sTarget;
-  requestAnimationFrame(frame);
-})();
-</script>
+<script src="assets/app.js"></script>
 </body>
 </html>
