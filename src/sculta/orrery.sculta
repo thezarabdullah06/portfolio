@@ -1,0 +1,92 @@
+# Modular Analytical Orrery & Kinetic Ledger (Refined Pass 2)
+# Tailored multi-part CAD sculpture for Muhammad Thezar Abdullah (thezar.tech)
+# Disciplines: ERP (meshing spur gears), Data (stepped columns),
+# Finance / KSPM FEB-Unpak (calibrated gimbal rings), Web & Engineering (plinth, core prism, crown bezel)
+
+units("mm")
+
+def ring_pts(n, r, z=0) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), z) for i in range(n)]
+
+# Shared parametric dimensions
+m = 1.5
+z_wheel = 24
+z_pin = 12
+gear_h = 5.5
+cd = m * (z_wheel + z_pin) / 2
+deck_top = 17.0
+gear_z0 = 18.2
+orb_z = 60.0
+
+# 1. Architectural Stepped Plinth Base
+plinth_base = cyl(49.0, 8.0, segs=40, z0=0.0)
+  | bevel(top_rim, 1.4, segs=2)
+  | mat("graphite_slate", color=(0.15, 0.17, 0.21), metallic=0.22, roughness=0.55)
+
+# 2. Machined Brass Collar Ring (bevel both outer & inner top rims)
+plinth_collar = pipe(44.5, 38.5, 3.6, segs=40, z0=8.0)
+  | bevel(between(top, sides), 0.55, segs=2)
+  | mat("satin_brass", color=(0.81, 0.63, 0.32), metallic=0.88, roughness=0.24)
+
+# 3. Satin Titanium Mechanical Deck with calibrated shaft bosses
+_deck_plate = cyl(41.5, 5.4, segs=40, z0=11.6)
+  | bevel(top_rim, 0.9, segs=2)
+_shaft_main = cyl(2.6, 10.2, segs=24, z0=16.8)
+_shaft_pin = cyl(1.6, 8.4, segs=20, z0=16.8) | move(cd, 0.0, 0.0)
+chassis_deck = _deck_plate
+  | add(_shaft_main)
+  | add(_shaft_pin)
+  | mat("satin_titanium", color=(0.82, 0.85, 0.89), metallic=0.86, roughness=0.25)
+
+# 4. ERP & Systems — Meshing Involute Spur Gears (exact -2:1 ratio)
+_hole = cyl(2.6, gear_h + 4.0, segs=20)
+erp_gear_wheel = gear(z_wheel, module=m, h=gear_h, bore=5.6, z0=gear_z0)
+  | cut(_hole, at=ring_pts(6, 11.4, gear_z0 + gear_h / 2))
+  | mat("cobalt_anodized", color=(0.11, 0.31, 0.54), metallic=0.84, roughness=0.25)
+
+erp_gear_pinion = gear(z_pin, module=m, h=gear_h, bore=3.5, z0=gear_z0)
+  | rot(0, 0, 180 / z_pin)
+  | move(cd, 0.0, 0.0)
+  | mat("terracotta_copper", color=(0.78, 0.34, 0.21), metallic=0.84, roughness=0.27)
+
+# 5. Data & Statistics — Four Stepped Beveled Architectural Columns (clear arc on deck)
+def data_col(ang_deg, h, r_arc=32.5) = box(5.8, 5.8, h, z0=deck_top + 0.4) | bevel(vertical, 0.85, segs=2) | bevel(top_rim, 0.5, segs=1) | rot(0, 0, ang_deg) | move(r_arc * cos(ang_deg * pi / 180), r_arc * sin(ang_deg * pi / 180), 0.0)
+
+data_bar_1 = data_col(112, 10.0)
+  | mat("slate_steel", color=(0.56, 0.61, 0.68), metallic=0.62, roughness=0.34)
+data_bar_2 = data_col(138, 16.5)
+  | mat("steel_blue", color=(0.35, 0.48, 0.64), metallic=0.72, roughness=0.30)
+data_bar_3 = data_col(164, 24.0)
+  | mat("cobalt_deep", color=(0.15, 0.36, 0.62), metallic=0.82, roughness=0.26)
+data_bar_4 = data_col(190, 31.5)
+  | mat("satin_brass_bar", color=(0.81, 0.63, 0.32), metallic=0.88, roughness=0.24)
+
+# 6. Central Analytical Core Prism (double-beveled sapphire-cobalt monument)
+_core_oct = revolve([(0.0, -13.0), (10.5, 0.0), (0.0, 13.0)], segs=8)
+  | move(0.0, 0.0, orb_z)
+_core_band = pipe(11.4, 9.7, 2.2, segs=8, z0=orb_z - 1.1)
+core_prism = _core_oct
+  | add(_core_band)
+  | mat("sapphire_cobalt", color=(0.13, 0.34, 0.59), metallic=0.78, roughness=0.20)
+
+# 7. Finance & Capital Markets (KSPM) — Concentric Calibrated Gimbal Rings
+# Raised orb_z=60.0 & scaled to leave crisp clearance above gears & below crown bezel
+_g_out_ring = pipe(30.4, 27.4, 2.8, segs=40, z0=-1.4)
+_g_out_ticks = [box(1.0, 2.2, 3.0) | move(0.0, 30.2, 0.0) | rot(0, 0, i * 15) for i in range(24)]
+gimbal_outer = _g_out_ring
+  | add(_g_out_ticks)
+  | rot(74, 0, 18)
+  | move(0.0, 0.0, orb_z)
+  | mat("gimbal_titanium", color=(0.80, 0.83, 0.88), metallic=0.90, roughness=0.22)
+
+_g_in_ring = pipe(22.6, 19.9, 2.4, segs=36, z0=-1.2)
+gimbal_inner = _g_in_ring
+  | rot(-62, 24, 38)
+  | move(0.0, 0.0, orb_z)
+  | mat("gimbal_copper", color=(0.79, 0.35, 0.22), metallic=0.86, roughness=0.24)
+
+# 8. Upper Calibrated Crown Bezel Ring (12 brass index markers, clear of gimbals)
+_crown_ring = pipe(35.0, 30.6, 3.2, segs=40, z0=96.0)
+_crown_ticks = [box(1.3, 3.0, 3.4) | move(0.0, 30.5, 97.6) | rot(0, 0, i * 30) for i in range(12)]
+crown_bezel = _crown_ring
+  | add(_crown_ticks)
+  | mat("crown_brass", color=(0.82, 0.65, 0.34), metallic=0.88, roughness=0.24)

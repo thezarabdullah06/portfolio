@@ -3,9 +3,14 @@ import { createAmbient3D } from './scene3d.js';
 
 gsap.ticker.lagSmoothing(0);
 
-// ---------- Scroll-Driven Ambient 3D Stage ----------
+// ---------- Scroll-Driven Sculta 3D Stage ----------
 const stageCanvas = document.getElementById('stage3d');
-const ambient3d = createAmbient3D(stageCanvas);
+const stagePillEl = document.getElementById('stage-pill');
+const ambient3d = createAmbient3D(stageCanvas, {
+  onStageChange: label => {
+    if (stagePillEl) stagePillEl.textContent = `SCULTA 3D · ${label}`;
+  },
+});
 
 window.addEventListener('resize', () => ambient3d.resize());
 
@@ -326,5 +331,6 @@ window.__portfolio = {
     k: kSlider ? Number(kSlider.value) : null,
     webgl: ambient3d.ok,
     scrollHeight: document.documentElement.scrollHeight,
+    ...(ambient3d.getStatus ? ambient3d.getStatus() : {}),
   }),
 };

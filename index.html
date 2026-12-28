@@ -17,8 +17,8 @@
 :root{
   --bg:#f6f5f0;
   --solid:#ffffff;
-  --paper:rgba(255,255,255,.86);
-  --paper-strong:rgba(255,255,255,.94);
+  --paper:rgba(255,255,255,.78);
+  --paper-strong:rgba(255,255,255,.90);
   --stone:#eae8e0;
   --ink:#141518;
   --ink2:#454954;
@@ -791,7 +791,29 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
   .proj-knn{grid-template-columns:1fr}
 }
 
+/* Subtle desktop-only Sculta 3D choreography stage badge */
+.stage-pill{
+  position:fixed;
+  right:20px;
+  bottom:18px;
+  z-index:30;
+  pointer-events:none;
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:500;
+  letter-spacing:.05em;
+  color:var(--ink2);
+  background:rgba(246,245,240,.82);
+  border:1px solid var(--line2);
+  border-radius:999px;
+  padding:5px 12px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
 @media (max-width:900px){
+  .stage-pill{display:none!important}
+  #stage3d{opacity:.38}
   .nav{padding:0 18px;gap:12px}
   .brand small{display:none}
   .menu-toggle{display:inline-flex;margin-left:auto}
@@ -840,6 +862,7 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
 <body>
 
 <canvas id="stage3d" aria-hidden="true"></canvas>
+<div class="stage-pill" id="stage-pill" aria-hidden="true">SCULTA 3D · 01 ASSEMBLED</div>
 
 <header class="site-header" id="site-header">
   <nav class="nav" aria-label="Navigasi utama">
@@ -879,7 +902,7 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
           <span class="kicker">Bogor, Jawa Barat · S1 Bisnis Digital, Universitas Pakuan</span>
           <h1>Muhammad Thezar Abdullah</h1>
           <p class="subtitle">Data Analyst · Web Developer · ERP &amp; Sistem Informasi · Finance</p>
-          <p class="lead">Mahasiswa S1 Bisnis Digital Universitas Pakuan (Semester 5, IPK 3,88/4,00) dan anggota aktif HIMA BISDI dengan profil <em>hybrid</em> antara analisis bisnis dan eksekusi teknis. Berpengalaman mengolah dataset berskala besar dan merancang database relasional (R, SQL, IBM SPSS, Power BI, Looker Studio), mengembangkan situs web dan otomasi (HTML5, Tailwind CSS, JavaScript, PHP, WordPress, n8n), memodelkan proses bisnis/ERP serta menjalankan QA testing, hingga menyusun laporan keuangan berstandar SAK.</p>
+          <p class="lead">Mahasiswa S1 Bisnis Digital Universitas Pakuan (Semester 5, IPK 3,88/4,00) dan anggota aktif KSPM FEB-Unpak dengan profil <em>hybrid</em> antara analisis bisnis dan eksekusi teknis. Berpengalaman mengolah dataset berskala besar dan merancang database relasional (R, SQL, IBM SPSS, Power BI, Looker Studio), mengembangkan situs web dan otomasi (HTML5, Tailwind CSS, JavaScript, PHP, WordPress, n8n), memodelkan proses bisnis/ERP serta menjalankan QA testing, hingga menyusun laporan keuangan berstandar SAK.</p>
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#proyek">Lihat 18 Proyek</a>
@@ -968,7 +991,7 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
             <div class="edu-card">
               <span class="yr">2024 – Sekarang · IPK 3,88 / 4,00</span>
               <h3>Universitas Pakuan — S1 Bisnis Digital</h3>
-              <p>Fakultas Ekonomi &amp; Bisnis, Bogor (Sem 5). Anggota aktif HIMA BISDI. Fokus: R, SQL, IBM SPSS, Power BI, Looker Studio, ERP &amp; Akuntansi Digital.</p>
+              <p>Fakultas Ekonomi &amp; Bisnis, Bogor (Sem 5). Anggota aktif KSPM FEB-Unpak. Fokus: R, SQL, IBM SPSS, Power BI, Looker Studio, ERP &amp; Akuntansi Digital.</p>
             </div>
             <div class="edu-card">
               <span class="yr">Jun 2024 – Jun 2027 · Nasional</span>
