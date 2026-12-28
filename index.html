@@ -12,7 +12,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4e89'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f6f5f0;
@@ -35,11 +35,12 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   --sans:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --header-h:64px;
+  --pixel:'Press Start 2P',ui-monospace,monospace;
+  --header-h:56px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:82px;background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--bg)}
 body{
   min-height:100vh;
   overflow-x:hidden;
@@ -48,6 +49,7 @@ body{
   font:400 15px/1.62 var(--sans);
   -webkit-font-smoothing:antialiased;
 }
+body.modal-open{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 img{max-width:100%;display:block}
@@ -55,54 +57,30 @@ img{max-width:100%;display:block}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 [hidden]{display:none!important}
 
-/* Persistent scroll-driven Three.js backdrop */
-#stage3d{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100vh;
-  z-index:1;
-  display:block;
-  pointer-events:none;
-}
-
-/* Main scrolling layer sits smoothly above the 3D scene */
-main,footer{position:relative;z-index:10}
-
-/* Fixed Editorial Header */
+/* Fixed Game HUD & Editorial Top Bar */
 .site-header{
   position:fixed;
   inset:0 0 auto;
   height:var(--header-h);
   z-index:40;
-  background:rgba(246,245,240,.84);
-  border-bottom:1px solid var(--line);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  transition:background-color .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);
+  background:#171a23;
+  color:#f6f5f0;
+  border-bottom:3px solid #0d0f15;
 }
-.site-header.is-scrolled{
-  background:rgba(246,245,240,.95);
-  border-bottom-color:var(--line2);
-  box-shadow:0 4px 20px rgba(20,21,24,.04);
+.site-header .btn-ghost{
+  background:#252a38;
+  color:#f6f5f0;
+  border-color:#3a4256;
 }
-.scroll-progress{
-  position:absolute;
-  inset:auto 0 0;
-  height:2px;
-  background:var(--acc);
-  transform:scaleX(0);
-  transform-origin:left center;
-  pointer-events:none;
-}
+.site-header .btn-ghost:hover{background:#32394b;border-color:#535f7a}
 .nav{
-  max-width:1280px;
+  max-width:1380px;
   height:100%;
   margin:0 auto;
-  padding:0 28px;
+  padding:0 18px;
   display:flex;
   align-items:center;
-  gap:22px;
+  gap:14px;
 }
 .brand{
   font-weight:600;
@@ -825,59 +803,291 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
   .proj-knn,.proj-video{grid-template-columns:1fr}
 }
 
-/* Subtle desktop-only Sculta 3D choreography stage badge */
-.stage-pill{
-  position:fixed;
-  right:20px;
-  bottom:18px;
-  z-index:30;
-  pointer-events:none;
+/* ---------- Playable Pixel Game Stage & Arcade HUD ---------- */
+.brand-game{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font-family:var(--pixel);
+  font-size:11px;
+  color:#ffe478;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.brand-coin{
+  width:12px;
+  height:14px;
+  background:#f7be2e;
+  border:2px solid #ffe478;
+  border-radius:3px;
+  box-shadow:0 2px 0 #9c5b0a;
+  display:inline-block;
+  flex:none;
+}
+.hud-counters{
+  display:flex;
+  align-items:center;
+  gap:10px;
   font-family:var(--mono);
-  font-size:10.5px;
+  font-size:11.5px;
+  color:#c8d1e5;
+  white-space:nowrap;
+}
+.hud-counters strong{color:#ffe478;font-weight:600}
+.warp-nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-left:auto;
+}
+.warp-btn{
+  height:30px;
+  padding:0 9px;
+  border-radius:6px;
+  border:1.5px solid #353d52;
+  background:#212635;
+  color:#dce3f2;
+  font-family:var(--mono);
+  font-size:11.5px;
   font-weight:500;
-  letter-spacing:.05em;
-  color:var(--ink2);
-  background:rgba(246,245,240,.82);
-  border:1px solid var(--line2);
-  border-radius:999px;
-  padding:5px 12px;
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease);
+}
+.warp-btn:hover{border-color:#ffe478;color:#fff}
+.warp-btn.active{background:#1d4e89;border-color:#68a7f5;color:#fff}
+.hud-actions{display:flex;align-items:center;gap:8px;flex:none}
+.sfx-btn{
+  height:32px;
+  padding:0 9px;
+  border-radius:6px;
+  border:1.5px solid #3a4256;
+  background:#232938;
+  color:#e4eaf6;
+  font-family:var(--mono);
+  font-size:11px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.sfx-btn[aria-pressed="true"]{border-color:#53d769;color:#7dff96;background:#183121}
+
+.game-section{
+  margin-top:var(--header-h);
+  display:flex;
+  flex-direction:column;
+  height:calc(100dvh - var(--header-h));
+  min-height:480px;
+  max-height:780px;
+  background:#171a23;
+  border-bottom:4px solid #0d0f15;
+}
+.game-viewport{
+  position:relative;
+  flex:1;
+  min-height:0;
+  width:100%;
+  background:#4f8df7;
+  overflow:hidden;
+}
+#game-canvas{
+  width:100%;
+  height:100%;
+  display:block;
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+  touch-action:manipulation;
 }
 
+.arcade-bar{
+  background:#171a23;
+  border-top:3px solid #0d0f15;
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:66px;
+}
+.arcade-group{display:flex;align-items:center;gap:8px;flex:none}
+.arc-btn{
+  min-width:52px;
+  height:44px;
+  padding:0 14px;
+  border-radius:8px;
+  border:2px solid #0a0c12;
+  background:#2e3547;
+  color:#ffffff;
+  font-family:var(--pixel);
+  font-size:10px;
+  letter-spacing:.03em;
+  box-shadow:0 4px 0 #0a0c12;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+  transition:transform .06s,box-shadow .06s,background-color .12s;
+}
+.arc-btn:active,.arc-btn.is-down{
+  transform:translateY(3px);
+  box-shadow:0 1px 0 #0a0c12;
+  background:#3f4961;
+}
+.arc-jump{background:#1d4e89;border-color:#0a0c12}
+.arc-jump:active,.arc-jump.is-down{background:#2968b3}
+.arc-open{background:#525969;color:#dce3f2}
+.arc-open.is-ready{
+  background:#f5be35;
+  color:#171923;
+  box-shadow:0 4px 0 #8a560b;
+}
+.arc-open.is-ready:active{box-shadow:0 1px 0 #8a560b}
+.ctrl-prompt{
+  flex:1;
+  text-align:center;
+  font-family:var(--mono);
+  font-size:12px;
+  color:#c8d1e5;
+  padding:0 8px;
+  line-height:1.4;
+}
+.ctrl-prompt strong{color:#ffe478;font-weight:500}
+
+/* Mode Baca Banner Divider */
+.read-divider{
+  background:#eae8e0;
+  border-bottom:2px solid #141518;
+  padding:14px 20px;
+  text-align:center;
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink);
+  letter-spacing:.04em;
+}
+.read-divider strong{color:var(--acc)}
+
+/* Crisp Retro-Modern Game Modal */
+.game-modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:80;
+  background:rgba(15,18,26,.68);
+  backdrop-filter:blur(4px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.game-modal{
+  width:100%;
+  max-width:740px;
+  max-height:88dvh;
+  background:#fdfcf8;
+  border:3px solid #141518;
+  border-radius:14px;
+  box-shadow:8px 8px 0 rgba(20,21,24,.32);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.modal-head{
+  padding:18px 22px 14px;
+  border-bottom:2px solid var(--line2);
+  background:var(--stone);
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+}
+.modal-head .badge{margin-bottom:6px}
+.modal-head h3{font-size:20px;line-height:1.25;color:var(--ink)}
+.modal-close{
+  width:34px;
+  height:34px;
+  border-radius:8px;
+  border:2px solid #141518;
+  background:#ffffff;
+  color:#141518;
+  font-family:var(--mono);
+  font-size:18px;
+  line-height:1;
+  cursor:pointer;
+  flex:none;
+}
+.modal-close:hover{background:#c84b31;color:#fff;border-color:#c84b31}
+.modal-body{
+  padding:20px 22px 24px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.m-profile{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start}
+.m-portrait{width:100%;border-radius:10px;background:var(--stone);border:1px solid var(--line2)}
+.m-sub{font-size:14px;font-weight:600;color:var(--acc);margin-bottom:8px}
+.m-copy{font-size:14px;color:var(--ink2);line-height:1.62}
+.m-date{font-family:var(--mono);font-size:11.5px;color:var(--ink3)}
+.m-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.m-stats div{background:var(--stone);border-radius:8px;padding:8px 10px}
+.m-stats strong{display:block;font-family:var(--mono);font-size:16px;color:var(--ink)}
+.m-stats span{font-size:11px;color:var(--ink3)}
+.m-list{padding-left:18px;color:var(--ink2);font-size:14.2px;display:grid;gap:8px}
+.m-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.m-chips span{
+  font-family:var(--mono);font-size:11px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line2);border-radius:6px;padding:3px 8px;
+}
+.m-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m-stack{display:grid;gap:12px}
+.m-subcard{
+  background:#fff;border:1.5px solid var(--line2);border-radius:10px;padding:14px 16px;
+}
+.m-subcard.is-highlight{border-color:var(--acc);background:rgba(29,78,137,.05)}
+.m-subcard h4{font-size:15px;color:var(--ink);margin:2px 0 5px}
+.m-subcard p{font-size:13.2px;color:var(--ink2);line-height:1.52}
+.m-subhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.m-shot{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top center;border-radius:8px;border:1px solid var(--line);margin:8px 0}
+.m-video-card{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:center}
+.m-ig-frame{max-width:205px;justify-self:center}
+.m-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.m-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+.m-figure{margin-top:10px;background:#fff;border:1px solid var(--line2);border-radius:10px;padding:8px}
+.m-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center 28%;border-radius:6px}
+.m-figure figcaption{font-family:var(--mono);font-size:11px;color:var(--ink3);padding-top:8px}
+.m-contact-list{display:grid;border-top:1px solid var(--line2)}
+.m-contact-row{
+  display:grid;grid-template-columns:110px minmax(0,1fr) 20px;gap:10px;align-items:center;
+  padding:11px 4px;border-bottom:1px solid var(--line);font-size:13.5px;
+}
+.m-contact-row span:first-child{font-family:var(--mono);font-size:11.5px;color:var(--ink3)}
+.m-contact-row strong{color:var(--ink);font-weight:500;word-break:break-word}
+.m-contact-row:hover strong{color:var(--acc)}
+
+@media (max-width:1120px){
+  .hud-counters{display:none}
+  .warp-btn span.w-lbl{display:none}
+}
 @media (max-width:900px){
-  .stage-pill{display:none!important}
-  #stage3d{opacity:.38}
-  .nav{padding:0 18px;gap:12px}
-  .brand small{display:none}
-  .menu-toggle{display:inline-flex;margin-left:auto}
-  .nav-cta .btn{height:36px;padding:0 12px;font-size:12.5px}
-  .nav-links{
-    position:fixed;
-    top:var(--header-h);
-    left:0;right:0;
-    margin-left:0;
-    padding:12px 20px 18px;
-    background:var(--bg);
-    border-bottom:1px solid var(--line2);
-    z-index:45;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:4px;
-    display:none;
-    box-shadow:0 14px 32px rgba(20,21,24,.08);
-  }
-  .nav-links.is-open{display:flex}
-  .nav-links a{width:100%;padding:10px 4px;font-size:15px}
-  .nav-links a::after{display:none}
+  .nav{padding:0 12px;gap:8px}
+  .brand-game{font-size:9.5px}
+  .warp-nav{display:none}
+  .hud-actions{margin-left:auto;gap:6px}
+  .sfx-btn,.hud-actions .btn{height:30px;padding:0 8px;font-size:10.5px}
+  .game-section{height:440px;min-height:400px}
+  .arcade-bar{padding:8px 10px;gap:8px;min-height:58px}
+  .ctrl-prompt{display:none}
+  .arc-btn{min-width:48px;height:42px;padding:0 11px;font-size:9px}
 }
-
 @media (max-width:720px){
   .wrap{padding:0 18px}
-  .section{padding:62px 0}
-  .hero{padding:92px 0 48px}
+  .section{padding:58px 0}
+  .hero{padding:44px 0 44px}
   .panel{padding:20px}
-  .edu-pair,.awards-grid,.skill-cards,.highlights-grid{grid-template-columns:1fr}
+  .edu-pair,.awards-grid,.skill-cards,.highlights-grid,.m-grid-2,.m-profile,.m-video-card{grid-template-columns:1fr}
+  .m-portrait{max-width:140px}
+  .m-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .m-contact-row{grid-template-columns:1fr 20px}
+  .m-contact-row span:first-child{grid-column:1 / -1}
   .projects-grid{grid-template-columns:1fr}
   .proj-card,.proj-site,.proj-knn,.proj-video,.proj-span-3{grid-column:span 1}
   .contact-row{grid-template-columns:1fr 18px;gap:4px 12px}
@@ -886,7 +1096,6 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
   .timeline{padding-left:22px}
   .exp-item::before{left:-21px}
 }
-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
@@ -895,36 +1104,62 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
 </head>
 <body>
 
-<canvas id="stage3d" aria-hidden="true"></canvas>
-<div class="stage-pill" id="stage-pill" aria-hidden="true">SCULTA 3D · 01 ASSEMBLED</div>
-
 <header class="site-header" id="site-header">
-  <nav class="nav" aria-label="Navigasi utama">
-    <a class="brand" href="#tentang">Muhammad Thezar Abdullah <small>/ thezar.tech</small></a>
+  <nav class="nav" aria-label="HUD dan navigasi level">
+    <a class="brand-game" href="#game-stage">
+      <span class="brand-coin" aria-hidden="true"></span>
+      <span>THEZAR.TECH</span>
+    </a>
 
-    <div class="nav-links" id="nav-menu">
-      <a class="active" href="#tentang">Tentang</a>
-      <a href="#profil">Profil</a>
-      <a href="#pengalaman">Pengalaman</a>
-      <a href="#proyek">Proyek</a>
-      <a href="#penghargaan">Penghargaan</a>
-      <a href="#keahlian">Keahlian</a>
-      <a href="#kontak">Kontak</a>
+    <div class="hud-counters" aria-live="polite">
+      <span>STAGE <strong id="hud-stage">1-1</strong></span>
+      <span>KOIN <strong id="hud-coins">00/18</strong></span>
+      <span>BUKA <strong id="hud-disc">0/21</strong></span>
     </div>
 
-    <div class="nav-cta">
-      <a class="btn btn-primary btn-sm" href="cv.pdf" download="CV_Muhammad_Thezar_Abdullah.pdf">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
-        Unduh CV
-      </a>
+    <div class="warp-nav" aria-label="Warp cepat antar dunia">
+      <button class="warp-btn active" type="button" data-warp="profil">1-1 <span class="w-lbl">Profil</span></button>
+      <button class="warp-btn" type="button" data-warp="pengalaman">1-2 <span class="w-lbl">Kerja</span></button>
+      <button class="warp-btn" type="button" data-warp="proyek">1-3 <span class="w-lbl">Proyek</span></button>
+      <button class="warp-btn" type="button" data-warp="penghargaan">1-4 <span class="w-lbl">Trofi</span></button>
+      <button class="warp-btn" type="button" data-warp="keahlian">1-5 <span class="w-lbl">Skill</span></button>
+      <button class="warp-btn" type="button" data-warp="kontak">1-6 <span class="w-lbl">Kontak</span></button>
     </div>
 
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+    <div class="hud-actions">
+      <button class="sfx-btn" id="sfx-toggle" type="button" aria-pressed="false">🔇 SFX OFF</button>
+      <button class="btn btn-ghost btn-sm" id="goto-read" type="button">Mode Baca ↓</button>
+      <a class="btn btn-primary btn-sm" href="cv.pdf" download="CV_Muhammad_Thezar_Abdullah.pdf">Unduh CV</a>
+    </div>
   </nav>
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 </header>
+
+<!-- Playable Mario Bros-Style Pixel Platformer Stage -->
+<section class="game-section" id="game-stage" aria-label="Game pixel interaktif portofolio Muhammad Thezar Abdullah">
+  <div class="game-viewport">
+    <canvas id="game-canvas" aria-label="Kanvas game platformer pixel interaktif">Browser Anda tidak mendukung kanvas HTML5. Gunakan Mode Baca di bawah untuk melihat seluruh portofolio.</canvas>
+  </div>
+
+  <div class="arcade-bar" role="region" aria-label="Kontrol game">
+    <div class="arcade-group">
+      <button class="arc-btn" id="ctrl-left" type="button" aria-label="Jalan ke kiri">◄</button>
+      <button class="arc-btn" id="ctrl-right" type="button" aria-label="Jalan ke kanan">►</button>
+    </div>
+
+    <div class="ctrl-prompt" id="ctrl-prompt" aria-live="polite">
+      ◄ ► / A D Jalan · Spasi / ▲ Lompat · Klik pipa / blok [?] langsung
+    </div>
+
+    <div class="arcade-group">
+      <button class="arc-btn arc-jump" id="ctrl-jump" type="button" aria-label="Lompat">▲ LOMPAT</button>
+      <button class="arc-btn arc-open" id="ctrl-act" type="button" aria-label="Buka info objek terdekat">★ BUKA</button>
+    </div>
+  </div>
+</section>
+
+<div class="read-divider" id="mode-baca">
+  ▼ <strong>MODE BACA</strong> · SELURUH DATA PORTOFOLIO LENGKAP (5 Pengalaman · 19 Proyek · KSPM FEB-Unpak · CV Terbaru) ▼
+</div>
 
 <main>
 
@@ -1713,10 +1948,24 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
     <span>© 2026 Muhammad Thezar Abdullah · Bogor, Jawa Barat, Indonesia</span>
     <div style="display:flex;gap:18px;align-items:center">
       <span>Diperbarui 28 Des 2026</span>
-      <a href="#tentang" id="back-to-top">Kembali ke atas ↑</a>
+      <a href="#game-stage" id="back-to-game">▲ Kembali Main Game</a>
     </div>
   </div>
 </footer>
+
+<!-- Retro-Modern Inspector Modal for Pipes, [?] Blocks, Trophies, Stars & Castle -->
+<div class="game-modal-backdrop" id="game-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="game-modal">
+    <div class="modal-head">
+      <div>
+        <span class="badge" id="modal-badge">WORLD 1-1</span>
+        <h3 id="modal-title">Judul</h3>
+      </div>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Tutup jendela">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
 
 <script src="assets/app.js"></script>
 </body>
