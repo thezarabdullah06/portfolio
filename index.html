@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhammad Thezar Abdullah · Data Analyst, Web, ERP &amp; Finance</title>
-<meta name="description" content="Portofolio Muhammad Thezar Abdullah — Mahasiswa S1 Bisnis Digital Universitas Pakuan (IPK 3,88/4,00) dengan 5 pengalaman kerja dan 18 proyek lintas Data Analyst, Web Development, ERP &amp; Sistem Informasi, dan Finance.">
+<meta name="description" content="Portofolio Muhammad Thezar Abdullah — Mahasiswa S1 Bisnis Digital Universitas Pakuan (IPK 3,88/4,00) dengan 5 pengalaman kerja dan 19 proyek lintas Data Analyst, Web Development, ERP &amp; Sistem Informasi, Finance, dan Video.">
 <meta property="og:title" content="Muhammad Thezar Abdullah · Portofolio">
 <meta property="og:description" content="Data Analyst · Web Developer · ERP &amp; Sistem Informasi · Finance — Bogor, Jawa Barat.">
 <meta property="og:url" content="https://www.thezar.tech/">
@@ -535,6 +535,40 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
   border-color:rgba(29,78,137,.24);
 }
 .proj-span-3{grid-column:span 3}
+.proj-video{
+  grid-column:span 6;
+  display:grid;
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  gap:28px;
+  align-items:center;
+  padding:26px;
+  background:var(--paper-strong);
+  border-color:rgba(200,75,49,.26);
+}
+.ig-phone-wrap{display:flex;justify-content:center}
+.ig-phone-frame{
+  display:block;
+  width:100%;
+  max-width:245px;
+  border-radius:22px;
+  overflow:hidden;
+  border:4px solid #1a1c22;
+  background:#0f1115;
+  box-shadow:0 14px 30px rgba(20,21,24,.16);
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
+}
+.ig-phone-frame:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(20,21,24,.22)}
+.ig-phone-frame img{width:100%;height:auto;display:block}
+.ig-metrics{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.ig-metrics span{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:500;
+  color:var(--terra);
+  background:var(--terra-soft);
+  padding:5px 10px;
+  border-radius:8px;
+}
 
 .browser-bar{
   height:36px;
@@ -786,9 +820,9 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
   .exp-aside,.radar-card{position:static}
   .highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .proj-card,.proj-site,.proj-knn,.proj-span-3{grid-column:span 1}
-  .proj-site,.proj-knn{grid-column:span 2}
-  .proj-knn{grid-template-columns:1fr}
+  .proj-card,.proj-site,.proj-knn,.proj-video,.proj-span-3{grid-column:span 1}
+  .proj-site,.proj-knn,.proj-video{grid-column:span 2}
+  .proj-knn,.proj-video{grid-template-columns:1fr}
 }
 
 /* Subtle desktop-only Sculta 3D choreography stage badge */
@@ -845,7 +879,7 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
   .panel{padding:20px}
   .edu-pair,.awards-grid,.skill-cards,.highlights-grid{grid-template-columns:1fr}
   .projects-grid{grid-template-columns:1fr}
-  .proj-card,.proj-site,.proj-knn,.proj-span-3{grid-column:span 1}
+  .proj-card,.proj-site,.proj-knn,.proj-video,.proj-span-3{grid-column:span 1}
   .contact-row{grid-template-columns:1fr 18px;gap:4px 12px}
   .contact-row .lbl{grid-column:1 / -1}
   .exp-item{padding:20px}
@@ -905,7 +939,7 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
           <p class="lead">Mahasiswa S1 Bisnis Digital Universitas Pakuan (Semester 5, IPK 3,88/4,00) dan anggota aktif KSPM FEB-Unpak dengan profil <em>hybrid</em> antara analisis bisnis dan eksekusi teknis. Berpengalaman mengolah dataset berskala besar dan merancang database relasional (R, SQL, IBM SPSS, Power BI, Looker Studio), mengembangkan situs web dan otomasi (HTML5, Tailwind CSS, JavaScript, PHP, WordPress, n8n), memodelkan proses bisnis/ERP serta menjalankan QA testing, hingga menyusun laporan keuangan berstandar SAK.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#proyek">Lihat 18 Proyek</a>
+            <a class="btn btn-primary" href="#proyek">Lihat 19 Proyek</a>
             <a class="btn btn-ghost" href="cv.pdf" download="CV_Muhammad_Thezar_Abdullah.pdf">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
               Unduh CV (PDF)
@@ -948,7 +982,7 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
         <div class="hl-card" data-reveal>
           <div class="hl-num">12+</div>
           <div class="hl-label">Proyek Selesai</div>
-          <div class="hl-sub">18 karya terdokumentasi lintas Data, Web, ERP &amp; Finance</div>
+          <div class="hl-sub">19 karya terdokumentasi lintas Data, Web, ERP, Finance &amp; Video</div>
         </div>
         <div class="hl-card" data-reveal>
           <div class="hl-num">2</div>
@@ -1129,24 +1163,25 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
     </div>
   </section>
 
-  <!-- 04 · PROYEK PILIHAN SEMESTER 1–5 (Semua 18 proyek + Filter Kategori) -->
+  <!-- 04 · PROYEK PILIHAN SEMESTER 1–5 (Semua 19 proyek + Filter Kategori) -->
   <section class="section" id="proyek">
     <div class="wrap">
       <div class="section-head" data-reveal>
         <span class="kicker">03 · Proyek Pilihan (Semester 1–5)</span>
-        <h2>Delapan belas proyek lintas data, web, ERP, dan finance</h2>
+        <h2>Sembilan belas proyek lintas data, web, ERP, finance, dan video</h2>
         <p class="lead">Saring berdasarkan kategori untuk menelusuri karya yang relevan. Sebagian besar proyek dilengkapi tautan bukti langsung ke demo live, notebook Colab, spreadsheet, laporan PDF, atau video demo.</p>
       </div>
 
       <div class="filter-bar" data-reveal>
         <div class="filter-tabs" id="project-filters" role="tablist" aria-label="Filter kategori proyek">
-          <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">Semua <span class="cnt">(18)</span></button>
+          <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">Semua <span class="cnt">(19)</span></button>
           <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="data">Data &amp; Database <span class="cnt">(4)</span></button>
           <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="web">Web, UI/UX &amp; Otomasi <span class="cnt">(7)</span></button>
           <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="erp">ERP &amp; Sistem Informasi <span class="cnt">(5)</span></button>
           <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="finance">Finance &amp; Bisnis <span class="cnt">(2)</span></button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="video">Video &amp; Konten <span class="cnt">(1)</span></button>
         </div>
-        <span class="filter-meta" id="project-visible-count">Menampilkan 18 proyek</span>
+        <span class="filter-meta" id="project-visible-count">Menampilkan 19 proyek</span>
       </div>
 
       <div class="projects-grid" id="projects-grid">
@@ -1439,6 +1474,35 @@ h3{font-size:17px;line-height:1.32;font-weight:600;letter-spacing:-.01em}
           <div class="p-tools"><span>Digital Branding</span><span>Content Marketing</span><span>SWOT/STP</span><span>Social Analytics</span></div>
           <div class="p-links">
             <a class="p-link" href="https://drive.google.com/open?id=1OfP0oDdupWQNBovCgdC3rvzgahn3vTZLO0qQ_5CJ1gY" target="_blank" rel="noopener">Laporan Pendampingan UMKM ↗</a>
+          </div>
+        </article>
+
+        <!-- VIDEO & KONTEN (1) -->
+        <article class="proj-card proj-video" data-cat="video" data-reveal>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="p-head">
+              <span class="badge badge-terra">Video &amp; Konten · AI Reels</span>
+              <span class="p-date">2026 · Aktif</span>
+            </div>
+            <h3 style="font-size:21px">Produksi Video Pendek &amp; Animasi Cerita (@n0name1p)</h3>
+            <p>Memproduksi seri video pendek (<em>Instagram Reels</em>) bertema <em>storytelling</em> misteri dan animasi berbasis AI pada akun <strong>@n0name1p</strong> (<em>no name</em>) — mencakup penulisan naskah, <em>visual prompting</em>, pengeditan video, ritme narasi, hingga perancangan <em>thumbnail</em> (termasuk episode <em>&ldquo;5 Orang, Grupnya Cuma 4&rdquo;</em>, <em>&ldquo;Siluet Kedua Jam 03:00?!&rdquo;</em>, dan <em>&ldquo;Sandal Hilang Pulang Wangi?!&rdquo;</em>).</p>
+            <div class="ig-metrics">
+              <span>66,6K views (30 hari)</span>
+              <span>6 Reels</span>
+              <span>168 followers</span>
+            </div>
+            <div class="p-tools">
+              <span>AI Video &amp; Animation</span><span>Storytelling</span><span>Video Editing</span><span>Instagram Reels</span>
+            </div>
+            <div class="p-links" style="margin-top:4px">
+              <a class="p-link" href="https://www.instagram.com/n0name1p/" target="_blank" rel="noopener">Buka Instagram @n0name1p ↗</a>
+              <a class="p-link" href="assets/ig-n0name1p.jpg" target="_blank" rel="noopener">Lihat Bukti Screenshot Penuh ↗</a>
+            </div>
+          </div>
+          <div class="ig-phone-wrap">
+            <a class="ig-phone-frame" href="assets/ig-n0name1p.jpg" target="_blank" rel="noopener" aria-label="Buka bukti screenshot profil Instagram @n0name1p">
+              <img src="assets/ig-n0name1p.jpg" alt="Screenshot dashboard profil Instagram @n0name1p dengan 66,6K tayangan 30 hari terakhir dan 6 Reels animasi misteri">
+            </a>
           </div>
         </article>
 
